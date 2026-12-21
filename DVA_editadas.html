@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CliniCalc - Calculadoras de Saúde</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .nav-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; }
+    .subtab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+    html.dark .subtab-btn.active { background-color: #0284c7; color: #ffffff; border-color: #0284c7; }
+  </style>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+  <!-- Cabeçalho -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 font-black text-base">
+          UTI
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight">CliniCalc - Calculadoras de Saúde</h1>
+          <p class="text-[11px] sm:text-xs text-slate-300">Ferramenta de apoio a decisão clínica.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggleBtn" type="button"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+          Tema
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-lg border border-slate-700"></div>
+
+  <!-- Conteúdo -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- ROTA: HOME -->
+    <section id="route-home" class="route-section space-y-5">
+      <!-- Favoritos -->
+      <div class="rounded-2xl border border-sky-200 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/30 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-amber-500 text-lg">★</span>
+            <h2 class="text-sm sm:text-base font-extrabold">Favoritos</h2>
+          </div>
+          <span id="favCountBadge" class="text-xs font-bold text-slate-600 dark:text-slate-400">0 itens</span>
+        </div>
+        <div id="homeFavoritesList" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Busca -->
+      <div>
+        <input id="moduleSearch" type="text" placeholder="Buscar calculadora ou fármaco (ex.: norepinefrina, propofol, kdigo)..."
+               class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm focus:outline-none focus:border-sky-600" />
+      </div>
+
+      <!-- Cards -->
+      <div id="homeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ROTA: DVA -->
+    <section id="route-dva" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-xl font-extrabold">Drogas Vasoativas (DVA)</h2>
+              <button type="button" id="dvaFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">
+                ★ Favorito
+              </button>
+              <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">
+                🏠 Início
+              </button>
+            </div>
+          </div>
+          <button type="button" id="dvaClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Limpar campos
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="dvaDrugSelect" class="block text-xs font-bold mb-1">Selecione a DVA</label>
+            <select id="dvaDrugSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label for="dvaWeightInput" class="block text-xs font-bold mb-1">Peso (kg)</label>
+            <input id="dvaWeightInput" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+        </div>
+
+        <!-- Cabeçalho do fármaco -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="dvaDrugTitle" class="text-base sm:text-lg font-extrabold"></h3>
+              <span id="dvaBadges" class="flex flex-wrap gap-1.5"></span>
+            </div>
+            <p id="dvaDrugSubtitle" class="text-xs text-slate-600 dark:text-slate-400"></p>
+          </div>
+        </div>
+
+        <!-- Diluições -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold">Solução (2 padrão ou personalizada)</label>
+          <div id="dvaDilutionsList" class="space-y-2"></div>
+        </div>
+
+        <div id="dvaCustomBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-sky-200 dark:border-sky-800 bg-sky-50/60 dark:bg-sky-950/30 p-4">
+          <div>
+            <label id="dvaCustomAmountLabel" for="dvaCustomAmount" class="block text-xs font-bold mb-1">Quantidade</label>
+            <input id="dvaCustomAmount" type="text" inputmode="decimal" placeholder="Ex.: 32" class="w-full rounded-xl border border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="dvaCustomVolume" class="block text-xs font-bold mb-1">Volume total (mL)</label>
+            <input id="dvaCustomVolume" type="text" inputmode="decimal" placeholder="Ex.: 250" class="w-full rounded-xl border border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-100 dark:bg-slate-800/80 px-4 py-3 flex items-center justify-between text-xs sm:text-sm">
+          <span class="font-semibold">Concentração final:</span>
+          <span id="dvaConcDisplay" class="font-extrabold">—</span>
+        </div>
+
+        <!-- Bidirecional -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <label id="dvaDoseLabel" for="dvaDoseInput" class="block text-xs font-bold">Dose</label>
+            <input id="dvaDoseInput" type="text" inputmode="decimal" placeholder="Ex.: 0,20" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base font-extrabold" />
+            <p id="dvaSecondaryDose" class="text-xs text-sky-700 dark:text-sky-300 font-semibold min-h-[1rem]"></p>
+            <p id="dvaUsualRange" class="text-xs text-slate-500 dark:text-slate-400 font-medium min-h-[1rem]"></p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <label for="dvaRateInput" class="block text-xs font-bold">Vazão na bomba (mL/h)</label>
+            <input id="dvaRateInput" type="text" inputmode="decimal" placeholder="Ex.: 6,56" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base font-extrabold" />
+          </div>
+        </div>
+
+        <div id="dvaEvalBanner" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs sm:text-sm font-bold">
+          Informe uma dose ou vazão para avaliar a faixa terapêutica.
+        </div>
+
+        <!-- Rodapé clínico -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5">
+            <div class="font-extrabold mb-1">Diluentes recomendados</div>
+            <p id="dvaDiluentsInfo" class="text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5">
+            <div class="font-extrabold mb-1">Cateter Venoso Periférico (AVP)</div>
+            <p id="dvaAvpInfo" class="text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5">
+            <div class="font-extrabold mb-1">Cateter Venoso Central (CVC)</div>
+            <p id="dvaCvcInfo" class="text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA: SEDOANALGESIA & BNM -->
+    <section id="route-sedation" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-xl font-extrabold">Sedoanalgesia &amp; BNM</h2>
+              <button type="button" id="sedFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">
+                ★ Favorito
+              </button>
+              <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">
+                🏠 Início
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Separação clara entre sedoanalgesia e bloqueadores neuromusculares, com alerta PRIS.</p>
+          </div>
+          <button type="button" id="sedClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Limpar campos
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" id="sedTabSedo" class="subtab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Sedoanalgesia</button>
+          <button type="button" id="sedTabBnm" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">BNM</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="sedDrugSelect" class="block text-xs font-bold mb-1">Selecione o fármaco</label>
+            <select id="sedDrugSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label for="sedWeightInput" class="block text-xs font-bold mb-1">Peso (kg)</label>
+            <input id="sedWeightInput" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="sedDrugTitle" class="text-base sm:text-lg font-extrabold"></h3>
+              <span id="sedBadges" class="flex flex-wrap gap-1.5"></span>
+            </div>
+            <p id="sedDrugSubtitle" class="text-xs text-slate-600 dark:text-slate-400"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="sedConcPreset" class="block text-xs font-bold mb-1">Diluição</label>
+            <select id="sedConcPreset" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+          </div>
+          <div id="sedCustomAmountWrap" class="hidden">
+            <label id="sedCustomAmountLabel" for="sedCustomAmount" class="block text-xs font-bold mb-1">Quantidade</label>
+            <input id="sedCustomAmount" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div id="sedCustomVolWrap" class="hidden">
+            <label for="sedCustomVol" class="block text-xs font-bold mb-1">Volume total (mL)</label>
+            <input id="sedCustomVol" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-100 dark:bg-slate-800/80 px-4 py-3 flex items-center justify-between text-xs sm:text-sm">
+          <span class="font-semibold">Concentração final:</span>
+          <span id="sedConcDisplay" class="font-extrabold">—</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <label id="sedDoseLabel" for="sedDoseInput" class="block text-xs font-bold">Dose</label>
+            <input id="sedDoseInput" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base font-extrabold" />
+            <p id="sedUsualRange" class="text-xs text-slate-500 dark:text-slate-400 font-medium"></p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <label for="sedRateInput" class="block text-xs font-bold">Vazão na bomba (mL/h)</label>
+            <input id="sedRateInput" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-base font-extrabold" />
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Cálculo bidirecional</p>
+          </div>
+        </div>
+
+        <div id="sedEvalBanner" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs sm:text-sm font-bold">
+          Informe uma dose ou vazão para avaliar a faixa terapêutica.
+        </div>
+
+        <div id="sedPrisBanner" class="hidden rounded-xl border border-rose-400 bg-rose-100 text-rose-950 p-3.5 text-xs sm:text-sm font-bold">
+          Alerta PRIS: dose de Propofol &gt; 4,0 mg/kg/h aumenta o risco de Síndrome da Infusão do Propofol. Monitorar lactato, triglicerídeos e CK.
+        </div>
+
+        <label class="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs sm:text-sm cursor-pointer">
+          <input id="sedMavConfirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600" />
+          <span>
+            <strong class="block font-extrabold">Dupla checagem MAV confirmada</strong>
+            Confirmo diluição, rótulo e vazão (mL/h) com segundo profissional.
+          </span>
+        </label>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5">
+            <div class="font-extrabold mb-1">Diluente &amp; Via</div>
+            <p id="sedRouteInfo" class="text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-3.5">
+            <div class="font-extrabold mb-1">Alertas de Segurança</div>
+            <p id="sedAlertInfo" class="text-amber-900 dark:text-amber-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA: FUNÇÃO RENAL -->
+    <section id="route-renal" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-xl font-extrabold">Função Renal (KDIGO 2024)</h2>
+              <button type="button" id="renalFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">
+                ★ Favorito
+              </button>
+              <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">
+                🏠 Início
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">CKD-EPI 2021 (sem raça), Cockcroft-Gault, CKD-EPI 2009, MDRD-4 e desindexação por Mosteller.</p>
+          </div>
+          <button type="button" id="renalClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Limpar
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="renalSexMale" class="subtab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Masculino</button>
+          <button type="button" id="renalSexFemale" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Feminino</button>
+          <label class="flex items-center gap-2 text-xs font-semibold ml-auto cursor-pointer">
+            <input id="renalRaceBlack" type="checkbox" class="w-4 h-4 accent-sky-600" />
+            <span>Fator raça negra (apenas CKD-EPI 2009 e MDRD-4)</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div>
+            <label for="renalAge" class="block text-xs font-bold mb-1">Idade (anos)</label>
+            <input id="renalAge" type="text" inputmode="numeric" value="60" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="renalCr" class="block text-xs font-bold mb-1">Creatinina (mg/dL)</label>
+            <input id="renalCr" type="text" inputmode="decimal" value="1,0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="renalWeight" class="block text-xs font-bold mb-1">Peso (kg)</label>
+            <input id="renalWeight" type="text" inputmode="decimal" value="70" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="renalHeight" class="block text-xs font-bold mb-1">Altura (cm) — opc.</label>
+            <input id="renalHeight" type="text" inputmode="decimal" placeholder="Ex.: 170" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div id="renalResultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Alerta clínico:</strong> equações baseadas em creatinina pressupõem <em>steady-state</em>. Não use isoladamente em LRA instável ou terapia renal substitutiva.
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
+    <section id="route-methodology" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+          <h2 class="text-xl font-extrabold">Metodologia &amp; Referências</h2>
+          <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">
+            🏠 Início
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte I — Fórmulas</h3>
+            <p>• Concentração (mcg/mL) = (mg × 1.000) ÷ mL</p>
+            <p>• Vasopressina (UI/mL) = UI ÷ mL</p>
+            <p>• Norepinefrina sal → base: Dose base = Dose sal ÷ 2</p>
+            <p>• Vazão (mL/h) = (Dose × Peso × 60) ÷ Conc. (mcg/mL)</p>
+            <p>• Mosteller SC (m²) = √[(Altura cm × Peso kg) ÷ 3.600]</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte II — Referências</h3>
+            <p>• Bulário ANVISA, Micromedex®, UpToDate®/Lexicomp®</p>
+            <p>• Medicina Intensiva: Abordagem Prática (HC/FMUSP, 6ª ed.)</p>
+            <p>• Surviving Sepsis Campaign (SSC) &amp; PADIS (2018)</p>
+            <p>• KDIGO 2024 CKD Guideline &amp; CKD-EPI 2021 (Inker et al.)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA: AVISO LEGAL -->
+    <section id="route-settings" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-xl font-extrabold">Aviso Legal &amp; Configurações</h2>
+          <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">
+            🏠 Início
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Aplicação de apoio aritmético à decisão clínica. Os favoritos e o tema ficam salvos localmente no navegador via <code class="font-mono">localStorage</code>.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="resetPrefsBtn" class="px-4 py-2 rounded-xl text-xs font-bold border border-rose-300 text-rose-700 hover:bg-rose-50 transition">
+            Restaurar favoritos padrão
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // FORMATADOR pt-BR & PERSISTÊNCIA LOCAL
+    // =========================================================================
+    const PtBr = {
+      fmt(v, dec = 2) {
+        if (typeof v !== 'number' || !Number.isFinite(v)) return '—';
+        return v.toFixed(dec).replace('.', ',');
+      },
+      parse(raw) {
+        if (raw === null || raw === undefined) return null;
+        const n = Number(String(raw).trim().replace(',', '.'));
+        return Number.isFinite(n) && n >= 0 ? n : null;
+      }
+    };
+
+    const StorageKeys = {
+      modules: 'uti_fav_modules_v1',
+      dva: 'uti_fav_dva_v1',
+      sed: 'uti_fav_sed_v1',
+      theme: 'uti_theme_v1'
+    };
+
+    function loadSet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return new Set(fallback);
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? new Set(arr) : new Set(fallback);
+      } catch (_) {
+        return new Set(fallback);
+      }
+    }
+
+    function saveSet(key, set) {
+      try {
+        localStorage.setItem(key, JSON.stringify(Array.from(set).sort()));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================================
+    // CATÁLOGOS
+    // =========================================================================
+    const MODULES = [
+      { id: 'dva', route: 'dva', title: 'Drogas Vasoativas (DVA)', tag: 'MAV • Infusão Contínua', desc: 'Cálculo bidirecional, conversão sal→base e alertas AVP/CVC.' },
+      { id: 'sedation', route: 'sedation', title: 'Sedoanalgesia & BNM', tag: 'MAV • TOF / PRIS', desc: 'Separação entre sedoanalgesia e BNM com alerta automático para Propofol.' },
+      { id: 'renal', route: 'renal', title: 'Função Renal (KDIGO 2024)', tag: 'TFGe • ClCr', desc: 'CKD-EPI 2021, Cockcroft-Gault, CKD-EPI 2009, MDRD-4 e Mosteller.' },
+      { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
+      { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
+    ];
+
+    const DVA_DRUGS = [
+      {
+        id: 'norepinephrine', name: 'Norepinefrina (Hemitartarato) — Amp. 4 mL / 8 mg (2 mg/mL; 4 mg base)', shortName: 'Norepinefrina (Hemitartarato)', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min', dosePrefix: 'Dose /base',
+        fixedWeight: false, isUnits: false, saltToBase: 2.0, mav: true, decimals: 2,
+        minDose: 0.04, maxDose: 2.0, usualText: '0,04 – 2,00 mcg/kg/min (sal) ≈ 0,02 – 1,00 (base)',
+        subtitle: 'Vasopressor de 1ª linha no choque séptico; conversão sal→base (÷ 2).',
+        diluents: 'SG 5% (preferencial) ou SF 0,9%.',
+        avp: 'Temporário (< 24–48h) em veia calibrosa proximal, conc. ≤ 64 mcg/mL base.',
+        cvc: 'Via preferencial para infusão contínua e doses crescentes.',
+        dilutions: [
+          { label: 'Padrão 1: 32 mg sal (16 mg base) / 250 mL — 64 mcg/mL base', conc: 64, custom: false },
+          { label: 'Padrão 2: 64 mg sal (32 mg base) / 250 mL — 128 mcg/mL base', conc: 128, custom: false },
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'vasopressin', name: 'Vasopressina — Amp. 1 mL / 20 UI', shortName: 'Vasopressina', unit: 'UI/min', unitLabel: 'UI/min',
+        fixedWeight: true, isUnits: true, saltToBase: 1.0, mav: true, decimals: 2,
+        minDose: 0.01, maxDose: 0.04, usualText: '0,01 – 0,04 UI/min (fixo, sem peso)',
+        subtitle: 'Vasopressor adjuvante de dose fixa (habitual 0,03 UI/min).',
+        diluents: 'SG 5% ou SF 0,9%.',
+        avp: 'Evitar / não recomendado (alto risco de isquemia tecidual).',
+        cvc: 'Obrigatório.',
+        dilutions: [
+          { label: 'Padrão 1: 40 UI / 200 mL — 0,20 UI/mL', conc: 0.2, custom: false },
+          { label: 'Padrão 2: 60 UI / 100 mL — 0,60 UI/mL', conc: 0.6, custom: false },
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'dobutamine', name: 'Dobutamina — Amp. 20 mL / 250 mg (12,5 mg/mL)', shortName: 'Dobutamina', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min',
+        fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, decimals: 1,
+        minDose: 2.0, maxDose: 20.0, usualText: '2,0 – 20,0 mcg/kg/min',
+        subtitle: 'Inotrópico β1/β2 para disfunção miocárdica e baixo débito.',
+        diluents: 'SG 5% ou SF 0,9%.',
+        avp: 'Temporário em veia calibrosa proximal na diluição padrão.',
+        cvc: 'Preferencial para infusão contínua.',
+        dilutions: [
+          { label: 'Padrão 1: 250 mg / 250 mL — 1000 mcg/mL', conc: 1000, custom: false },
+          { label: 'Padrão 2: 500 mg / 250 mL — 2000 mcg/mL', conc: 2000, custom: false },
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'dopamine', name: 'Dopamina — Amp. 10 mL / 50 mg (5 mg/mL)', shortName: 'Dopamina', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min',
+        fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, decimals: 1,
+        minDose: 2.0, maxDose: 20.0, usualText: '2,0 – 20,0 mcg/kg/min (uso restrito)',
+        subtitle: 'Catecolamina de uso restrito (evitar "dose renal").',
+        diluents: 'SG 5% ou SF 0,9%.',
+        avp: 'Evitar; apenas emergência temporária em veia calibrosa.',
+        cvc: 'Preferencial.',
+        dilutions: [
+          { label: 'Padrão 1: 250 mg / 250 mL — 1000 mcg/mL', conc: 1000, custom: false },
+          { label: 'Padrão 2: 500 mg / 250 mL — 2000 mcg/mL', conc: 2000, custom: false },
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'nitroprussiate', name: 'Nitroprussiato de Sódio (Nipride®) — FA 2 mL / 50 mg (25 mg/mL)', shortName: 'Nitroprussiato de Sódio (Nipride®)', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min',
+        fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, decimals: 2,
+        minDose: 0.25, maxDose: 5.0, usualText: '0,25 – 5,00 mcg/kg/min',
+        subtitle: 'Vasodilatador de ação ultrarrápida; fotoproteção obrigatória.',
+        diluents: 'Exclusivamente SG 5%.',
+        avp: 'Temporário em veia calibrosa proximal.',
+        cvc: 'Preferencial.',
+        dilutions: [
+          { label: 'Padrão 1: 50 mg / 250 mL — 200 mcg/mL', conc: 200, custom: false },
+          { label: 'Padrão 2: 100 mg / 250 mL — 400 mcg/mL', conc: 400, custom: false },
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'nitroglycerin', name: 'Nitroglicerina (Tridil®) — Amp. 10 mL / 50 mg (5 mg/mL)', shortName: 'Nitroglicerina (Tridil®)', unit: 'mcg/min', unitLabel: 'mcg/min',
+        fixedWeight: true, isUnits: false, saltToBase: 1.0, mav: true, decimals: 1,
+        minDose: 5.0, maxDose: 200.0, usualText: '5 – 200 mcg/min (fixo, sem peso)',
+        subtitle: 'Vasodilatador coronariano; usar frasco Ecoflac/vidro e equipo sem PVC.',
+        diluents: 'SG 5% ou SF 0,9%.',
+        avp: 'Temporário em veia calibrosa proximal.',
+        cvc: 'Preferencial em infusão prolongada.',
+        dilutions: [
+          { label: 'Padrão 1: 50 mg / 250 mL — 200 mcg/mL', conc: 200, custom: false },
+          { label: 'Padrão 2: 100 mg / 250 mL — 400 mcg/mL', conc: 400, custom: false },
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
+        ]
+      }
+    ];
+
+    const SEDATION_DRUGS = [
+      {
+        id: 'propofol', name: 'Propofol 1% — 10 mg/mL', shortName: 'Propofol', unit: 'mg/kg/h',
+        fixedWeight: false, isMcgKgMin: false, prisAlert: true, prisThreshold: 4.0,
+        minDose: 0.3, maxDose: 4.0, usualText: '0,3 – 4,0 mg/kg/h (alerta PRIS > 4,0)',
+        subtitle: 'Hipnótico lipofílico de início rápido; monitorar triglicerídeos e PRIS.',
+        route: 'SG 5% ou SF 0,9% (uso preferencial em CVC ou veia calibrosa exclusiva).',
+        alert: 'Trocar equipo a cada 12h; risco de PRIS (acidose metabólica, rabdomiólise, bradicardia).',
+        dilutions: [
+          { label: 'Puro: 10 mg/mL (1%)', conc: 10000, custom: false },
+          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'midazolam', name: 'Midazolam — 5 mg/mL', shortName: 'Midazolam', unit: 'mg/kg/h',
+        fixedWeight: false, isMcgKgMin: false, prisAlert: false,
+        minDose: 0.02, maxDose: 0.2, usualText: '0,02 – 0,20 mg/kg/h',
+        subtitle: 'Benzodiazepínico; acúmulo de metabólitos ativos em insuficiência renal.',
+        route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
+        alert: 'Avaliar RASS alvo e despertar diário para reduzir delirium.',
+        dilutions: [
+          { label: 'Padrão: 150 mg / 100 mL — 1,5 mg/mL', conc: 1500, custom: false },
+          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'fentanyl', name: 'Fentanil — 50 mcg/mL', shortName: 'Fentanil', unit: 'mcg/kg/h',
+        fixedWeight: false, isMcgKgMin: false, prisAlert: false,
+        minDose: 0.7, maxDose: 5.0, usualText: '0,7 – 5,0 mcg/kg/h',
+        subtitle: 'Opioide sintético para analgesia contínua em VM.',
+        route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
+        alert: 'Risco de rigidez torácica em bolos rápidos e íleo paralítico.',
+        dilutions: [
+          { label: 'Padrão: 1.000 mcg / 100 mL — 10 mcg/mL', conc: 10, custom: false },
+          { label: 'Personalizada (mcg / mL)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'dexmedetomidine', name: 'Dexmedetomidina (Precedex®) — 100 mcg/mL', shortName: 'Dexmedetomidina', unit: 'mcg/kg/h',
+        fixedWeight: false, isMcgKgMin: false, prisAlert: false,
+        minDose: 0.2, maxDose: 1.4, usualText: '0,2 – 1,4 mcg/kg/h (sem dose de ataque em UTI)',
+        subtitle: 'Agonista α2; sedação cooperativa com menor delirium.',
+        route: 'SF 0,9% — CVC ou AVP.',
+        alert: 'Monitorar bradicardia e hipotensão.',
+        dilutions: [
+          { label: 'Padrão: 200 mcg / 50 mL — 4 mcg/mL', conc: 4, custom: false },
+          { label: 'Personalizada (mcg / mL)', conc: null, custom: true }
+        ]
+      }
+    ];
+
+    const BNM_DRUGS = [
+      {
+        id: 'cisatracurium', name: 'Cisatracúrio — 2 mg/mL', shortName: 'Cisatracúrio', unit: 'mcg/kg/min',
+        fixedWeight: false, isMcgKgMin: true, prisAlert: false,
+        minDose: 1.0, maxDose: 3.0, usualText: '1,0 – 3,0 mcg/kg/min (Hofmann)',
+        subtitle: 'BNM não despolarizante; eliminação independente de função renal/hepática.',
+        route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
+        alert: 'Sedação profunda obrigatória antes e durante BNM; monitorar TOF.',
+        dilutions: [
+          { label: 'Padrão: 100 mg / 100 mL — 1.000 mcg/mL', conc: 1000, custom: false },
+          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'rocuronium', name: 'Rocurônio — 10 mg/mL', shortName: 'Rocurônio', unit: 'mcg/kg/min',
+        fixedWeight: false, isMcgKgMin: true, prisAlert: false,
+        minDose: 5.0, maxDose: 12.0, usualText: '5,0 – 12,0 mcg/kg/min',
+        subtitle: 'BNM aminoesteroide; atenção a acúmulo em disfunção hepática/renal.',
+        route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
+        alert: 'Sedação profunda obrigatória; monitorar TOF.',
+        dilutions: [
+          { label: 'Padrão: 200 mg / 100 mL — 2.000 mcg/mL', conc: 2000, custom: false },
+          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO GLOBAL
+    // =========================================================================
+    const state = {
+      route: 'home',
+      favModules: loadSet(StorageKeys.modules, ['dva', 'sedation', 'renal']),
+      favDva: loadSet(StorageKeys.dva, ['norepinephrine', 'vasopressin']),
+      favSed: loadSet(StorageKeys.sed, ['propofol', 'fentanyl']),
+      dvaId: 'norepinephrine',
+      dvaDilIdx: 0,
+      dvaLastSource: 'dose',
+      sedTab: 'sedo',
+      sedId: 'propofol',
+      sedLastSource: 'dose',
+      renalSex: 'M'
+    };
+
+    // =========================================================================
+    // ROTEAMENTO & TEMA
+    // =========================================================================
+    function setRoute(route) {
+      state.route = route;
+      document.querySelectorAll('.route-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== `route-${route}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (route === 'home') renderHome();
+      if (route === 'dva') syncDvaFavBtn();
+      if (route === 'sedation') syncSedFavBtn();
+      if (route === 'renal') { syncRenalFavBtn(); renalCalculate(); }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(StorageKeys.theme);
+      if (saved === 'dark') document.documentElement.classList.add('dark');
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(StorageKeys.theme, isDark ? 'dark' : 'light');
+        showToast(isDark ? 'Tema escuro ativado' : 'Tema claro ativado');
+      });
+    }
+
+    // =========================================================================
+    // HOME
+    // =========================================================================
+    function renderHome() {
+      const q = (document.getElementById('moduleSearch').value || '').trim().toLowerCase();
+      const favList = document.getElementById('homeFavoritesList');
+      const badge = document.getElementById('favCountBadge');
+      const favMods = MODULES.filter(m => state.favModules.has(m.id));
+
+      badge.textContent = `${favMods.length} ${favMods.length === 1 ? 'item' : 'itens'}`;
+      favList.innerHTML = favMods.length
+        ? favMods.map(m => `
+            <button type="button" data-open-route="${m.route}"
+                    class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-sky-300 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">
+              ★ ${m.title}
+            </button>`).join('')
+        : '<span class="text-xs text-slate-500">Nenhum módulo favoritado.</span>';
+
+      const filtered = MODULES.filter(m => {
+        if (!q) return true;
+        const matchMod = `${m.title} ${m.tag} ${m.desc}`.toLowerCase().includes(q);
+        const matchDva = m.id === 'dva' && DVA_DRUGS.some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
+        const matchSed = m.id === 'sedation' && [...SEDATION_DRUGS, ...BNM_DRUGS].some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
+        return matchMod || matchDva || matchSed;
+      });
+
+      const grid = document.getElementById('homeCardsGrid');
+      grid.innerHTML = filtered.map(m => `
+        <button type="button" data-open-route="${m.route}"
+                class="text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-sky-500 dark:hover:border-sky-500 transition flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-300">${m.tag}</span>
+              <span class="text-amber-500 text-sm">${state.favModules.has(m.id) ? '★' : '☆'}</span>
+            </div>
+            <h3 class="text-base font-extrabold">${m.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${m.desc}</p>
+          </div>
+          <span class="text-xs font-bold text-sky-600 dark:text-sky-400">Abrir →</span>
+        </button>`).join('');
+
+      grid.querySelectorAll('[data-open-route]').forEach(btn => {
+        btn.addEventListener('click', () => setRoute(btn.dataset.openRoute));
+      });
+      favList.querySelectorAll('[data-open-route]').forEach(btn => {
+        btn.addEventListener('click', () => setRoute(btn.dataset.openRoute));
+      });
+    }
+
+    // =========================================================================
+    // DVA
+    // =========================================================================
+    function getDvaDrug() {
+      return DVA_DRUGS.find(d => d.id === state.dvaId) || DVA_DRUGS[0];
+    }
+
+    function getDvaConcentration() {
+      const drug = getDvaDrug();
+      const dil = drug.dilutions[state.dvaDilIdx] || drug.dilutions[0];
+      if (!dil.custom) return dil.conc;
+      const amt = PtBr.parse(document.getElementById('dvaCustomAmount').value);
+      const vol = PtBr.parse(document.getElementById('dvaCustomVolume').value);
+      if (!amt || !vol || vol <= 0) return null;
+      return drug.isUnits ? (amt / vol) : ((amt * 1000) / vol);
+    }
+
+    function syncDvaFavBtn() {
+      const btn = document.getElementById('dvaFavBtn');
+      const active = state.favDva.has(state.dvaId);
+      btn.textContent = active ? '★ Favorito (ativo)' : '★ Favorito';
+    }
+
+    function renderDvaDrugUI() {
+      const drug = getDvaDrug();
+      document.getElementById('dvaDrugTitle').textContent = drug.shortName;
+      document.getElementById('dvaDrugSubtitle').textContent = drug.subtitle;
+      document.getElementById('dvaDiluentsInfo').textContent = drug.diluents;
+      document.getElementById('dvaAvpInfo').textContent = drug.avp;
+      document.getElementById('dvaCvcInfo').textContent = drug.cvc;
+      document.getElementById('dvaDoseLabel').textContent = `Dose (${drug.unitLabel})`;
+      document.getElementById('dvaUsualRange').textContent = `Faixa usual: ${drug.usualText}`;
+      document.getElementById('dvaCustomAmountLabel').textContent = drug.isUnits ? 'Quantidade (UI)' : 'Quantidade (mg)';
+
+      const badges = [];
+      if (drug.mav) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200">MAV</span>');
+      if (drug.fixedWeight) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">Sem peso</span>');
+      if (drug.saltToBase > 1) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200">Sal → Base ÷2</span>');
+      document.getElementById('dvaBadges').innerHTML = badges.join('');
+
+      const weightEl = document.getElementById('dvaWeightInput');
+      weightEl.disabled = drug.fixedWeight;
+      weightEl.classList.toggle('opacity-50', drug.fixedWeight);
+
+      const listEl = document.getElementById('dvaDilutionsList');
+      listEl.innerHTML = drug.dilutions.map((dil, idx) => `
+        <label class="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold cursor-pointer transition ${
+          idx === state.dvaDilIdx
+            ? 'border-sky-600 bg-sky-50/80 dark:bg-sky-950/40'
+            : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-950'
+        }">
+          <input type="radio" name="dvaDil" value="${idx}" ${idx === state.dvaDilIdx ? 'checked' : ''} class="accent-sky-600" />
+          <span>${dil.label}</span>
+        </label>`).join('');
+
+      listEl.querySelectorAll('input[name="dvaDil"]').forEach(r => {
+        r.addEventListener('change', () => {
+          state.dvaDilIdx = Number(r.value);
+          document.getElementById('dvaCustomBox').classList.toggle('hidden', !drug.dilutions[state.dvaDilIdx].custom);
+          calculateDva(state.dvaLastSource);
+        });
+      });
+
+      document.getElementById('dvaCustomBox').classList.toggle('hidden', !drug.dilutions[state.dvaDilIdx].custom);
+      syncDvaFavBtn();
+      calculateDva(state.dvaLastSource);
+    }
+
+    function calculateDva(source = 'dose') {
+      state.dvaLastSource = source;
+      const drug = getDvaDrug();
+      const conc = getDvaConcentration();
+      const concEl = document.getElementById('dvaConcDisplay');
+      const secEl = document.getElementById('dvaSecondaryDose');
+      const banner = document.getElementById('dvaEvalBanner');
+
+      if (!conc || conc <= 0) {
+        concEl.textContent = 'Informe diluição válida';
+        secEl.textContent = '';
+        return;
+      }
+      concEl.textContent = drug.isUnits ? `${PtBr.fmt(conc, 2)} UI/mL` : `${PtBr.fmt(conc, 1)} mcg/mL`;
+
+      const weight = drug.fixedWeight ? 1 : PtBr.parse(document.getElementById('dvaWeightInput').value);
+      const doseInput = document.getElementById('dvaDoseInput');
+      const rateInput = document.getElementById('dvaRateInput');
+
+      let dose = null;
+      if (source === 'dose') {
+        dose = PtBr.parse(doseInput.value);
+        if (dose !== null && (drug.fixedWeight || (weight && weight > 0))) {
+          const rate = drug.fixedWeight
+            ? (dose * 60) / conc
+            : (dose * weight * 60) / conc;
+          rateInput.value = PtBr.fmt(rate, 2);
+        } else {
+          rateInput.value = '';
+        }
+      } else {
+        const rate = PtBr.parse(rateInput.value);
+        if (rate !== null && (drug.fixedWeight || (weight && weight > 0))) {
+          dose = drug.fixedWeight
+            ? (rate * conc) / 60
+            : (rate * conc) / (weight * 60);
+          doseInput.value = PtBr.fmt(dose, drug.decimals);
+        } else {
+          doseInput.value = '';
+        }
+      }
+
+      if (dose === null || dose <= 0) {
+        secEl.textContent = '';
+        banner.className = 'rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = 'Informe uma dose ou vazão para avaliar a faixa terapêutica.';
+        return;
+      }
+
+      if (drug.saltToBase > 1) {
+        secEl.textContent = `Equivalente em base: ${PtBr.fmt(dose / drug.saltToBase, 2)} ${drug.unitLabel}`;
+      } else {
+        secEl.textContent = '';
+      }
+
+      if (dose < drug.minDose) {
+        banner.className = 'rounded-xl border border-amber-300 bg-amber-50 text-amber-950 dark:bg-amber-950/50 dark:text-amber-200 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = `Abaixo da faixa usual (${PtBr.fmt(dose, drug.decimals)} ${drug.unitLabel}).`;
+      } else if (dose > drug.maxDose) {
+        banner.className = 'rounded-xl border border-rose-400 bg-rose-100 text-rose-950 dark:bg-rose-950/60 dark:text-rose-200 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = `Acima da faixa usual (${PtBr.fmt(dose, drug.decimals)} ${drug.unitLabel}) — revisar metas e acesso central.`;
+      } else {
+        banner.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/50 dark:text-emerald-200 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = `Dentro da faixa usual (${PtBr.fmt(dose, drug.decimals)} ${drug.unitLabel}).`;
+      }
+    }
+
+    function initDva() {
+      const sel = document.getElementById('dvaDrugSelect');
+      sel.innerHTML = DVA_DRUGS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+      document.getElementById('dvaWeightInput').value = '70';
+      document.getElementById('dvaDoseInput').value = '0,20';
+
+      sel.addEventListener('change', () => {
+        state.dvaId = sel.value;
+        state.dvaDilIdx = 0;
+        renderDvaDrugUI();
+      });
+      document.getElementById('dvaWeightInput').addEventListener('input', () => calculateDva(state.dvaLastSource));
+      document.getElementById('dvaCustomAmount').addEventListener('input', () => calculateDva(state.dvaLastSource));
+      document.getElementById('dvaCustomVolume').addEventListener('input', () => calculateDva(state.dvaLastSource));
+      document.getElementById('dvaDoseInput').addEventListener('input', () => calculateDva('dose'));
+      document.getElementById('dvaRateInput').addEventListener('input', () => calculateDva('rate'));
+
+      document.getElementById('dvaClearBtn').addEventListener('click', () => {
+        document.getElementById('dvaDoseInput').value = '';
+        document.getElementById('dvaRateInput').value = '';
+        calculateDva('dose');
+      });
+
+      document.getElementById('dvaFavBtn').addEventListener('click', () => {
+        if (state.favDva.has(state.dvaId)) state.favDva.delete(state.dvaId);
+        else state.favDva.add(state.dvaId);
+        saveSet(StorageKeys.dva, state.favDva);
+        syncDvaFavBtn();
+        showToast('Favorito de DVA atualizado');
+      });
+
+      renderDvaDrugUI();
+    }
+
+    // =========================================================================
+    // SEDOANALGESIA & BNM
+    // =========================================================================
+    function getSedPool() {
+      return state.sedTab === 'sedo' ? SEDATION_DRUGS : BNM_DRUGS;
+    }
+
+    function getSedDrug() {
+      const pool = getSedPool();
+      return pool.find(d => d.id === state.sedId) || pool[0];
+    }
+
+    function getSedConcentration() {
+      const drug = getSedDrug();
+      const presetIdx = Number(document.getElementById('sedConcPreset').value || 0);
+      const dil = drug.dilutions[presetIdx] || drug.dilutions[0];
+      if (!dil.custom) return dil.conc;
+      const amt = PtBr.parse(document.getElementById('sedCustomAmount').value);
+      const vol = PtBr.parse(document.getElementById('sedCustomVol').value);
+      if (!amt || !vol || vol <= 0) return null;
+      return drug.unit.startsWith('mg') ? (amt / vol) : ((amt * 1000) / vol);
+    }
+
+    function syncSedFavBtn() {
+      const btn = document.getElementById('sedFavBtn');
+      const active = state.favSed.has(state.sedId);
+      btn.textContent = active ? '★ Favorito (ativo)' : '★ Favorito';
+    }
+
+    function renderSedDrugUI() {
+      const pool = getSedPool();
+      const sel = document.getElementById('sedDrugSelect');
+      sel.innerHTML = pool.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+      if (!pool.some(d => d.id === state.sedId)) state.sedId = pool[0].id;
+      sel.value = state.sedId;
+
+      const drug = getSedDrug();
+      document.getElementById('sedDrugTitle').textContent = drug.shortName;
+      document.getElementById('sedDrugSubtitle').textContent = drug.subtitle;
+      document.getElementById('sedRouteInfo').textContent = drug.route;
+      document.getElementById('sedAlertInfo').textContent = drug.alert;
+      document.getElementById('sedDoseLabel').textContent = `Dose (${drug.unit})`;
+      document.getElementById('sedUsualRange').textContent = `Faixa usual: ${drug.usualText}`;
+      document.getElementById('sedCustomAmountLabel').textContent = drug.unit.startsWith('mg') ? 'Quantidade (mg)' : 'Quantidade (mcg)';
+
+      const badges = [
+        '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200">MAV</span>'
+      ];
+      if (drug.prisAlert) {
+        badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200">PRIS</span>');
+      }
+      document.getElementById('sedBadges').innerHTML = badges.join('');
+
+      const concSel = document.getElementById('sedConcPreset');
+      concSel.innerHTML = drug.dilutions.map((d, i) => `<option value="${i}">${d.label}</option>`).join('');
+      toggleSedCustomInputs();
+      syncSedFavBtn();
+      calculateSed(state.sedLastSource);
+    }
+
+    function toggleSedCustomInputs() {
+      const drug = getSedDrug();
+      const dil = drug.dilutions[Number(document.getElementById('sedConcPreset').value || 0)] || drug.dilutions[0];
+      document.getElementById('sedCustomAmountWrap').classList.toggle('hidden', !dil.custom);
+      document.getElementById('sedCustomVolWrap').classList.toggle('hidden', !dil.custom);
+    }
+
+    function calculateSed(source = 'dose') {
+      state.sedLastSource = source;
+      const drug = getSedDrug();
+      const conc = getSedConcentration();
+      const weight = PtBr.parse(document.getElementById('sedWeightInput').value);
+      const doseInput = document.getElementById('sedDoseInput');
+      const rateInput = document.getElementById('sedRateInput');
+      const concEl = document.getElementById('sedConcDisplay');
+      const banner = document.getElementById('sedEvalBanner');
+      const prisBanner = document.getElementById('sedPrisBanner');
+
+      if (!conc || conc <= 0) {
+        concEl.textContent = 'Informe diluição válida';
+        prisBanner.classList.add('hidden');
+        return;
+      }
+
+      const isMgUnit = drug.unit.startsWith('mg');
+      concEl.textContent = isMgUnit ? `${PtBr.fmt(conc, 2)} mg/mL` : `${PtBr.fmt(conc, 1)} mcg/mL`;
+
+      let dose = null;
+      const factor = drug.isMcgKgMin ? 60 : 1;
+
+      if (source === 'dose') {
+        dose = PtBr.parse(doseInput.value);
+        if (dose !== null && weight && weight > 0) {
+          rateInput.value = PtBr.fmt((dose * weight * factor) / conc, 2);
+        } else {
+          rateInput.value = '';
+        }
+      } else {
+        const rate = PtBr.parse(rateInput.value);
+        if (rate !== null && weight && weight > 0) {
+          dose = (rate * conc) / (weight * factor);
+          doseInput.value = PtBr.fmt(dose, 2);
+        } else {
+          doseInput.value = '';
+        }
+      }
+
+      if (dose === null || dose <= 0) {
+        prisBanner.classList.add('hidden');
+        banner.className = 'rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = 'Informe uma dose ou vazão para avaliar a faixa terapêutica.';
+        return;
+      }
+
+      prisBanner.classList.toggle('hidden', !(drug.prisAlert && dose > drug.prisThreshold));
+
+      if (dose < drug.minDose) {
+        banner.className = 'rounded-xl border border-amber-300 bg-amber-50 text-amber-950 dark:bg-amber-950/50 dark:text-amber-200 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = `Abaixo da faixa usual (${PtBr.fmt(dose, 2)} ${drug.unit}).`;
+      } else if (dose > drug.maxDose) {
+        banner.className = 'rounded-xl border border-rose-400 bg-rose-100 text-rose-950 dark:bg-rose-950/60 dark:text-rose-200 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = `Acima da faixa usual (${PtBr.fmt(dose, 2)} ${drug.unit}).`;
+      } else {
+        banner.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/50 dark:text-emerald-200 p-3.5 text-xs sm:text-sm font-bold';
+        banner.textContent = `Dentro da faixa usual (${PtBr.fmt(dose, 2)} ${drug.unit}).`;
+      }
+    }
+
+    function initSedation() {
+      document.getElementById('sedWeightInput').value = '70';
+      document.getElementById('sedDoseInput').value = '1,50';
+
+      document.getElementById('sedTabSedo').addEventListener('click', () => {
+        state.sedTab = 'sedo';
+        document.getElementById('sedTabSedo').classList.add('active');
+        document.getElementById('sedTabBnm').classList.remove('active');
+        renderSedDrugUI();
+      });
+      document.getElementById('sedTabBnm').addEventListener('click', () => {
+        state.sedTab = 'bnm';
+        document.getElementById('sedTabBnm').classList.add('active');
+        document.getElementById('sedTabSedo').classList.remove('active');
+        renderSedDrugUI();
+      });
+
+      document.getElementById('sedDrugSelect').addEventListener('change', e => {
+        state.sedId = e.target.value;
+        renderSedDrugUI();
+      });
+      document.getElementById('sedConcPreset').addEventListener('change', () => {
+        toggleSedCustomInputs();
+        calculateSed(state.sedLastSource);
+      });
+      document.getElementById('sedWeightInput').addEventListener('input', () => calculateSed(state.sedLastSource));
+      document.getElementById('sedCustomAmount').addEventListener('input', () => calculateSed(state.sedLastSource));
+      document.getElementById('sedCustomVol').addEventListener('input', () => calculateSed(state.sedLastSource));
+      document.getElementById('sedDoseInput').addEventListener('input', () => calculateSed('dose'));
+      document.getElementById('sedRateInput').addEventListener('input', () => calculateSed('rate'));
+
+      document.getElementById('sedClearBtn').addEventListener('click', () => {
+        document.getElementById('sedDoseInput').value = '';
+        document.getElementById('sedRateInput').value = '';
+        document.getElementById('sedMavConfirm').checked = false;
+        calculateSed('dose');
+      });
+
+      document.getElementById('sedFavBtn').addEventListener('click', () => {
+        if (state.favSed.has(state.sedId)) state.favSed.delete(state.sedId);
+        else state.favSed.add(state.sedId);
+        saveSet(StorageKeys.sed, state.favSed);
+        syncSedFavBtn();
+        showToast('Favorito de sedoanalgesia atualizado');
+      });
+
+      renderSedDrugUI();
+    }
+
+    // =========================================================================
+    // FUNÇÃO RENAL (KDIGO 2024)
+    // =========================================================================
+    function syncRenalFavBtn() {
+      const btn = document.getElementById('renalFavBtn');
+      btn.textContent = state.favModules.has('renal') ? '★ Favorito (ativo)' : '★ Favorito';
+    }
+
+    function renalCalculate() {
+      const age = PtBr.parse(document.getElementById('renalAge').value);
+      const scr = PtBr.parse(document.getElementById('renalCr').value);
+      const weight = PtBr.parse(document.getElementById('renalWeight').value);
+      const height = PtBr.parse(document.getElementById('renalHeight').value);
+      const black = document.getElementById('renalRaceBlack').checked;
+      const isFemale = state.renalSex === 'F';
+      const grid = document.getElementById('renalResultsGrid');
+
+      if (!age || age <= 0 || !scr || scr <= 0 || !weight || weight <= 0) {
+        grid.innerHTML = '<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-xs">Preencha idade, creatinina e peso válidos.</div>';
+        return;
+      }
+
+      // CKD-EPI 2021 (sem raça)
+      const kappa21 = isFemale ? 0.7 : 0.9;
+      const alpha21 = isFemale ? -0.241 : -0.302;
+      const egfr21 = 142 * Math.pow(Math.min(scr / kappa21, 1), alpha21) * Math.pow(Math.max(scr / kappa21, 1), -1.200) * Math.pow(0.9938, age) * (isFemale ? 1.012 : 1);
+
+      // Cockcroft-Gault
+      const cg = ((140 - age) * weight) / (72 * scr) * (isFemale ? 0.85 : 1);
+
+      // CKD-EPI 2009
+      const kappa09 = isFemale ? 0.7 : 0.9;
+      const alpha09 = isFemale ? -0.329 : -0.411;
+      const egfr09 = 141 * Math.pow(Math.min(scr / kappa09, 1), alpha09) * Math.pow(Math.max(scr / kappa09, 1), -1.209) * Math.pow(0.993, age) * (isFemale ? 1.018 : 1) * (black ? 1.159 : 1);
+
+      // MDRD-4
+      const mdrd = 175 * Math.pow(scr, -1.154) * Math.pow(age, -0.203) * (isFemale ? 0.742 : 1) * (black ? 1.212 : 1);
+
+      // Mosteller SC & desindexação
+      let bsaLine = 'Informe altura para SC (Mosteller) e TFG absoluta.';
+      if (height && height > 0) {
+        const bsa = Math.sqrt((height * weight) / 3600);
+        const absEgfr21 = (egfr21 * bsa) / 1.73;
+        bsaLine = `SC: ${PtBr.fmt(bsa, 2)} m² • CKD-EPI 2021 absoluto: ${PtBr.fmt(absEgfr21, 1)} mL/min`;
+      }
+
+      const cards = [
+        { title: 'CKD-EPI 2021 (sem raça)', val: `${PtBr.fmt(egfr21, 1)} mL/min/1,73m²`, note: bsaLine },
+        { title: 'Cockcroft-Gault (ClCr)', val: `${PtBr.fmt(cg, 1)} mL/min`, note: 'Ajuste de fármacos (peso atual).' },
+        { title: 'CKD-EPI 2009', val: `${PtBr.fmt(egfr09, 1)} mL/min/1,73m²`, note: black ? 'Com fator raça negra.' : 'Sem fator raça negra.' },
+        { title: 'MDRD-4', val: `${PtBr.fmt(mdrd, 1)} mL/min/1,73m²`, note: black ? 'Com fator raça negra.' : 'Sem fator raça negra.' }
+      ];
+
+      grid.innerHTML = cards.map(c => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1">
+          <div class="text-xs font-bold text-slate-500 dark:text-slate-400">${c.title}</div>
+          <div class="text-lg font-extrabold">${c.val}</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400">${c.note}</div>
+        </div>`).join('');
+    }
+
+    function initRenal() {
+      const mBtn = document.getElementById('renalSexMale');
+      const fBtn = document.getElementById('renalSexFemale');
+      mBtn.addEventListener('click', () => {
+        state.renalSex = 'M';
+        mBtn.classList.add('active');
+        fBtn.classList.remove('active');
+        renalCalculate();
+      });
+      fBtn.addEventListener('click', () => {
+        state.renalSex = 'F';
+        fBtn.classList.add('active');
+        mBtn.classList.remove('active');
+        renalCalculate();
+      });
+      ['renalAge', 'renalCr', 'renalWeight', 'renalHeight', 'renalRaceBlack'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renalCalculate);
+        document.getElementById(id).addEventListener('change', renalCalculate);
+      });
+      document.getElementById('renalClearBtn').addEventListener('click', () => {
+        document.getElementById('renalAge').value = '';
+        document.getElementById('renalCr').value = '';
+        document.getElementById('renalWeight').value = '';
+        document.getElementById('renalHeight').value = '';
+        document.getElementById('renalRaceBlack').checked = false;
+        renalCalculate();
+      });
+      document.getElementById('renalFavBtn').addEventListener('click', () => {
+        if (state.favModules.has('renal')) state.favModules.delete('renal');
+        else state.favModules.add('renal');
+        saveSet(StorageKeys.modules, state.favModules);
+        syncRenalFavBtn();
+        showToast('Favorito atualizado');
+      });
+      renalCalculate();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initDva();
+      initSedation();
+      initRenal();
+
+      document.querySelectorAll('[data-back-home]').forEach(btn => {
+        btn.addEventListener('click', () => setRoute('home'));
+      });
+
+      document.getElementById('moduleSearch').addEventListener('input', renderHome);
+
+      document.getElementById('resetPrefsBtn').addEventListener('click', () => {
+        state.favModules = new Set(['dva', 'sedation', 'renal']);
+        saveSet(StorageKeys.modules, state.favModules);
+        syncRenalFavBtn();
+        renderHome();
+        showToast('Favoritos padrão restaurados');
+      });
+
+      renderHome();
+    });
+  </script>
+</body>
+</html>
