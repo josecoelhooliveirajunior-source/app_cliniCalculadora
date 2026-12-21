@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CliniCalc - Calculadoras de Saúde</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="claude:search" content="CliniCalc é uma página com calculadoras de saúde, de apoio aritmético à decisão clínica, com favoritos e alternância de tema.">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -303,7 +304,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <button type="button" id="renalSexMale" class="subtab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Masculino</button>
+          <button type="button" id="renalSexMale" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Masculino</button>
           <button type="button" id="renalSexFemale" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Feminino</button>
           <label class="flex items-center gap-2 text-xs font-semibold ml-auto cursor-pointer">
             <input id="renalRaceBlack" type="checkbox" class="w-4 h-4 accent-sky-600" />
@@ -314,15 +315,15 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div>
             <label for="renalAge" class="block text-xs font-bold mb-1">Idade (anos)</label>
-            <input id="renalAge" type="text" inputmode="numeric" value="60" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <input id="renalAge" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
           </div>
           <div>
             <label for="renalCr" class="block text-xs font-bold mb-1">Creatinina (mg/dL)</label>
-            <input id="renalCr" type="text" inputmode="decimal" value="1,0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <input id="renalCr" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
           </div>
           <div>
             <label for="renalWeight" class="block text-xs font-bold mb-1">Peso (kg)</label>
-            <input id="renalWeight" type="text" inputmode="decimal" value="70" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <input id="renalWeight" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
           </div>
           <div>
             <label for="renalHeight" class="block text-xs font-bold mb-1">Altura (cm) — opc.</label>
@@ -543,7 +544,7 @@
         route: 'SG 5% ou SF 0,9% (uso preferencial em CVC ou veia calibrosa exclusiva).',
         alert: 'Trocar equipo a cada 12h; risco de PRIS (acidose metabólica, rabdomiólise, bradicardia).',
         dilutions: [
-          { label: 'Puro: 10 mg/mL (1%)', conc: 10000, custom: false },
+          { label: 'Puro: 10 mg/mL (1%)', conc: 10, custom: false },
           { label: 'Personalizada (mg / mL)', conc: null, custom: true }
         ]
       },
@@ -555,7 +556,7 @@
         route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
         alert: 'Avaliar RASS alvo e despertar diário para reduzir delirium.',
         dilutions: [
-          { label: 'Padrão: 150 mg / 100 mL — 1,5 mg/mL', conc: 1500, custom: false },
+          { label: 'Padrão: 150 mg / 100 mL — 1,5 mg/mL', conc: 1.5, custom: false },
           { label: 'Personalizada (mg / mL)', conc: null, custom: true }
         ]
       },
@@ -581,6 +582,18 @@
         dilutions: [
           { label: 'Padrão: 200 mcg / 50 mL — 4 mcg/mL', conc: 4, custom: false },
           { label: 'Personalizada (mcg / mL)', conc: null, custom: true }
+        ]
+      },
+      {
+        id: 'ketamine', name: 'Cetamina — 50 mg/mL', shortName: 'Cetamina', unit: 'mg/kg/h',
+        fixedWeight: false, isMcgKgMin: false, prisAlert: false,
+        minDose: 0.06, maxDose: 2.0, usualText: 'analgesia adjuvante 0,06 – 0,5 mg/kg/h; sedação até 2,0 mg/kg/h',
+        subtitle: 'Antagonista NMDA com efeito analgésico e sedativo (cetamina racêmica, não escetamina).',
+        route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
+        alert: 'Monitorar pressão arterial, frequência cardíaca, secreções e agitação/alucinações.',
+        dilutions: [
+          { label: 'Padrão: 500 mg / 250 mL — 2 mg/mL', conc: 2, custom: false },
+          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
         ]
       }
     ];
@@ -626,18 +639,46 @@
       sedTab: 'sedo',
       sedId: 'propofol',
       sedLastSource: 'dose',
-      renalSex: 'M'
+      renalSex: null
     };
 
     // =========================================================================
     // ROTEAMENTO & TEMA
     // =========================================================================
+    // Ao entrar em uma calculadora, os campos começam em branco
+    function clearFields(route) {
+      const blank = ids => ids.forEach(id => { document.getElementById(id).value = ''; });
+      if (route === 'dva') {
+        blank(['dvaWeightInput', 'dvaDoseInput', 'dvaRateInput', 'dvaCustomAmount', 'dvaCustomVolume']);
+        state.dvaDilIdx = 0;
+        state.dvaLastSource = 'dose';
+        renderDvaDrugUI();
+      }
+      if (route === 'sedation') {
+        blank(['sedWeightInput', 'sedDoseInput', 'sedRateInput', 'sedCustomAmount', 'sedCustomVol']);
+        document.getElementById('sedMavConfirm').checked = false;
+        state.sedLastSource = 'dose';
+        renderSedDrugUI();
+      }
+      if (route === 'renal') {
+        blank(['renalAge', 'renalCr', 'renalWeight', 'renalHeight']);
+        document.getElementById('renalRaceBlack').checked = false;
+        resetRenalSex();
+      }
+    }
+
+    function resetRenalSex() {
+      state.renalSex = null;
+      ['renalSexMale', 'renalSexFemale'].forEach(id => document.getElementById(id).classList.remove('active'));
+    }
+
     function setRoute(route) {
       state.route = route;
       document.querySelectorAll('.route-section').forEach(sec => {
         sec.classList.toggle('hidden', sec.id !== `route-${route}`);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      clearFields(route);
       if (route === 'home') renderHome();
       if (route === 'dva') syncDvaFavBtn();
       if (route === 'sedation') syncSedFavBtn();
@@ -841,8 +882,6 @@
     function initDva() {
       const sel = document.getElementById('dvaDrugSelect');
       sel.innerHTML = DVA_DRUGS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
-      document.getElementById('dvaWeightInput').value = '70';
-      document.getElementById('dvaDoseInput').value = '0,20';
 
       sel.addEventListener('change', () => {
         state.dvaId = sel.value;
@@ -892,7 +931,7 @@
       const amt = PtBr.parse(document.getElementById('sedCustomAmount').value);
       const vol = PtBr.parse(document.getElementById('sedCustomVol').value);
       if (!amt || !vol || vol <= 0) return null;
-      return drug.unit.startsWith('mg') ? (amt / vol) : ((amt * 1000) / vol);
+      return drug.isMcgKgMin ? ((amt * 1000) / vol) : (amt / vol);
     }
 
     function syncSedFavBtn() {
@@ -915,7 +954,7 @@
       document.getElementById('sedAlertInfo').textContent = drug.alert;
       document.getElementById('sedDoseLabel').textContent = `Dose (${drug.unit})`;
       document.getElementById('sedUsualRange').textContent = `Faixa usual: ${drug.usualText}`;
-      document.getElementById('sedCustomAmountLabel').textContent = drug.unit.startsWith('mg') ? 'Quantidade (mg)' : 'Quantidade (mcg)';
+      document.getElementById('sedCustomAmountLabel').textContent = drug.unit.startsWith('mg') || drug.isMcgKgMin ? 'Quantidade (mg)' : 'Quantidade (mcg)';
 
       const badges = [
         '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200">MAV</span>'
@@ -1001,8 +1040,6 @@
     }
 
     function initSedation() {
-      document.getElementById('sedWeightInput').value = '70';
-      document.getElementById('sedDoseInput').value = '1,50';
 
       document.getElementById('sedTabSedo').addEventListener('click', () => {
         state.sedTab = 'sedo';
@@ -1066,8 +1103,8 @@
       const isFemale = state.renalSex === 'F';
       const grid = document.getElementById('renalResultsGrid');
 
-      if (!age || age <= 0 || !scr || scr <= 0 || !weight || weight <= 0) {
-        grid.innerHTML = '<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-xs">Preencha idade, creatinina e peso válidos.</div>';
+      if (!state.renalSex || !age || age <= 0 || !scr || scr <= 0 || !weight || weight <= 0) {
+        grid.innerHTML = '<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-xs">Selecione o sexo e preencha idade, creatinina e peso válidos.</div>';
         return;
       }
 
@@ -1135,6 +1172,7 @@
         document.getElementById('renalWeight').value = '';
         document.getElementById('renalHeight').value = '';
         document.getElementById('renalRaceBlack').checked = false;
+        resetRenalSex();
         renalCalculate();
       });
       document.getElementById('renalFavBtn').addEventListener('click', () => {
