@@ -187,7 +187,6 @@
                 🏠 Início
               </button>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Separação clara entre sedoanalgesia e bloqueadores neuromusculares, com alerta PRIS.</p>
           </div>
           <button type="button" id="sedClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             Limpar campos
@@ -220,18 +219,20 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Diluições -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold">Solução (padrão ou personalizada)</label>
+          <div id="sedDilutionsList" class="space-y-2"></div>
+        </div>
+
+        <div id="sedCustomBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-sky-200 dark:border-sky-800 bg-sky-50/60 dark:bg-sky-950/30 p-4">
           <div>
-            <label for="sedConcPreset" class="block text-xs font-bold mb-1">Diluição</label>
-            <select id="sedConcPreset" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
-          </div>
-          <div id="sedCustomAmountWrap" class="hidden">
             <label id="sedCustomAmountLabel" for="sedCustomAmount" class="block text-xs font-bold mb-1">Quantidade</label>
-            <input id="sedCustomAmount" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <input id="sedCustomAmount" type="text" inputmode="decimal" class="w-full rounded-xl border border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
           </div>
-          <div id="sedCustomVolWrap" class="hidden">
+          <div>
             <label for="sedCustomVol" class="block text-xs font-bold mb-1">Volume total (mL)</label>
-            <input id="sedCustomVol" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <input id="sedCustomVol" type="text" inputmode="decimal" placeholder="Ex.: 100" class="w-full rounded-xl border border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
           </div>
         </div>
 
@@ -261,13 +262,6 @@
           Alerta PRIS: dose de Propofol &gt; 4,0 mg/kg/h aumenta o risco de Síndrome da Infusão do Propofol. Monitorar lactato, triglicerídeos e CK.
         </div>
 
-        <label class="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs sm:text-sm cursor-pointer">
-          <input id="sedMavConfirm" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600" />
-          <span>
-            <strong class="block font-extrabold">Dupla checagem MAV confirmada</strong>
-            Confirmo diluição, rótulo e vazão (mL/h) com segundo profissional.
-          </span>
-        </label>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5">
@@ -296,7 +290,6 @@
                 🏠 Início
               </button>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">CKD-EPI 2021 (sem raça), Cockcroft-Gault, CKD-EPI 2009, MDRD-4 e desindexação por Mosteller.</p>
           </div>
           <button type="button" id="renalClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             Limpar
@@ -336,6 +329,13 @@
         <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
           <strong>Alerta clínico:</strong> equações baseadas em creatinina pressupõem <em>steady-state</em>. Não use isoladamente em LRA instável ou terapia renal substitutiva.
         </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
+          <p>1. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314.</p>
+          <p>2. Brasil. Ministério da Saúde. Secretaria de Atenção à Saúde. Diretrizes Clínicas para o Cuidado ao Paciente com Doença Renal Crônica – DRC no Sistema Único de Saúde. Brasília: Ministério da Saúde; 2014.</p>
+          <p>3. Delgado C, Baweja M, Crews DC, Eneanya ND, Gadegbeku CA, Inker LA, et al. A unifying approach for GFR estimation: recommendations of the NKF-ASN Task Force on reassessing the inclusion of race in diagnosing kidney disease. Am J Kidney Dis. 2022;79(2):268-88.</p>
+        </div>
       </div>
     </section>
 
@@ -365,7 +365,10 @@
             <p>• Medicina Intensiva: Abordagem Prática, 6ª ed. (Editora Manole) — <strong>a conferir</strong></p>
             <p>• Micromedex®, UpToDate®/Lexicomp® (referências gerais; não consultadas nesta revisão)</p>
             <p>• Surviving Sepsis Campaign (SSC) &amp; PADIS (2018)</p>
-            <p>• KDIGO 2024 CKD Guideline &amp; CKD-EPI 2021 (Inker et al.)</p>
+            <p class="font-bold pt-1">Função renal (Vancouver):</p>
+            <p>1. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314.</p>
+            <p>2. Brasil. Ministério da Saúde. Secretaria de Atenção à Saúde. Diretrizes Clínicas para o Cuidado ao Paciente com Doença Renal Crônica – DRC no Sistema Único de Saúde. Brasília: Ministério da Saúde; 2014.</p>
+            <p>3. Delgado C, Baweja M, Crews DC, Eneanya ND, Gadegbeku CA, Inker LA, et al. A unifying approach for GFR estimation: recommendations of the NKF-ASN Task Force on reassessing the inclusion of race in diagnosing kidney disease. Am J Kidney Dis. 2022;79(2):268-88.</p>
           </div>
           <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
             <h3 class="font-extrabold">Parte III — Conferência das drogas vasoativas (dez/2026)</h3>
@@ -567,7 +570,7 @@
         alert: 'Trocar equipo a cada 12h; risco de PRIS (acidose metabólica, rabdomiólise, bradicardia).',
         dilutions: [
           { label: 'Puro: 10 mg/mL (1%)', conc: 10, custom: false },
-          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       },
       {
@@ -579,7 +582,7 @@
         alert: 'Avaliar RASS alvo e despertar diário para reduzir delirium.',
         dilutions: [
           { label: 'Padrão: 150 mg / 100 mL — 1,5 mg/mL', conc: 1.5, custom: false },
-          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       },
       {
@@ -591,7 +594,7 @@
         alert: 'Risco de rigidez torácica em bolos rápidos e íleo paralítico.',
         dilutions: [
           { label: 'Padrão: 1.000 mcg / 100 mL — 10 mcg/mL', conc: 10, custom: false },
-          { label: 'Personalizada (mcg / mL)', conc: null, custom: true }
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       },
       {
@@ -603,7 +606,7 @@
         alert: 'Monitorar bradicardia e hipotensão.',
         dilutions: [
           { label: 'Padrão: 200 mcg / 50 mL — 4 mcg/mL', conc: 4, custom: false },
-          { label: 'Personalizada (mcg / mL)', conc: null, custom: true }
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       },
       {
@@ -615,7 +618,7 @@
         alert: 'Monitorar pressão arterial, frequência cardíaca, secreções e agitação/alucinações.',
         dilutions: [
           { label: 'Padrão: 500 mg / 250 mL — 2 mg/mL', conc: 2, custom: false },
-          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       }
     ];
@@ -630,7 +633,7 @@
         alert: 'Sedação profunda obrigatória antes e durante BNM; monitorar TOF.',
         dilutions: [
           { label: 'Padrão: 100 mg / 100 mL — 1.000 mcg/mL', conc: 1000, custom: false },
-          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       },
       {
@@ -642,7 +645,7 @@
         alert: 'Sedação profunda obrigatória; monitorar TOF.',
         dilutions: [
           { label: 'Padrão: 200 mg / 100 mL — 2.000 mcg/mL', conc: 2000, custom: false },
-          { label: 'Personalizada (mg / mL)', conc: null, custom: true }
+          { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       }
     ];
@@ -659,6 +662,8 @@
       sedTab: 'sedo',
       sedId: 'propofol',
       sedLastSource: 'dose',
+      sedDilIdx: 0,
+      sedDilDrug: null,
       renalSex: null
     };
 
@@ -676,7 +681,7 @@
       }
       if (route === 'sedation') {
         blank(['sedWeightInput', 'sedDoseInput', 'sedRateInput', 'sedCustomAmount', 'sedCustomVol']);
-        document.getElementById('sedMavConfirm').checked = false;
+        state.sedDilIdx = 0;
         state.sedLastSource = 'dose';
         renderSedDrugUI();
       }
@@ -789,6 +794,26 @@
       showToast(state.favModules.has(id) ? `Calculadora ${nome} adicionada aos favoritos` : `Calculadora ${nome} removida dos favoritos`);
     }
 
+    // Lista de diluições (botões de opção) usada por DVA e sedoanalgesia
+    function dilutionLabelClass(selected) {
+      return 'flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold cursor-pointer transition ' +
+        (selected ? 'border-sky-600 bg-sky-50/80 dark:bg-sky-950/40'
+                  : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-950');
+    }
+    function renderDilutionList(listEl, name, dilutions, selIdx, onChange) {
+      listEl.innerHTML = dilutions.map((dil, idx) => `
+        <label class="${dilutionLabelClass(idx === selIdx)}">
+          <input type="radio" name="${name}" value="${idx}" ${idx === selIdx ? 'checked' : ''} class="accent-sky-600" />
+          <span>${dil.label}</span>
+        </label>`).join('');
+      listEl.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+        radio.addEventListener('change', () => {
+          listEl.querySelectorAll(`input[name="${name}"]`).forEach(x => { x.parentElement.className = dilutionLabelClass(x.checked); });
+          onChange(Number(radio.value));
+        });
+      });
+    }
+
     function getDvaDrug() {
       return DVA_DRUGS.find(d => d.id === state.dvaId) || DVA_DRUGS[0];
     }
@@ -830,23 +855,10 @@
       weightEl.disabled = drug.fixedWeight;
       weightEl.classList.toggle('opacity-50', drug.fixedWeight);
 
-      const listEl = document.getElementById('dvaDilutionsList');
-      listEl.innerHTML = drug.dilutions.map((dil, idx) => `
-        <label class="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold cursor-pointer transition ${
-          idx === state.dvaDilIdx
-            ? 'border-sky-600 bg-sky-50/80 dark:bg-sky-950/40'
-            : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-950'
-        }">
-          <input type="radio" name="dvaDil" value="${idx}" ${idx === state.dvaDilIdx ? 'checked' : ''} class="accent-sky-600" />
-          <span>${dil.label}</span>
-        </label>`).join('');
-
-      listEl.querySelectorAll('input[name="dvaDil"]').forEach(r => {
-        r.addEventListener('change', () => {
-          state.dvaDilIdx = Number(r.value);
-          document.getElementById('dvaCustomBox').classList.toggle('hidden', !drug.dilutions[state.dvaDilIdx].custom);
-          calculateDva(state.dvaLastSource);
-        });
+      renderDilutionList(document.getElementById('dvaDilutionsList'), 'dvaDil', drug.dilutions, state.dvaDilIdx, idx => {
+        state.dvaDilIdx = idx;
+        document.getElementById('dvaCustomBox').classList.toggle('hidden', !drug.dilutions[idx].custom);
+        calculateDva(state.dvaLastSource);
       });
 
       document.getElementById('dvaCustomBox').classList.toggle('hidden', !drug.dilutions[state.dvaDilIdx].custom);
@@ -965,8 +977,7 @@
 
     function getSedConcentration() {
       const drug = getSedDrug();
-      const presetIdx = Number(document.getElementById('sedConcPreset').value || 0);
-      const dil = drug.dilutions[presetIdx] || drug.dilutions[0];
+      const dil = drug.dilutions[state.sedDilIdx] || drug.dilutions[0];
       if (!dil.custom) return dil.conc;
       const amt = PtBr.parse(document.getElementById('sedCustomAmount').value);
       const vol = PtBr.parse(document.getElementById('sedCustomVol').value);
@@ -1003,8 +1014,13 @@
       }
       document.getElementById('sedBadges').innerHTML = badges.join('');
 
-      const concSel = document.getElementById('sedConcPreset');
-      concSel.innerHTML = drug.dilutions.map((d, i) => `<option value="${i}">${d.label}</option>`).join('');
+      if (state.sedDilDrug !== state.sedId) { state.sedDilIdx = 0; state.sedDilDrug = state.sedId; }
+      if (state.sedDilIdx >= drug.dilutions.length) state.sedDilIdx = 0;
+      renderDilutionList(document.getElementById('sedDilutionsList'), 'sedDil', drug.dilutions, state.sedDilIdx, idx => {
+        state.sedDilIdx = idx;
+        toggleSedCustomInputs();
+        calculateSed(state.sedLastSource);
+      });
       toggleSedCustomInputs();
       syncSedFavBtn();
       calculateSed(state.sedLastSource);
@@ -1012,9 +1028,8 @@
 
     function toggleSedCustomInputs() {
       const drug = getSedDrug();
-      const dil = drug.dilutions[Number(document.getElementById('sedConcPreset').value || 0)] || drug.dilutions[0];
-      document.getElementById('sedCustomAmountWrap').classList.toggle('hidden', !dil.custom);
-      document.getElementById('sedCustomVolWrap').classList.toggle('hidden', !dil.custom);
+      const dil = drug.dilutions[state.sedDilIdx] || drug.dilutions[0];
+      document.getElementById('sedCustomBox').classList.toggle('hidden', !dil.custom);
     }
 
     function calculateSed(source = 'dose') {
@@ -1097,10 +1112,6 @@
         state.sedId = e.target.value;
         renderSedDrugUI();
       });
-      document.getElementById('sedConcPreset').addEventListener('change', () => {
-        toggleSedCustomInputs();
-        calculateSed(state.sedLastSource);
-      });
       document.getElementById('sedWeightInput').addEventListener('input', () => calculateSed(state.sedLastSource));
       document.getElementById('sedCustomAmount').addEventListener('input', () => calculateSed(state.sedLastSource));
       document.getElementById('sedCustomVol').addEventListener('input', () => calculateSed(state.sedLastSource));
@@ -1110,7 +1121,6 @@
       document.getElementById('sedClearBtn').addEventListener('click', () => {
         document.getElementById('sedDoseInput').value = '';
         document.getElementById('sedRateInput').value = '';
-        document.getElementById('sedMavConfirm').checked = false;
         calculateSed('dose');
       });
 
@@ -1169,7 +1179,28 @@
         bsaLine = `SC: ${PtBr.fmt(bsa, 2)} m² • CKD-EPI 2021 absoluto: ${PtBr.fmt(absEgfr21, 1)} mL/min`;
       }
 
+      // Categoria G do KDIGO 2024, pela TFGe CKD-EPI 2021 indexada (mL/min/1,73 m²)
+      const kdigoTones = {
+        emerald: 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30',
+        yellow: 'border-yellow-300 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30',
+        orange: 'border-orange-300 bg-orange-50 dark:border-orange-800 dark:bg-orange-950/30',
+        rose: 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30'
+      };
+      const g = egfr21 >= 90 ? { cat: 'G1', faixa: '≥ 90', desc: 'normal ou elevada', tone: 'emerald' }
+        : egfr21 >= 60 ? { cat: 'G2', faixa: '60–89', desc: 'levemente diminuída', tone: 'emerald' }
+        : egfr21 >= 45 ? { cat: 'G3a', faixa: '45–59', desc: 'leve a moderadamente diminuída', tone: 'yellow' }
+        : egfr21 >= 30 ? { cat: 'G3b', faixa: '30–44', desc: 'moderada a gravemente diminuída', tone: 'orange' }
+        : egfr21 >= 15 ? { cat: 'G4', faixa: '15–29', desc: 'gravemente diminuída', tone: 'rose' }
+        : { cat: 'G5', faixa: '< 15', desc: 'falência renal', tone: 'rose' };
+
       const cards = [
+        {
+          title: 'KDIGO 2024 — categoria da TFG',
+          val: `${g.cat} · ${g.faixa} mL/min/1,73m² — TFG ${g.desc}`,
+          note: 'Calculada pelo CKD-EPI 2021 indexado. A categoria G vale para DRC (alteração por mais de 3 meses); não use em LRA ou com creatinina instável. A categoria de albuminúria (A1 a A3) exige a relação albumina/creatinina e não é calculada aqui. Se a creatinina for pouco confiável (massa muscular muito baixa ou alta), o KDIGO recomenda confirmar com cistatina C.',
+          tone: kdigoTones[g.tone],
+          wide: true
+        },
         { title: 'CKD-EPI 2021 (sem raça)', val: `${PtBr.fmt(egfr21, 1)} mL/min/1,73m²`, note: bsaLine },
         { title: 'Cockcroft-Gault (ClCr)', val: `${PtBr.fmt(cg, 1)} mL/min`, note: 'Ajuste de fármacos (peso atual).' },
         { title: 'CKD-EPI 2009', val: `${PtBr.fmt(egfr09, 1)} mL/min/1,73m²`, note: black ? 'Com fator raça negra.' : 'Sem fator raça negra.' },
@@ -1177,7 +1208,7 @@
       ];
 
       grid.innerHTML = cards.map(c => `
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1">
+        <div class="rounded-2xl border ${c.tone || 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60'} ${c.wide ? 'md:col-span-2' : ''} p-4 space-y-1">
           <div class="text-xs font-bold text-slate-500 dark:text-slate-400">${c.title}</div>
           <div class="text-lg font-extrabold">${c.val}</div>
           <div class="text-xs text-slate-600 dark:text-slate-400">${c.note}</div>
