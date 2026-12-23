@@ -306,7 +306,7 @@
           </label>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
           <div>
             <label for="renalAge" class="block text-xs font-bold mb-1">Idade (anos)</label>
             <input id="renalAge" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
@@ -322,6 +322,10 @@
           <div>
             <label for="renalHeight" class="block text-xs font-bold mb-1">Altura (cm) — opc.</label>
             <input id="renalHeight" type="text" inputmode="decimal" placeholder="Ex.: 170" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="renalAcr" class="block text-xs font-bold mb-1">Albuminúria (RAC, mg/g) — opc.</label>
+            <input id="renalAcr" type="text" inputmode="decimal" placeholder="Ex.: 45" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
           </div>
         </div>
 
@@ -530,6 +534,112 @@
       </div>
     </section>
 
+    <!-- ROTA: GOTEJAMENTO DE SORO -->
+    <section id="route-drip" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Gotejamento de soro</h2>
+            <button type="button" id="drFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="drClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Infusão por gravidade é imprecisa.</strong> Quando houver bomba de infusão, prefira programar a vazão em mL/h. Confira o fator de gotas impresso na embalagem do equipo.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="drVol" class="block text-xs font-bold mb-1">Volume (mL)</label>
+            <input id="drVol" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="drTime" class="block text-xs font-bold mb-1">Tempo de infusão</label>
+            <div class="flex gap-2">
+              <input id="drTime" type="text" inputmode="decimal" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+              <select id="drUnit" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade do tempo"><option value="h">Horas</option><option value="min">Minutos</option></select>
+            </div>
+          </div>
+          <div>
+            <label for="drFactor" class="block text-xs font-bold mb-1">Tipo de equipo</label>
+            <select id="drFactor" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="20">Macrogotas — 20 gotas/mL</option><option value="15">Macrogotas — 15 gotas/mL</option><option value="60">Microgotas — 60 microgotas/mL</option></select>
+          </div>
+        </div>
+
+        <div id="drResults" class="space-y-3"></div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As fórmulas e as referências (refs. 1 a 9) estão em Metodologia e Referências, Parte VII.</p>
+          <p>Com o equipo de microgotas (60 microgotas/mL), microgotas/min é igual a mL/h. Arredonde para o número inteiro de gotas por minuto e reavalie o gotejamento ao longo da infusão.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA: NÍVEL DE CONSCIÊNCIA -->
+    <section id="route-consciousness" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Nível de consciência</h2>
+            <button type="button" id="ncFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="ncClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="ncTabGcs" class="subtab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Glasgow (GCS e GCS-P)</button>
+          <button type="button" id="ncTabRass" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">RASS (sedação e agitação)</button>
+        </div>
+
+        <div id="ncPanelGcs" class="space-y-4">
+          <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+            <strong>Registre sempre os subescores</strong> (por exemplo, E3V4M5), além do total. O GCS é limitado em pacientes intubados e sedados; nesses casos use também o RASS. Componente não testável: escolha "NT" e não force um valor.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="ncE" class="block text-xs font-bold mb-1">Abertura ocular (E)</label>
+              <select id="ncE" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+            </div>
+            <div>
+              <label for="ncV" class="block text-xs font-bold mb-1">Resposta verbal (V)</label>
+              <select id="ncV" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+            </div>
+            <div>
+              <label for="ncM" class="block text-xs font-bold mb-1">Resposta motora (M)</label>
+              <select id="ncM" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+            </div>
+            <div>
+              <label for="ncPupils" class="block text-xs font-bold mb-1">Pupilas não reativas (opcional, para GCS-P)</label>
+              <select id="ncPupils" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+            </div>
+          </div>
+          <div id="ncGcsResults" class="space-y-3"></div>
+        </div>
+
+        <div id="ncPanelRass" class="space-y-4 hidden">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1">
+            <p class="font-bold">Sequência de avaliação (leva de 30 a 60 segundos)</p>
+            <p>1. Observe o paciente. 2. Chame-o em voz alta. 3. Se não houver resposta à voz, aplique estímulo físico. O escore reflete a resposta aos estímulos auditivo e físico.</p>
+          </div>
+          <div>
+            <label for="ncRass" class="block text-xs font-bold mb-1">Nível do RASS</label>
+            <select id="ncRass" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+          </div>
+          <div id="ncRassResults" class="space-y-3"></div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As regras, as descrições e as referências (refs. 1 a 15) estão em Metodologia e Referências, Parte VIII.</p>
+          <p>O app não guarda dados de pacientes: data e hora, avaliador e estímulo usado devem ser registrados no prontuário.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
     <section id="route-methodology" class="route-section hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
@@ -651,17 +761,77 @@
             <p>• Dexametasona: o app usa 0,75 mg (bula FDA); alguns textos usam 0,5 mg, sem opção de ajuste no app.</p>
             <p>• Betametasona, triamcinolona, deflazacort e parametasona não foram incluídos no app.</p>
             <p>• As relações valem apenas para uso oral ou intravenoso. O app permite escolher a via oral, intravenosa ou intramuscular; por via intramuscular o cálculo é feito, com aviso de que as propriedades relativas podem se alterar (ref. 1). As vias intra-articular e as formulações depot não estão disponíveis no app.</p>
-            <p>• Algumas tabelas secundárias trazem valores incompatíveis com a base padrão (por exemplo, a coluna de dose equivalente da ref. 7) e não foram usadas como fonte de valores.</p>
-            <p>• A equivalência refere-se à potência glicocorticoide. Atividade mineralocorticoide (relevante na insuficiência adrenal, em que a hidrocortisona e a fludrocortisona têm papel específico), meia-vida biológica e supressão do eixo HHA não são capturadas. Arredondar para doses comerciais e individualizar em desmame prolongado ou troca por reposição. Referências complementares de potência e meia-vida: refs. 4, 6 e 8.</p>
+            <p>• Algumas tabelas secundárias trazem valores incompatíveis com a base padrão (por exemplo, a coluna de dose equivalente da ref. 6) e não foram usadas como fonte de valores.</p>
+            <p>• A equivalência refere-se à potência glicocorticoide. Atividade mineralocorticoide (relevante na insuficiência adrenal, em que a hidrocortisona e a fludrocortisona têm papel específico), meia-vida biológica e supressão do eixo HHA não são capturadas. Arredondar para doses comerciais e individualizar em desmame prolongado ou troca por reposição. Referências complementares de potência e meia-vida: refs. 4 e 7.</p>
             <p class="font-bold pt-1">Referências (Vancouver)</p>
             <p>1. U.S. Food and Drug Administration. Prednisone delayed release [drug label]. Bethesda: DailyMed; 2026 Sep 23. Disponível em: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01bdc479-1f1f-af94-837c-12e7e861321a</p>
             <p>2. U.S. Food and Drug Administration. Prednisone delayed release [drug label]. Bethesda: DailyMed; 2026 Apr 30. Disponível em: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=474974ac-9811-c9f5-4050-58e535351d00</p>
             <p>3. Sali E, Paschou IA, Dimopoulou SM, et al. Glucocorticoids: an enemy or a friend for the dermatologist? Recommendations for proper use and safe discontinuation. Endocrine. 2026. doi:10.1007/s12020-026-04778-2.</p>
             <p>4. Karatzanis A, Chatzidakis A, Milioni A, et al. Contemporary use of corticosteroids in rhinology. Curr Allergy Asthma Rep. 2017. doi:10.1007/s11882-017-0679-0.</p>
             <p>5. Scaglione F, Ciprandi G. Corticosteroids or NSAIDs in managing acute respiratory infections: valuable differences. J Immunol Res. 2026. doi:10.1155/jimr/9991040.</p>
-            <p>6. Prasath S, Harsha SP, Swamy AM, et al. Revisiting the use of steroids in oncology. Med Oncol. 2025. doi:10.1007/s12032-025-03214-1.</p>
-            <p>7. Chiloiro S, Vicari A, Mongelli G, et al. Effects of glucocorticoid replacement therapy in patients with pituitary disease: a new perspective for personalized replacement therapy. Rev Endocr Metab Disord. 2024. doi:10.1007/s11154-024-09898-6. (Não usada como fonte de valores: a tabela secundária tem coluna de dose equivalente incompatível com a base padrão.)</p>
-            <p>8. Young K, Koshi EJ, Mostales JC, Saha B, Burgess LP. Medicolegal considerations regarding steroid use in otolaryngology: a review of the literature. Ann Otol Rhinol Laryngol. 2022. doi:10.1177/00034894211026737.</p>
+            <p>6. Chiloiro S, Vicari A, Mongelli G, et al. Effects of glucocorticoid replacement therapy in patients with pituitary disease: a new perspective for personalized replacement therapy. Rev Endocr Metab Disord. 2024. doi:10.1007/s11154-024-09898-6. (Não usada como fonte de valores: a tabela secundária tem coluna de dose equivalente incompatível com a base padrão.)</p>
+            <p>7. Young K, Koshi EJ, Mostales JC, Saha B, Burgess LP. Medicolegal considerations regarding steroid use in otolaryngology: a review of the literature. Ann Otol Rhinol Laryngol. 2022. doi:10.1177/00034894211026737.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte VII — Gotejamento de soro</h3>
+            <p class="font-bold pt-1">Fórmulas</p>
+            <p>• Vazão (mL/h) = volume (mL) ÷ tempo (h).</p>
+            <p>• Macrogotas/min = volume (mL) × fator do equipo (gotas/mL) ÷ tempo (min). Com equipo de 20 gotas/mL, equivale a volume ÷ (tempo em horas × 3); com 15 gotas/mL, a volume ÷ (tempo em horas × 4).</p>
+            <p>• Microgotas/min = volume (mL) × 60 ÷ tempo (min), igual à vazão em mL/h (equipo de 60 microgotas/mL).</p>
+            <p>• Intervalo entre gotas (s) = 60 ÷ gotas/min.</p>
+            <p class="font-bold pt-1">Decisões e cuidados</p>
+            <p>• Convenção adotada: 1 mL = 20 macrogotas = 60 microgotas (1 macrogota = 3 microgotas), com opção de 15 macrogotas/mL. O fator real é o impresso na embalagem do equipo e pode variar entre fabricantes.</p>
+            <p>• Cálculo aritmético baseado nos textos de cálculo de medicamentos listados abaixo (refs. 1 a 9). A infusão por gravidade é imprecisa; com bomba de infusão, programar em mL/h.</p>
+            <p>• As referências foram informadas pelo autor do app. O conteúdo das obras não foi conferido página a página; do guia Coren-SP 2017 (ref. 8) foi confirmada apenas a seção 6.4, "Cálculos de gotejamento" (p. 74).</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Silva MT, Silva SRLPT. Cálculo e administração de medicamentos na enfermagem. 5. ed. São Paulo: Martinari; 2018.</p>
+            <p>2. Potter PA, et al. Fundamentos de enfermagem. 9. ed. Rio de Janeiro: Elsevier; 2018.</p>
+            <p>3. Utyama IKA, et al. Matemática aplicada à enfermagem: cálculo de dosagens. São Paulo: Atheneu; 2006.</p>
+            <p>4. Giovani AMM. Enfermagem: cálculo e administração de medicamentos. 14. ed. São Paulo: Rideel; 2014.</p>
+            <p>5. Ansel HC, Stoklosa MJ. Cálculos farmacêuticos. 13. ed. Porto Alegre: Artmed; 2010.</p>
+            <p>6. Brasil. Ministério da Saúde; Agência Nacional de Vigilância Sanitária; Fundação Oswaldo Cruz. Protocolo de segurança na prescrição, uso e administração de medicamentos. Brasília: Ministério da Saúde; 2013.</p>
+            <p>7. Conselho Regional de Enfermagem de São Paulo. Boas práticas: cálculo seguro, volume II: cálculo e diluição de medicamentos. São Paulo: COREN-SP; 2011.</p>
+            <p>8. Conselho Regional de Enfermagem de São Paulo. Uso seguro de medicamentos: guia para preparo, administração e monitoramento. São Paulo: COREN-SP; 2017.</p>
+            <p>9. Conselho Regional de Enfermagem de Santa Catarina. Resposta Técnica nº 052/CT/2019: cálculo e diluição de medicamentos. Florianópolis: COREN-SC; 2019.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte VIII — Nível de consciência (GCS, GCS-P e RASS)</h3>
+            <p class="font-bold pt-1">Glasgow Coma Scale (GCS)</p>
+            <p>• Componentes: abertura ocular (1 a 4), resposta verbal (1 a 5) e resposta motora (1 a 6). Total = E + V + M, de 3 a 15 (refs. 1 e 2).</p>
+            <p>• Classificação usual em TCE: 3 a 8 grave, 9 a 12 moderado e 13 a 15 leve. Escores de 3 a 8 costumam definir coma (ref. 1). No estudo TRACK-TBI da ref. 1, porém, o diagnóstico de coma só foi possível com totais de 3 a 6.</p>
+            <p>• Registrar sempre os subescores (ex.: E3V4M5), além do total. Um mesmo total pode vir de várias combinações, e combinações diferentes com o mesmo total podem corresponder a estados de consciência distintos, sobretudo entre 7 e 11 (refs. 1 e 2). Na ref. 1, todos os totais de 4 a 14 se associaram a mais de um diagnóstico de nível de consciência, com a maior variabilidade entre 7 e 11.</p>
+            <p>• Componente não testável (intubação, edema palpebral): o app oferece "NT" e não calcula o total nem o GCS-P. Nunca usar 15 como padrão. Em intubados, relatar os subescores. Em coortes de pesquisa, o verbal não testável foi imputado como 1, ou o total foi estimado a partir dos outros componentes. Na ref. 5, atribuir o total 15 a esses casos (regra padrão do MIMIC) foi incompatível com a soma de olhos e motor em 94,1% dos casos e piorou a discriminação de mortalidade (AUC 0,749, contra 0,820 com a estimativa por olhos e motor) (refs. 3 a 5).</p>
+            <p>• Limitação: o total tem poder prognóstico moderado e é mais útil para prever óbito em populações; para desfecho funcional individual é pior. A confiabilidade depende de treinamento e a aplicação não é padronizada (refs. 1 e 2). Segundo Teasdale et al. (ref. 15), pacientes individuais são mais bem descritos pelos três componentes, e o total serve para caracterizar grupos.</p>
+            <p class="font-bold pt-1">GCS-Pupilas (GCS-P)</p>
+            <p>• GCS-P = GCS total − número de pupilas não reativas (0, 1 ou 2), faixa de 1 a 15. Acrescenta informação prognóstica em TCE; mantém-se o GCS para seguimento evolutivo, porque o GCS-P não o substitui (refs. 4 e 6).</p>
+            <p>• A reatividade pupilar como variável separada preserva mais informação prognóstica do que o escore combinado: na validação da ref. 4, o GCS-P capturou cerca de metade do ganho obtido com a pupila como variável separada.</p>
+            <p class="font-bold pt-1">Alternativa em pacientes críticos</p>
+            <p>• Escore FOUR (olhos, motor, reflexos de tronco e respiração; 0 a 16): dá mais detalhe nos níveis mais baixos de consciência e distingue pacientes que o GCS agruparia no escore 3. O app não calcula o FOUR (ref. 7).</p>
+            <p class="font-bold pt-1">Richmond Agitation-Sedation Scale (RASS)</p>
+            <p>• Escala de 10 níveis, de +4 (combativo) a −5 (não despertável), que leva de 30 a 60 segundos (refs. 8 e 9). Sequência: observar, chamar em voz alta e aplicar estímulo físico (ref. 8).</p>
+            <p>• Validação: confiabilidade interavaliadores excelente (r = 0,956; kappa = 0,73) em UTIs clínica, cirúrgica, cardíaca, coronariana e neurológica, com ou sem ventilação e sedação; correlação com Ramsay (r = −0,78) e com a SAS (r = 0,78) (ref. 9). Validade de critério e de construto, incluindo correlação com doses de sedativos e analgésicos e com o eletroencefalograma bispectral (ref. 11).</p>
+            <p>• Uso clínico: orienta o ajuste de sedação em pacientes ventilados, no contexto de sedação guiada por metas, evitando sedação profunda desnecessária (refs. 12 e 13). Faixas usadas em estudos: sedação profunda de −5 a −3 e sedação leve de −3 a 0. O nível −3 aparece nas duas faixas; o app o mostra como limítrofe.</p>
+            <p>• CAM-ICU: só é aplicável com RASS ≥ −3. Abaixo disso a sedação é profunda demais para avaliar, e o teste deve ser repetido depois. O app não calcula o CAM-ICU e apenas indica se o RASS permite aplicá-lo.</p>
+            <p class="font-bold pt-1">Decisões e cuidados</p>
+            <p>• As descrições dos níveis do GCS no app seguem a descrição clássica da escala (ref. 14); as do RASS seguem o texto informado pelo autor do app (refs. 8 e 10).</p>
+            <p>• O app não guarda dados de pacientes (data e hora, avaliador, estímulo usado).</p>
+            <p>• As refs. 14 e 15 foram acrescentadas como referências complementares. Todas as referências foram conferidas no PubMed (título, autores, revista, ano e DOI); o conteúdo foi lido apenas nos resumos disponíveis.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Bodien YG, Barra A, Temkin NR, Barber J, Foreman B, Vassar M, et al. Diagnosing level of consciousness: the limits of the Glasgow Coma Scale total score. J Neurotrauma. 2021;38(23):3295-305. doi:10.1089/neu.2021.0199.</p>
+            <p>2. Braine ME, Cook N. The Glasgow Coma Scale and evidence-informed practice: a critical review of where we are and where we need to be. J Clin Nurs. 2017;26(1-2):280-93. doi:10.1111/jocn.13390.</p>
+            <p>3. Blennow K, Brody DL, Kochanek PM, Levin H, McKee A, Ribbers GM, et al. Traumatic brain injuries. Nat Rev Dis Primers. 2016;2:16084. doi:10.1038/nrdp.2016.84.</p>
+            <p>4. Vreeburg RJG, van Leeuwen FD, Manley GT, Yue JK, Brennan PM, Sun X, et al. Validation of the GCS-Pupil Scale in traumatic brain injury: incremental prognostic value of pupillary reactivity with GCS in the prospective observational cohorts CENTER-TBI and TRACK-TBI. J Neurotrauma. 2025;42(9-10):798-813. doi:10.1089/neu.2024.0458.</p>
+            <p>5. Gorenshtein A, Adiniaev Y, Omar M, Barash Y, Klang E, Daniel O. Handling of the non-assessable verbal Glasgow Coma Scale and computed illness severity in critically ill adults with acute brain injury: a retrospective analysis. J Intensive Care Med. 2026:8850666261508745. doi:10.1177/08850666261508745.</p>
+            <p>6. Brennan PM, Murray GD, Teasdale GM. Simplifying the use of prognostic information in traumatic brain injury. Part 1: the GCS-Pupils score: an extended index of clinical severity. J Neurosurg. 2018;128(6):1612-20. doi:10.3171/2017.12.JNS172780.</p>
+            <p>7. Wijdicks EFM, Bamlet WR, Maramattom BV, Manno EM, McClelland RL. Validation of a new coma scale: the FOUR score. Ann Neurol. 2005;58(4):585-93. doi:10.1002/ana.20611.</p>
+            <p>8. Al-Taie SF, Fedwi MM, Merza M, Alshahrani MY, Rekha MM, Kundlas M, et al. Evaluation of different sedation scales in the ICU management of COVID-19 patients. Sci Rep. 2025;15(1):28782. doi:10.1038/s41598-025-14421-1.</p>
+            <p>9. Sessler CN, Gosnell MS, Grap MJ, Brophy GM, O'Neal PV, Keane KA, et al. The Richmond Agitation-Sedation Scale: validity and reliability in adult intensive care unit patients. Am J Respir Crit Care Med. 2002;166(10):1338-44. doi:10.1164/rccm.2107138.</p>
+            <p>10. Talebi A, Ravari A, Mirzaei T, Moghadam Ahmadi A, Zakeri MA, Hermis AH, et al. Effect of nurse's verbal communication on the level of consciousness, pain, and agitation in anesthetized patients admitted to the intensive care unit: a double-blind clinical trial. BMC Anesthesiol. 2025;25(1):240. doi:10.1186/s12871-025-03071-5.</p>
+            <p>11. Ely EW, Truman B, Shintani A, Thomason JWW, Wheeler AP, Gordon S, et al. Monitoring sedation status over time in ICU patients: reliability and validity of the Richmond Agitation-Sedation Scale (RASS). JAMA. 2003;289(22):2983-91. doi:10.1001/jama.289.22.2983.</p>
+            <p>12. Li X, Zhang H, Zhang H, Jiang R, Wu S, Chen S, et al. Association of nurse-led targeted sedation-analgesia management with ventilation duration and sedation quality in mechanically ventilated patients. PLoS One. 2026;21(7):e0353344. doi:10.1371/journal.pone.0353344.</p>
+            <p>13. Su L, Liu C, Chang F, Tang B, Han L, Jiang H, et al. Selection strategy for sedation depth in critically ill patients on mechanical ventilation. BMC Med Inform Decis Mak. 2021;21(Suppl 2):79. doi:10.1186/s12911-021-01452-7.</p>
+            <p>14. Teasdale G, Jennett B. Assessment of coma and impaired consciousness. A practical scale. Lancet. 1974;2(7872):81-4. doi:10.1016/s0140-6736(74)91639-0.</p>
+            <p>15. Teasdale G, Maas A, Lecky F, Manley G, Stocchetti N, Murray G. The Glasgow Coma Scale at 40 years: standing the test of time. Lancet Neurol. 2014;13(8):844-54. doi:10.1016/S1474-4422(14)70120-6.</p>
           </div>
         </div>
       </div>
@@ -755,6 +925,8 @@
       { id: 'phenytoin', route: 'phenytoin', title: 'Fenitoína corrigida pela albumina', tag: 'Sheiner-Tozer • Nível sérico', desc: 'Fenitoína total corrigida pela albumina e fenitoína livre estimada, com avisos de limitação (UTI, função renal, valproato).' },
       { id: 'opioid', route: 'opioid', title: 'Conversão de opioides', tag: 'Rotação • MME', desc: 'Rotação entre opioides com razões do consenso MASCC-ASCO 2025, redução por tolerância cruzada, resgate e MME diário (CDC).' },
       { id: 'corticoid', route: 'corticoid', title: 'Equivalência de corticoides', tag: 'Glicocorticoides • VO/IV', desc: 'Conversão de dose entre hidrocortisona, prednisona, metilprednisolona, dexametasona e outros, ancorada em prednisona 5 mg = hidrocortisona 20 mg.' },
+      { id: 'drip', route: 'drip', title: 'Gotejamento de soro', tag: 'Macrogotas • Microgotas', desc: 'Gotas por minuto (macro e micro) e mL/h a partir do volume e do tempo de infusão.' },
+      { id: 'consciousness', route: 'consciousness', title: 'Nível de consciência', tag: 'GCS • GCS-P • RASS', desc: 'Glasgow com subescores e opção NT, GCS-Pupilas e RASS com descrição de cada nível e orientação sobre o CAM-ICU.' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
       { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
     ];
@@ -972,6 +1144,18 @@
         state.sedLastSource = 'dose';
         renderSedDrugUI();
       }
+      if (route === 'consciousness') {
+        ['ncE', 'ncV', 'ncM', 'ncPupils', 'ncRass'].forEach(id => { document.getElementById(id).value = ''; });
+        ncSetTab('gcs');
+        ncGcsCalculate();
+        ncRassCalculate();
+      }
+      if (route === 'drip') {
+        blank(['drVol', 'drTime']);
+        document.getElementById('drUnit').value = 'h';
+        document.getElementById('drFactor').value = '';
+        drCalculate();
+      }
       if (route === 'corticoid') {
         blank(['ccDose']);
         ['ccFrom', 'ccTo'].forEach(id => { document.getElementById(id).value = ''; });
@@ -995,7 +1179,7 @@
         phtCalculate();
       }
       if (route === 'renal') {
-        blank(['renalAge', 'renalCr', 'renalWeight', 'renalHeight']);
+        blank(['renalAge', 'renalCr', 'renalWeight', 'renalHeight', 'renalAcr']);
         document.getElementById('renalRaceBlack').checked = false;
         resetRenalSex();
       }
@@ -1023,6 +1207,8 @@
       if (route === 'phenytoin') { syncFavButtons(); phtCalculate(); }
       if (route === 'opioid') { syncFavButtons(); opCalculate(); opMmeCalculate(); }
       if (route === 'corticoid') { syncFavButtons(); ccCalculate(); }
+      if (route === 'drip') { syncFavButtons(); drCalculate(); }
+      if (route === 'consciousness') { syncFavButtons(); ncGcsCalculate(); ncRassCalculate(); }
     }
 
     function initTheme() {
@@ -1056,8 +1242,10 @@
         const matchSed = m.id === 'sedation' && [...SEDATION_DRUGS, ...BNM_DRUGS].some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
         const matchOp = m.id === 'opioid' && /opioid|opiace|morfin|oxicod|hidromorf|oximorf|hidrocod|tramadol|tapentad|fentan|metadon|buprenorf|codeín|codein|mme|rota[cç]/.test(q);
         const matchCc = m.id === 'corticoid' && /cortic|esteroid|prednis|dexameta|hidrocort|metilpred|betameta|deflaz|triamc|cortison|glicocort/.test(q);
+        const matchDr = m.id === 'drip' && /gotej|gota|macrogot|microgot|soro|equipo|infus|ml\/h|vaz[aã]o/.test(q);
+        const matchNc = m.id === 'consciousness' && /glasgow|gcs|rass|consci|coma|seda[cç]|agita|pupila|four|cam-icu|delirium|delírio|richmond/.test(q);
         const matchPht = m.id === 'phenytoin' && /fenito|phenyto|hidantal|hidantoina|sheiner|winter|tozer|albumina/.test(q);
-        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc;
+        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -1098,7 +1286,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -1461,6 +1649,8 @@
       const scr = PtBr.parse(document.getElementById('renalCr').value);
       const weight = PtBr.parse(document.getElementById('renalWeight').value);
       const height = PtBr.parse(document.getElementById('renalHeight').value);
+      const acr = PtBr.parse(document.getElementById('renalAcr').value);
+      const acrFilled = document.getElementById('renalAcr').value.trim() !== '';
       const black = document.getElementById('renalRaceBlack').checked;
       const isFemale = state.renalSex === 'F';
       const grid = document.getElementById('renalResultsGrid');
@@ -1512,14 +1702,39 @@
         : egfr21 >= 15 ? { cat: 'G4', faixa: '15–29', desc: 'gravemente diminuída', tone: 'rose' }
         : { cat: 'G5', faixa: '< 15', desc: 'falência renal', tone: 'rose' };
 
+      // Categoria A (RAC em mg/g) e mapa de risco KDIGO (G x A)
+      let aCard = null;
+      if (acrFilled && (acr === null || acr < 0 || acr > 100000)) {
+        aCard = { title: 'KDIGO 2024 — albuminúria (RAC)', val: 'Valor inválido', note: 'Informe a relação albumina/creatinina em mg/g (0 a 100000).', wide: true };
+      } else if (acrFilled) {
+        const a = acr < 30 ? { cat: 'A1', faixa: '< 30 mg/g', desc: 'normal a levemente aumentada', i: 0 }
+          : acr <= 300 ? { cat: 'A2', faixa: '30–300 mg/g', desc: 'moderadamente aumentada', i: 1 }
+          : { cat: 'A3', faixa: '> 300 mg/g', desc: 'gravemente aumentada', i: 2 };
+        const heat = { G1: [0, 1, 2], G2: [0, 1, 2], G3a: [1, 2, 3], G3b: [2, 3, 3], G4: [3, 3, 3], G5: [3, 3, 3] };
+        const risk = [
+          { t: 'baixo risco (se não houver outro marcador de lesão renal, não há DRC)', tone: 'emerald' },
+          { t: 'risco moderadamente aumentado', tone: 'yellow' },
+          { t: 'alto risco', tone: 'orange' },
+          { t: 'risco muito alto', tone: 'rose' }
+        ][heat[g.cat][a.i]];
+        aCard = {
+          title: 'KDIGO 2024 — albuminúria e risco',
+          val: `${g.cat}${a.cat} · RAC ${PtBr.fmt(acr, 1)} mg/g (${a.cat}, ${a.desc}) — ${risk.t}`,
+          note: 'Categoria A pela relação albumina/creatinina (mg/g); risco pelo mapa de cores do KDIGO (categorias G × A). Vale para DRC (alteração por mais de 3 meses): confirme a albuminúria em amostra repetida e não use em LRA.',
+          tone: kdigoTones[risk.tone],
+          wide: true
+        };
+      }
+
       const cards = [
         {
           title: 'KDIGO 2024 — categoria da TFG',
           val: `${g.cat} · ${g.faixa} mL/min/1,73m² — TFG ${g.desc}`,
-          note: 'Calculada pelo CKD-EPI 2021 indexado. A categoria G vale para DRC (alteração por mais de 3 meses); não use em LRA ou com creatinina instável. A categoria de albuminúria (A1 a A3) exige a relação albumina/creatinina e não é calculada aqui. Se a creatinina for pouco confiável (massa muscular muito baixa ou alta), o KDIGO recomenda confirmar com cistatina C.',
+          note: 'Calculada pelo CKD-EPI 2021 indexado. A categoria G vale para DRC (alteração por mais de 3 meses); não use em LRA ou com creatinina instável. Se a creatinina for pouco confiável (massa muscular muito baixa ou alta), o KDIGO recomenda confirmar com cistatina C.',
           tone: kdigoTones[g.tone],
           wide: true
         },
+        ...(aCard ? [aCard] : []),
         { title: 'CKD-EPI 2021 (sem raça)', val: `${PtBr.fmt(egfr21, 1)} mL/min/1,73m²`, note: bsaLine },
         { title: 'Cockcroft-Gault (ClCr)', val: `${PtBr.fmt(cg, 1)} mL/min`, note: 'Ajuste de fármacos (peso atual).' },
         { title: 'CKD-EPI 2009', val: `${PtBr.fmt(egfr09, 1)} mL/min/1,73m²`, note: black ? 'Com fator raça negra.' : 'Sem fator raça negra.' },
@@ -1549,7 +1764,7 @@
         mBtn.classList.remove('active');
         renalCalculate();
       });
-      ['renalAge', 'renalCr', 'renalWeight', 'renalHeight', 'renalRaceBlack'].forEach(id => {
+      ['renalAge', 'renalCr', 'renalWeight', 'renalHeight', 'renalAcr', 'renalRaceBlack'].forEach(id => {
         document.getElementById(id).addEventListener('input', renalCalculate);
         document.getElementById(id).addEventListener('change', renalCalculate);
       });
@@ -1558,6 +1773,7 @@
         document.getElementById('renalCr').value = '';
         document.getElementById('renalWeight').value = '';
         document.getElementById('renalHeight').value = '';
+        document.getElementById('renalAcr').value = '';
         document.getElementById('renalRaceBlack').checked = false;
         resetRenalSex();
         renalCalculate();
@@ -1864,6 +2080,190 @@
         </details>` + w.join('');
     }
 
+
+    // =========================================================================
+    // GOTEJAMENTO DE SORO (macrogotas e microgotas)
+    // =========================================================================
+    function drCalculate() {
+      const out = document.getElementById('drResults');
+      const box = (tone, html) => {
+        const t = { rose: 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200',
+                    amber: 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200',
+                    slate: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300' }[tone];
+        return `<div class="rounded-xl border ${t} p-3.5 text-xs font-medium">${html}</div>`;
+      };
+      const volRaw = document.getElementById('drVol').value.trim();
+      const tRaw = document.getElementById('drTime').value.trim();
+      const unit = document.getElementById('drUnit').value;
+      if (!volRaw || !tRaw || !document.getElementById('drFactor').value) { out.innerHTML = box('slate', 'Informe o volume, o tempo de infusão e o tipo de equipo para calcular.'); return; }
+      const vol = PtBr.parse(volRaw);
+      const t = PtBr.parse(tRaw);
+      if (vol === null || t === null) { out.innerHTML = box('rose', 'Valor inválido. Use apenas números.'); return; }
+      if (vol <= 0) { out.innerHTML = box('rose', 'Informe um volume maior que zero.'); return; }
+      if (vol > 10000) { out.innerHTML = box('rose', 'Volume fora do intervalo plausível (máximo 10000 mL). Confira o valor e a unidade.'); return; }
+      if (t <= 0) { out.innerHTML = box('rose', 'Informe um tempo maior que zero.'); return; }
+      const tMin = unit === 'h' ? t * 60 : t;
+      if (tMin > 10080) { out.innerHTML = box('rose', 'Tempo fora do intervalo plausível (máximo 168 horas).'); return; }
+      if (tMin < 1) { out.innerHTML = box('rose', 'Tempo menor que 1 minuto fora do intervalo plausível. Confira o valor e a unidade.'); return; }
+
+      const f = Number(document.getElementById('drFactor').value);
+      const isMicro = f === 60;
+      const mlh = vol / (tMin / 60);
+      const gpm = vol * f / tMin;
+      const fmt = (v, d) => PtBr.fmt(v, d);
+      const card = (title, big, sub) => `<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">${title}</div>
+          <div class="text-2xl font-extrabold">${big}</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400">${sub}</div></div>`;
+      const w = [];
+      if (mlh > 500) w.push(box('amber', `Vazão de ${fmt(mlh, 0)} mL/h: confirme o volume e o tempo e a via de acesso. Em gotejamento por gravidade, vazões altas ficam difíceis de contar e controlar.`));
+      if (!isMicro && gpm > 120) w.push(box('amber', `${fmt(gpm, 0)} macrogotas/min: gotejamento muito rápido para contar. Considere bomba de infusão ou reavalie o tempo.`));
+      w.push(box('slate', 'Estimativa: o número real de gotas por mL depende do equipo e da viscosidade da solução. Arredonde para gotas inteiras e reavalie o gotejamento durante a infusão.'));
+      const gName = isMicro ? 'microgotas' : 'macrogotas';
+      out.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${card(isMicro ? 'Microgotas' : 'Macrogotas', `${fmt(Math.round(gpm), 0)} ${isMicro ? 'microgotas' : 'gotas'}/min`, `${fmt(gpm, 1)} ${gName}/min exatas (${f} ${isMicro ? 'microgotas' : 'gotas'}/mL) • 1 a cada ${fmt(60 / gpm, 1)} s`)}
+          ${card('Vazão', `${fmt(mlh, 1)} mL/h`, `${fmt(vol, 0)} mL em ${fmt(t, 2).replace(/,00$/, '').replace(/(,\d)0$/, '$1')} ${unit === 'h' ? 'h' : 'min'}`)}
+        </div>` + w.join('');
+    }
+
+    function initDrip() {
+      ['drVol', 'drTime'].forEach(id => document.getElementById(id).addEventListener('input', drCalculate));
+      document.getElementById('drUnit').addEventListener('change', drCalculate);
+      document.getElementById('drFactor').addEventListener('change', drCalculate);
+      document.getElementById('drClearBtn').addEventListener('click', () => clearFields('drip'));
+      document.getElementById('drFavBtn').addEventListener('click', () => toggleFavModule('drip', 'de gotejamento de soro'));
+      drCalculate();
+    }
+
+
+    // =========================================================================
+    // NÍVEL DE CONSCIÊNCIA (GCS, GCS-P e RASS)
+    // =========================================================================
+    const NC_E = [[4, 'Espontânea'], [3, 'Ao estímulo verbal'], [2, 'À pressão (dor)'], [1, 'Nenhuma']];
+    const NC_V = [[5, 'Orientado'], [4, 'Confuso'], [3, 'Palavras inapropriadas'], [2, 'Sons incompreensíveis'], [1, 'Nenhuma']];
+    const NC_M = [[6, 'Obedece comandos'], [5, 'Localiza a dor'], [4, 'Flexão normal (retirada)'], [3, 'Flexão anormal (decorticação)'], [2, 'Extensão (descerebração)'], [1, 'Nenhuma']];
+    const NC_RASS = [
+      [4, 'Combativo, violento, risco imediato para a equipe'],
+      [3, 'Muito agitado; remove tubos ou cateteres; agressivo'],
+      [2, 'Agitado; movimentos frequentes não propositais; briga com o ventilador'],
+      [1, 'Inquieto/ansioso, movimentos não agressivos'],
+      [0, 'Alerta e calmo'],
+      [-1, 'Sonolento; despertar sustentado (>10 s) com contato visual à voz'],
+      [-2, 'Sedação leve; desperta brevemente (<10 s) com contato visual à voz'],
+      [-3, 'Sedação moderada; movimento ou abertura ocular à voz, sem contato visual'],
+      [-4, 'Sedação profunda; sem resposta à voz, resposta a estímulo físico'],
+      [-5, 'Não despertável; sem resposta à voz ou a estímulo físico']
+    ];
+
+    function ncBox(tone, html) {
+      const t = { rose: 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200',
+                  amber: 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200',
+                  emerald: 'border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200',
+                  slate: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300' }[tone];
+      return `<div class="rounded-xl border ${t} p-3.5 text-xs font-medium">${html}</div>`;
+    }
+
+    function ncFillSelects() {
+      const fill = (id, rows) => {
+        document.getElementById(id).innerHTML = '<option value="">Selecione…</option>' +
+          rows.map(([v, d]) => `<option value="${v}">${v} · ${d}</option>`).join('') +
+          '<option value="NT">NT · Não testável</option>';
+      };
+      fill('ncE', NC_E); fill('ncV', NC_V); fill('ncM', NC_M);
+      document.getElementById('ncPupils').innerHTML = '<option value="">Não avaliado</option><option value="0">0 · Ambas reativas</option><option value="1">1 · Uma pupila não reativa</option><option value="2">2 · Duas pupilas não reativas</option>';
+      document.getElementById('ncRass').innerHTML = '<option value="">Selecione…</option>' +
+        NC_RASS.map(([v, d]) => `<option value="${v}">${v > 0 ? '+' + v : (v < 0 ? '−' + Math.abs(v) : '0')} · ${d}</option>`).join('');
+    }
+
+    function ncSetTab(tab) {
+      const g = tab === 'gcs';
+      document.getElementById('ncPanelGcs').classList.toggle('hidden', !g);
+      document.getElementById('ncPanelRass').classList.toggle('hidden', g);
+      document.getElementById('ncTabGcs').classList.toggle('active', g);
+      document.getElementById('ncTabRass').classList.toggle('active', !g);
+    }
+
+    function ncGcsCalculate() {
+      const out = document.getElementById('ncGcsResults');
+      const e = document.getElementById('ncE').value, v = document.getElementById('ncV').value, m = document.getElementById('ncM').value;
+      const pup = document.getElementById('ncPupils').value;
+      if (!e || !v || !m) { out.innerHTML = ncBox('slate', 'Selecione abertura ocular, resposta verbal e resposta motora (ou NT, se não testável).'); return; }
+      const sub = `E${e}V${v}M${m}`;
+      const nt = [e, v, m].some(x => x === 'NT');
+      const card = (title, big, subtxt, tone) => `<div class="rounded-2xl border ${tone || 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60'} p-4 space-y-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">${title}</div>
+          <div class="text-2xl font-extrabold">${big}</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400">${subtxt}</div></div>`;
+      const w = [];
+      let cards = '';
+      if (nt) {
+        cards = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${card('Subescores', sub, 'Componente não testável: o total e o GCS-P não são calculados.')}</div>`;
+        w.push(ncBox('amber', '<strong>Total não calculado.</strong> Há componente não testável (NT). Relate os subescores e nunca use 15 como padrão. Em intubados, o verbal costuma ser não testável; considere o RASS e, em pacientes críticos, o escore FOUR (ref. 7), que não depende da resposta verbal.'));
+        if (pup !== '') w.push(ncBox('slate', 'O GCS-P exige o GCS total e, por isso, não foi calculado.'));
+      } else {
+        const total = Number(e) + Number(v) + Number(m);
+        const cls = total <= 8 ? { t: 'Grave (3 a 8)', tone: 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30' }
+          : total <= 12 ? { t: 'Moderado (9 a 12)', tone: 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30' }
+          : { t: 'Leve (13 a 15)', tone: 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30' };
+        let pCard = '';
+        if (pup !== '') {
+          const gp = total - Number(pup);
+          pCard = card('GCS-P', `${gp}`, `GCS ${total} − ${pup} pupila(s) não reativa(s) • faixa de 1 a 15`);
+        }
+        cards = `<div class="grid grid-cols-1 md:grid-cols-${pup !== '' ? '3' : '2'} gap-4">
+          ${card('GCS total', `${total}`, `Subescores: ${sub}`)}
+          ${card('Classificação usual (TCE)', cls.t, total <= 8 ? 'Escores de 3 a 8 costumam definir coma (ref. 1); no estudo TRACK-TBI, coma só foi possível com 3 a 6.' : 'Classificação usual em trauma cranioencefálico.', cls.tone)}
+          ${pCard}</div>`;
+        if (total >= 7 && total <= 11) w.push(ncBox('slate', 'Entre 7 e 11, combinações diferentes com o mesmo total podem corresponder a estados de consciência distintos. Relate os subescores.'));
+        if (pup !== '') w.push(ncBox('slate', 'O GCS-P não substitui o GCS: mantenha o GCS para o seguimento evolutivo. Manter a reatividade pupilar como variável separada preserva mais informação prognóstica do que o escore combinado.'));
+        else w.push(ncBox('slate', 'Opcional em TCE: informe o número de pupilas não reativas para calcular o GCS-P.'));
+      }
+      w.push(ncBox('amber', '<strong>Limitações do GCS:</strong> o total tem poder prognóstico moderado e é mais útil para prever óbito em populações do que o desfecho funcional individual. A confiabilidade depende de treinamento. Em pacientes intubados e sedados o GCS é limitado: use também o RASS.'));
+      out.innerHTML = cards + w.join('');
+    }
+
+    function ncRassCalculate() {
+      const out = document.getElementById('ncRassResults');
+      const raw = document.getElementById('ncRass').value;
+      if (raw === '') { out.innerHTML = ncBox('slate', 'Selecione o nível do RASS observado.'); return; }
+      const lvl = Number(raw);
+      const row = NC_RASS.find(r => r[0] === lvl);
+      const sign = lvl > 0 ? '+' + lvl : (lvl < 0 ? '−' + Math.abs(lvl) : '0');
+      let cat, tone;
+      if (lvl >= 1) { cat = 'Agitação'; tone = 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'; }
+      else if (lvl === 0) { cat = 'Alerta e calmo'; tone = 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30'; }
+      else if (lvl === -3) { cat = 'Limítrofe: sedação profunda (−5 a −3) ou leve (−3 a 0), conforme o estudo'; tone = 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'; }
+      else if (lvl >= -2) { cat = 'Sedação leve (−3 a 0 nos estudos)'; tone = 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60'; }
+      else { cat = 'Sedação profunda (−5 a −3 nos estudos)'; tone = 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30'; }
+      const w = [];
+      if (lvl >= -3) w.push(ncBox('emerald', '<strong>CAM-ICU aplicável:</strong> o CAM-ICU só pode ser aplicado com RASS ≥ −3.'));
+      else w.push(ncBox('amber', '<strong>CAM-ICU não aplicável:</strong> com RASS abaixo de −3 a sedação é profunda demais para avaliar delirium. Repita o teste depois.'));
+      w.push(ncBox('slate', 'O RASS orienta o ajuste de sedação em pacientes ventilados, no contexto de sedação guiada por metas, evitando sedação profunda desnecessária. O escore reflete a resposta aos estímulos auditivo e físico.'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border ${tone} p-4 space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">RASS</div>
+            <div class="text-2xl font-extrabold">${sign}</div>
+            <div class="text-xs text-slate-700 dark:text-slate-300">${row[1]}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Categoria</div>
+            <div class="text-lg font-extrabold">${cat}</div>
+          </div></div>` + w.join('');
+    }
+
+    function initConsciousness() {
+      ncFillSelects();
+      ['ncE', 'ncV', 'ncM', 'ncPupils'].forEach(id => document.getElementById(id).addEventListener('change', ncGcsCalculate));
+      document.getElementById('ncRass').addEventListener('change', ncRassCalculate);
+      document.getElementById('ncTabGcs').addEventListener('click', () => ncSetTab('gcs'));
+      document.getElementById('ncTabRass').addEventListener('click', () => ncSetTab('rass'));
+      document.getElementById('ncClearBtn').addEventListener('click', () => clearFields('consciousness'));
+      document.getElementById('ncFavBtn').addEventListener('click', () => toggleFavModule('consciousness', 'de nível de consciência'));
+      ncGcsCalculate();
+      ncRassCalculate();
+    }
+
     function initCorticoid() {
       ccFillSelects();
       document.getElementById('ccFrom').addEventListener('change', e => {
@@ -1891,6 +2291,8 @@
       initPhenytoin();
       initOpioid();
       initCorticoid();
+      initDrip();
+      initConsciousness();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
