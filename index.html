@@ -340,6 +340,58 @@
       </div>
     </section>
 
+    <!-- ROTA: FENITOÍNA CORRIGIDA -->
+    <section id="route-phenytoin" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Fenitoína corrigida pela albumina</h2>
+            <button type="button" id="phtFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="phtClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Estimativa, não substitui a dosagem de fenitoína livre.</strong> A equação de Sheiner-Tozer (Winter-Tozer) é enviesada e imprecisa em vários subgrupos, principalmente em pacientes de UTI, com hipoalbuminemia grave ou com disfunção renal.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="phtTotal" class="block text-xs font-bold mb-1">Fenitoína total observada</label>
+            <div class="flex gap-2">
+              <input id="phtTotal" type="text" inputmode="decimal" placeholder="Ex.: 8" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+              <select id="phtTotalUnit" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold"><option value="ugml">µg/mL</option><option value="umol">µmol/L</option></select>
+            </div>
+          </div>
+          <div>
+            <label for="phtAlb" class="block text-xs font-bold mb-1">Albumina sérica</label>
+            <div class="flex gap-2">
+              <input id="phtAlb" type="text" inputmode="decimal" placeholder="Ex.: 2,0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+              <select id="phtAlbUnit" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold"><option value="gdl">g/dL</option><option value="gl">g/L</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-semibold">
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="phtRenal" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>ClCr &lt; 20 mL/min ou hemodiálise <span class="block font-medium text-slate-500">(usa coeficiente 0,1 em vez de 0,2)</span></span></label>
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="phtValproate" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Uso de valproato <span class="block font-medium text-slate-500">(ou outro deslocador de ligação: AAS, sulfonamidas)</span></span></label>
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="phtIcu" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Paciente internado em UTI <span class="block font-medium text-slate-500">(desempenho ruim da equação)</span></span></label>
+        </div>
+
+        <div id="phtResults" class="space-y-3"></div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As referências citadas (ref. n) e a descrição da fórmula estão em Metodologia e Referências, Parte IV.</p>
+          <p>Fatores de viés: albumina, temperatura do ensaio de fenitoína livre, momento da coleta e estado de equilíbrio, função renal, idade, medicações associadas e tipo de paciente (ref. 1). Colete em estado de equilíbrio.</p>
+          <p>Na prática, alguns serviços só corrigem com albumina &lt; 3,5 g/dL ou ClCr &lt; 25 mL/min; outros usam albumina ≤ 3,2 g/dL. Este app calcula sempre que os dados são informados.</p>
+          <p>Com hipoalbuminemia e disfunção renal grave, nenhum coeficiente testado teve boa acurácia; dosar a fenitoína livre diretamente. Com albumina normal e disfunção renal leve a moderada, sem deslocadores, a fração livre não muda e o nível total reflete o livre.</p>
+          <p>Faixa terapêutica de 10 a 20 µg/mL refere-se ao nível total corrigido (meta ≥ 10 µg/mL na ref. 3); a faixa da fração livre (cerca de 1 a 2 µg/mL) é conhecimento clínico geral.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
     <section id="route-methodology" class="route-section hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
@@ -379,6 +431,32 @@
             <p>• Dopamina: bula, InCor e Sírio-Libanês (concentração máxima 3.200 mcg/mL)</p>
             <p>• Nitroprussiato e nitroglicerina: bulas (Nipride/Nitroprus/Nitrop e Tridil) e Sírio-Libanês; não constam no manual do InCor</p>
             <p class="font-bold">• Livro da Manole: ainda não consultado. O guia do Sírio-Libanês é de 2014/2015, mais antigo que o manual do InCor (2021). Conferir antes do uso clínico.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte IV — Fenitoína corrigida pela albumina (Sheiner-Tozer / Winter-Tozer)</h3>
+            <p class="font-bold pt-1">Fórmula</p>
+            <p>• Fenitoína corrigida (µg/mL) = fenitoína total observada ÷ [(CF × albumina) + 0,1], com fenitoína em µg/mL e albumina em g/dL (ref. 1).</p>
+            <p>• CF = 0,2 (padrão) ou 0,1 (ClCr &lt; 20 mL/min ou hemodiálise). A forma geral é: fenitoína livre estimada = fenitoína total × fração livre ÷ (CF × albumina + 0,1).</p>
+            <p>• Fenitoína livre estimada = corrigida × 0,1 (fração livre de 10%, valor médio medido em UTI neurológica na ref. 8 e adotado como convenção na ref. 4).</p>
+            <p>• Conversões: fenitoína µmol/L ÷ 3,96 = µg/mL (massa molar ≈ 252 g/mol); albumina g/L ÷ 10 = g/dL.</p>
+            <p>• Faixa terapêutica de 10 a 20 µg/mL refere-se ao nível total corrigido (meta ≥ 10 µg/mL na ref. 3); a faixa da fração livre (cerca de 1 a 2 µg/mL) é conhecimento clínico geral.</p>
+            <p>• Na prática, alguns serviços só corrigem com albumina &lt; 3,5 g/dL ou ClCr &lt; 25 mL/min; outros usam albumina ≤ 3,2 g/dL. O app calcula sempre que os dados são informados.</p>
+            <p class="font-bold pt-1">Limitações</p>
+            <p>• Estimativa: a equação é enviesada e imprecisa em vários subgrupos. Fatores de viés: albumina, temperatura do ensaio de fenitoína livre, momento da coleta e estado de equilíbrio, função renal, idade, medicações associadas e tipo de paciente (ref. 1).</p>
+            <p>• Pacientes críticos: desempenho ruim; a fenitoína livre não pode ser estimada com acurácia pelas equações disponíveis, principalmente em UTI (refs. 5 e 8).</p>
+            <p>• Hipoalbuminemia com disfunção renal: dosar a fenitoína livre diretamente; com disfunção renal grave, nenhum coeficiente testado teve acurácia (P20) acima de 45% (ref. 6).</p>
+            <p>• Hemodiálise: o coeficiente 0,1 superestimou a fenitoína livre nas refs. 4 e 2; o valor corrigido pode estar alto demais.</p>
+            <p>• Albumina normal, com disfunção renal leve a moderada e sem deslocadores de ligação: a fração livre não muda e o nível total reflete o livre (ref. 6).</p>
+            <p>• Deslocadores (ácido valproico, AAS, sulfonamidas) alteram a ligação e invalidam a correção; com valproato o app não calcula o valor corrigido.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Kiang TK, Ensom MH. A comprehensive review on the predictive performance of the Sheiner-Tozer and derivative equations for the correction of phenytoin concentrations. Ann Pharmacother. 2016;50(4):311-25.</p>
+            <p>2. Palumbo AM, Soliman A, Cloud K, Tran K, Alzghari SK, Taburyanskaya M. Impact of population-specific phenytoin correction factors on estimation of free phenytoin concentrations in a community teaching hospital. Ann Pharmacother. 2026 Aug 6:10600280261470029.</p>
+            <p>3. Kim CS, Tran LK, Goodberlet MZ, Szumita PM, Marino KK. Evaluation of goal phenytoin levels after an initial intravenous loading dose at an academic medical center. Ann Pharmacother. 2024;58(2):148-55.</p>
+            <p>4. Soriano VV, Tesoro EP, Kane SP. Characterization of free phenytoin concentrations in end-stage renal disease using the Winter-Tozer equation. Ann Pharmacother. 2017;51(8):669-74.</p>
+            <p>5. Barra ME, Phillips KM, Chung DY, Rosenthal ES. A novel correction equation avoids high-magnitude errors in interpreting therapeutic drug monitoring of phenytoin among critically ill patients. Ther Drug Monit. 2020;42(4):617-25.</p>
+            <p>6. Montgomery MC, Chou JW, McPharlin TO, Baird GS, Anderson GD. Predicting unbound phenytoin concentrations: effects of albumin concentration and kidney dysfunction. Pharmacotherapy. 2019;39(7):756-66.</p>
+            <p>7. Tobler A, Hösli R, Mühlebach S, Huber A. Free phenytoin assessment in patients: measured versus calculated blood serum levels. Int J Clin Pharm. 2016;38(2):303-9.</p>
+            <p>8. Kane SP, Bress AP, Tesoro EP. Characterization of unbound phenytoin concentrations in neurointensive care unit patients using a revised Winter-Tozer equation. Ann Pharmacother. 2013;47(5):628-36.</p>
           </div>
         </div>
       </div>
@@ -469,6 +547,7 @@
       { id: 'dva', route: 'dva', title: 'Drogas Vasoativas (DVA)', tag: 'MAV • Infusão Contínua', desc: 'Cálculo bidirecional, conversão sal→base e alertas AVP/CVC.' },
       { id: 'sedation', route: 'sedation', title: 'Sedoanalgesia & BNM', tag: 'MAV • TOF / PRIS', desc: 'Separação entre sedoanalgesia e BNM com alerta automático para Propofol.' },
       { id: 'renal', route: 'renal', title: 'Função Renal (KDIGO 2024)', tag: 'TFGe • ClCr', desc: 'CKD-EPI 2021, Cockcroft-Gault, CKD-EPI 2009, MDRD-4 e Mosteller.' },
+      { id: 'phenytoin', route: 'phenytoin', title: 'Fenitoína corrigida pela albumina', tag: 'Sheiner-Tozer • Nível sérico', desc: 'Fenitoína total corrigida pela albumina e fenitoína livre estimada, com avisos de limitação (UTI, função renal, valproato).' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
       { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
     ];
@@ -686,6 +765,13 @@
         state.sedLastSource = 'dose';
         renderSedDrugUI();
       }
+      if (route === 'phenytoin') {
+        blank(['phtTotal', 'phtAlb']);
+        document.getElementById('phtTotalUnit').value = 'ugml';
+        document.getElementById('phtAlbUnit').value = 'gdl';
+        ['phtRenal', 'phtValproate', 'phtIcu'].forEach(id => { document.getElementById(id).checked = false; });
+        phtCalculate();
+      }
       if (route === 'renal') {
         blank(['renalAge', 'renalCr', 'renalWeight', 'renalHeight']);
         document.getElementById('renalRaceBlack').checked = false;
@@ -712,6 +798,7 @@
       if (route === 'dva') syncDvaFavBtn();
       if (route === 'sedation') syncSedFavBtn();
       if (route === 'renal') { syncRenalFavBtn(); renalCalculate(); }
+      if (route === 'phenytoin') { syncFavButtons(); phtCalculate(); }
     }
 
     function initTheme() {
@@ -743,7 +830,8 @@
         const matchMod = `${m.title} ${m.tag} ${m.desc}`.toLowerCase().includes(q);
         const matchDva = m.id === 'dva' && DVA_DRUGS.some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
         const matchSed = m.id === 'sedation' && [...SEDATION_DRUGS, ...BNM_DRUGS].some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
-        return matchMod || matchDva || matchSed;
+        const matchPht = m.id === 'phenytoin' && /fenito|phenyto|hidantal|hidantoina|sheiner|winter|tozer|albumina/.test(q);
+        return matchMod || matchDva || matchSed || matchPht;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -784,7 +872,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -1253,6 +1341,86 @@
     }
 
     // =========================================================================
+    // FENITOÍNA CORRIGIDA PELA ALBUMINA (Sheiner-Tozer / Winter-Tozer)
+    // =========================================================================
+    function phtCalculate() {
+      const out = document.getElementById('phtResults');
+      const box = (tone, html) => {
+        const t = { rose: 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200',
+                    amber: 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200',
+                    slate: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300' }[tone];
+        return `<div class="rounded-xl border ${t} p-3.5 text-xs font-medium">${html}</div>`;
+      };
+      const totalRaw = PtBr.parse(document.getElementById('phtTotal').value);
+      const albRaw = PtBr.parse(document.getElementById('phtAlb').value);
+      const renal = document.getElementById('phtRenal').checked;
+      const valpro = document.getElementById('phtValproate').checked;
+      const icu = document.getElementById('phtIcu').checked;
+
+      if (totalRaw === null || albRaw === null) {
+        out.innerHTML = box('slate', 'Informe a fenitoína total e a albumina para calcular.');
+        return;
+      }
+      const total = document.getElementById('phtTotalUnit').value === 'umol' ? totalRaw / 3.96 : totalRaw;   // µg/mL
+      const alb = document.getElementById('phtAlbUnit').value === 'gl' ? albRaw / 10 : albRaw;                // g/dL
+
+      if (total <= 0 || total > 100) { out.innerHTML = box('rose', 'Fenitoína total fora do intervalo plausível (0 a 100 µg/mL). Confira o valor e a unidade.'); return; }
+      if (alb < 0.5 || alb > 6) { out.innerHTML = box('rose', 'Albumina fora do intervalo plausível (0,5 a 6 g/dL). Confira o valor e a unidade.'); return; }
+
+      const warnings = [];
+      const needFree = icu || valpro || (alb < 3.5 && renal);
+
+      if (valpro) {
+        out.innerHTML = box('rose', '<strong>Correção não aplicável.</strong> Ácido valproico e outros deslocadores de ligação (AAS, sulfonamidas) alteram a ligação às proteínas e invalidam a equação. <strong>Dose a fenitoína livre diretamente.</strong>')
+          + (icu ? box('amber', 'Paciente de UTI: o desempenho das equações também é ruim neste cenário.') : '');
+        return;
+      }
+
+      const cf = renal ? 0.1 : 0.2;
+      const corrected = total / ((cf * alb) + 0.1);
+      const free = corrected * 0.1;
+      const fmt = PtBr.fmt;
+
+      let status, tone;
+      if (corrected < 10) { status = 'Abaixo da faixa terapêutica (10 a 20 µg/mL)'; tone = 'border-yellow-300 bg-yellow-50 dark:border-yellow-800 dark:bg-yellow-950/30'; }
+      else if (corrected <= 20) { status = 'Dentro da faixa terapêutica (10 a 20 µg/mL)'; tone = 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30'; }
+      else { status = 'Acima da faixa terapêutica (10 a 20 µg/mL)'; tone = 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30'; }
+
+      if (needFree) warnings.push(box('rose', '<strong>Preferível dosar a fenitoína livre.</strong> ' + [
+        icu ? 'Em UTI as equações disponíveis não estimam a fenitoína livre com acurácia (refs. 5 e 8).' : '',
+        (alb < 3.5 && renal) ? 'Hipoalbuminemia com disfunção renal grave: nenhum coeficiente testado teve acurácia (P20) acima de 45% (ref. 6).' : ''
+      ].filter(Boolean).join(' ')));
+      if (renal) warnings.push(box('amber', 'Em hemodiálise, o coeficiente 0,1 superestimou a fenitoína livre em dois estudos (refs. 4 e 2); o valor corrigido acima pode estar alto demais. Considere dosar a fenitoína livre.'));
+      if (!renal && alb < 3.5) warnings.push(box('slate', 'Hipoalbuminemia com qualquer grau de disfunção renal (TFGe &lt; 90 mL/min/1,73 m²): a acurácia da equação cai e a fenitoína livre deve ser medida diretamente (ref. 6).'));
+      if (!renal && alb >= 3.5 && !icu) warnings.push(box('slate', 'Albumina normal, sem disfunção renal grave e sem deslocadores: a fração livre em geral não muda e o nível total reflete o livre (ref. 6).'));
+      warnings.push(box('amber', '<strong>Estimativa:</strong> a equação de Sheiner-Tozer é enviesada e imprecisa em vários subgrupos. Interprete junto com o quadro clínico e colete em estado de equilíbrio.'));
+
+      out.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border ${tone} p-4 space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Fenitoína total corrigida</div>
+            <div class="text-2xl font-extrabold">${fmt(corrected, 1)} µg/mL</div>
+            <div class="text-xs font-semibold">${status}</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">≈ ${fmt(corrected * 3.96, 0)} µmol/L · observada: ${fmt(total, 1)} µg/mL · coeficiente (CF) ${fmt(cf, 1)}${renal ? ' (ClCr &lt; 20 mL/min ou hemodiálise)' : ''}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Fenitoína livre estimada</div>
+            <div class="text-2xl font-extrabold">${fmt(free, 2)} µg/mL</div>
+            <div class="text-xs font-semibold">Referência da fração livre: cerca de 1 a 2 µg/mL</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">Corrigida × 0,1 (fração livre normal de 10%). Valor estimado, não medido.</div>
+          </div>
+        </div>` + warnings.join('');
+    }
+
+    function initPhenytoin() {
+      ['phtTotal', 'phtAlb'].forEach(id => document.getElementById(id).addEventListener('input', phtCalculate));
+      ['phtTotalUnit', 'phtAlbUnit', 'phtRenal', 'phtValproate', 'phtIcu'].forEach(id => document.getElementById(id).addEventListener('change', phtCalculate));
+      document.getElementById('phtClearBtn').addEventListener('click', () => clearFields('phenytoin'));
+      document.getElementById('phtFavBtn').addEventListener('click', () => toggleFavModule('phenytoin', 'de fenitoína corrigida'));
+      phtCalculate();
+    }
+
+    // =========================================================================
     // BOOTSTRAP
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
@@ -1260,6 +1428,7 @@
       initDva();
       initSedation();
       initRenal();
+      initPhenytoin();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
