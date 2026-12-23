@@ -392,6 +392,93 @@
       </div>
     </section>
 
+    <!-- ROTA: CONVERSÃO DE OPIOIDES -->
+    <section id="route-opioid" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Conversão de opioides</h2>
+            <button type="button" id="opFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="opClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Todas as tabelas de conversão são estimativas aproximadas</strong>, baseadas em evidência fraca (no máximo nível IIB), e nenhum ensaio clínico randomizado de troca de opioides foi realizado (refs. 1 a 3). O resultado não substitui o julgamento clínico.
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="opTabRot" class="subtab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Rotação (conversão)</button>
+          <button type="button" id="opTabMme" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">MME diário (CDC)</button>
+        </div>
+
+        <div id="opPanelRot" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="opFrom" class="block text-xs font-bold mb-1">Opioide atual</label>
+              <select id="opFrom" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+            </div>
+            <div>
+              <label id="opDoseLabel" for="opDose" class="block text-xs font-bold mb-1">Dose total em 24 h</label>
+              <input id="opDose" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            </div>
+            <div>
+              <label for="opTo" class="block text-xs font-bold mb-1">Novo opioide</label>
+              <select id="opTo" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+            </div>
+            <div>
+              <label for="opRed" class="block text-xs font-bold mb-1">Redução por tolerância cruzada incompleta</label>
+              <select id="opRed" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold">
+                <option value="25">25% (faixa de 25 a 50%)</option>
+                <option value="30">30%</option>
+                <option value="50">50%</option>
+                <option value="70">70% (inicia com 30% da dose equianalgésica)</option>
+                <option value="0">0% (inicia com 100% da dose equianalgésica)</option>
+              </select>
+            </div>
+            <div>
+              <label for="opSplit" class="block text-xs font-bold mb-1">Fracionar a dose diária em</label>
+              <select id="opSplit" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold">
+                <option value="">Selecione…</option>
+                <option value="1">1 dose (24/24 h)</option>
+                <option value="2">2 doses (12/12 h)</option>
+                <option value="3">3 doses (8/8 h)</option>
+                <option value="4">4 doses (6/6 h)</option>
+                <option value="6">6 doses (4/4 h)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-semibold">
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="opFlagAge" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Idoso ou frágil</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="opFlagAdv" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Efeitos adversos intoleráveis<span class="block font-medium text-slate-500">(ex.: delirium)</span></span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="opFlagEsc" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Escalonamento rápido recente</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="opFlagOrg" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Insuficiência renal ou hepática</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="opFlagSed" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Sedação basal ou comedicação sedativa</span></label>
+          </div>
+          <div id="opResults" class="space-y-3"></div>
+        </div>
+
+        <div id="opPanelMme" class="hidden space-y-4">
+          <p class="text-xs text-slate-600 dark:text-slate-400">Informe a dose diária de cada opioide em uso. Os fatores do CDC (ref. 5) estimam a exposição e o risco; não equivalem a uma tabela de rotação.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div><label for="opM_codeina" class="block text-xs font-bold mb-1">Codeína VO (mg/dia)</label><input id="opM_codeina" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="opM_morfina" class="block text-xs font-bold mb-1">Morfina VO (mg/dia)</label><input id="opM_morfina" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="opM_oxicodona" class="block text-xs font-bold mb-1">Oxicodona VO (mg/dia)</label><input id="opM_oxicodona" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="opM_tramadol" class="block text-xs font-bold mb-1">Tramadol VO (mg/dia)</label><input id="opM_tramadol" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            </div>
+          <div id="opMmeResults" class="space-y-3"></div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As razões de conversão, os fatores de MME, as regras de segurança e as referências (ref. n) estão em Metodologia e Referências, Parte V.</p>
+          <p>Metadona e buprenorfina não têm cálculo de rotação neste app: encaminhe a protocolo local ou especialista. Doses muito altas e função orgânica instável também pedem protocolo local ou especialista (refs. 10 e 11).</p>
+          <p>Considere a via de administração e a comedicação sedativa. A calculadora Opiate Conversion (MDCalc) serve para conferir a conversão, não como base primária da prescrição.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
     <section id="route-methodology" class="route-section hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
@@ -457,6 +544,46 @@
             <p>6. Montgomery MC, Chou JW, McPharlin TO, Baird GS, Anderson GD. Predicting unbound phenytoin concentrations: effects of albumin concentration and kidney dysfunction. Pharmacotherapy. 2019;39(7):756-66.</p>
             <p>7. Tobler A, Hösli R, Mühlebach S, Huber A. Free phenytoin assessment in patients: measured versus calculated blood serum levels. Int J Clin Pharm. 2016;38(2):303-9.</p>
             <p>8. Kane SP, Bress AP, Tesoro EP. Characterization of unbound phenytoin concentrations in neurointensive care unit patients using a revised Winter-Tozer equation. Ann Pharmacother. 2013;47(5):628-36.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte V — Conversão de opioides</h3>
+            <p class="font-bold pt-1">Método</p>
+            <p>• Todas as conversões passam por morfina VO por 24 h: dose equianalgésica no novo opioide = (dose atual × fator do opioide atual) ÷ fator do novo opioide. Depois, aplica-se a redução por tolerância cruzada incompleta.</p>
+            <p>• Fator = mg de morfina VO por 1 mg do fármaco (mcg para o fentanil IV; mcg/h para o fentanil transdérmico).</p>
+            <p class="font-bold pt-1">Razões de conversão (consenso MASCC-ASCO-AAHPM-HPNA-NICSO 2025, ref. 2)</p>
+            <p>• Morfina VO → oxicodona VO 1,5:1 (fator 1,5); morfina VO → hidromorfona VO 5:1 (fator 5); morfina VO → oximorfona VO 3:1 (fator 3)</p>
+            <p>• Oxicodona VO → morfina VO entre 1:1 e 1:2 (o app usa 1,5); oxicodona VO → oxicodona IV 2:1 (fator da IV: 3)</p>
+            <p>• Hidrocodona VO → morfina VO 1:1; tramadol VO → morfina VO 10:1 (fator 0,1); tapentadol VO → morfina VO 3:1 (fator 0,33)</p>
+            <p>• Qualquer opioide SC → IV 1:1</p>
+            <p>• Codeína VO (fora da tabela do consenso): o app usa o fator 0,15 do CDC (ref. 5), ou seja, 1 mg de codeína VO ≈ 0,15 mg de morfina VO</p>
+            <p>• Pesquisa internacional (ref. 4), razões modais: morfina IV → VO 3:1 (fator da IV e da SC: 3); fentanil transdérmico 2,4 mg de MME por mcg/h; morfina IV → fentanil IV 10:1 (mg para mcg), usado como 10 mcg de fentanil IV por 1 mg de morfina IV (fator 0,3 por mcg)</p>
+            <p>• A revisão de escopo que embasou o consenso classificou a evidência no máximo como nível IIB (ref. 3). Não há ensaio clínico randomizado de troca de opioides.</p>
+            <p>• O app não inclui hidromorfona, hidrocodona, oximorfona, tapentadol, oxicodona IV e fentanil transdérmico, por não serem padronizados no Brasil, nem metadona e buprenorfina, que não têm cálculo de rotação; as razões e fatores desta parte são os das fontes, para documentação.</p>
+            <p class="font-bold pt-1">Fatores de MME (CDC 2016, ref. 5; mg/dia × fator)</p>
+            <p>• Codeína 0,15; hidrocodona 1; hidromorfona 4; morfina 1; oxicodona 1,5; oximorfona 3; tapentadol 0,4; fentanil transdérmico 2,4 por mcg/h</p>
+            <p>• Metadona: 1 a 20 mg/dia, fator 4; 21 a 40 mg, 8; 41 a 60 mg, 10; 61 a 80 mg, 12 (sem fator definido acima de 80 mg/dia)</p>
+            <p>• Servem para estimar exposição e risco, não são tabela de rotação. O CDC ressalta que se desconhece se o tapentadol se associa a overdose da mesma forma dose-dependente. Diferenças: hidromorfona 5 (consenso) × 4 (CDC); tapentadol 0,33 (consenso) × 0,4 (CDC).</p>
+            <p class="font-bold pt-1">Regras de segurança</p>
+            <p>• Reduzir a dose equianalgésica em 25 a 50% na rotação, por tolerância cruzada incompleta (refs. 6 a 8)</p>
+            <p>• Redução de cerca de 50%: doses altas (morfina ≥ 1 g/24 h ou equivalente), idosos ou frágeis, efeitos adversos intoleráveis (ex.: delirium) ou escalonamento rápido recente. Insuficiência renal ou hepática e sedação basal justificam conduta mais conservadora (refs. 1 e 8)</p>
+            <p>• Esquemas de uma calculadora publicada: iniciar com 30%, 50% ou 100% da dose equianalgésica, com ajuste conforme a resposta (ref. 9)</p>
+            <p>• Resgate: em pacientes tolerantes e estáveis, cerca de 10 a 15% da dose efetiva de 24 h, ajustado por via e reavaliado (ref. 6)</p>
+            <p>• Metadona, fentanil transdérmico, doses muito altas e função orgânica instável: alerta e encaminhamento a protocolo local ou especialista. Na metadona a potência relativa com uso regular é muito maior que a esperada (refs. 1 e 6)</p>
+            <p>• Metadona: não há consenso sobre o melhor método de rotação; a evidência vem principalmente de estudos observacionais heterogêneos, e a conversão rápida teve pior analgesia e mais eventos adversos que a troca em 3 dias (ref. 10). A diretriz francesa considera inadequada a rotação por razões fixas de equianalgesia e recomenda razões que priorizam a segurança, com nova titulação por resgate (ref. 11)</p>
+            <p>• Buprenorfina: agonista parcial, sem razão fixa com agonistas plenos; conversão apenas como estimativa grosseira</p>
+            <p>• A calculadora Opiate Conversion (MDCalc) serve para conferir a conversão, não como base primária da prescrição. Documentar a fonte de cada razão e a versão da tabela.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. World Health Organization. WHO guidelines for the pharmacological and radiotherapeutic management of cancer pain in adults and adolescents. Geneva: World Health Organization; 2018.</p>
+            <p>2. Davis MP, Davies A, McPherson ML, et al. Opioid conversion in adults with cancer: MASCC-ASCO-AAHPM-HPNA-NICSO guideline. Support Care Cancer. 2025. doi:10.1007/s00520-025-09286-z.</p>
+            <p>3. Davis MP, Davies A, McPherson ML, et al. Opioid analgesic dose and route conversion ratio studies: a scoping review to inform an eDelphi guideline. Support Care Cancer. 2024. doi:10.1007/s00520-024-08710-0.</p>
+            <p>4. Reddy A, Sinclair C, Crawford GB, et al. Opioid rotation and conversion ratios used by palliative care professionals: an international survey. J Palliat Med. 2022. doi:10.1089/jpm.2022.0266.</p>
+            <p>5. Dowell D, Haegerich TM, Chou R. CDC guideline for prescribing opioids for chronic pain — United States, 2016. JAMA. 2016;315(15):1624-45.</p>
+            <p>6. Spampinato MD, Serra S, Riccardi A, et al. Beyond the ladder: a 10-domain cognitive and operational toolkit to humanise and implement acute pain guidelines at the bedside. Pain Res Manag. 2026. doi:10.1155/prm/9154388.</p>
+            <p>7. Blinderman CD, Gulati A. Comprehensive cancer pain management. N Engl J Med. 2026. doi:10.1056/NEJMra2514107.</p>
+            <p>8. Berninger L, Tapper C. Opioid rotation: considerations, controversy, and clinical practice #440. J Palliat Med. 2022. doi:10.1089/jpm.2022.0090.</p>
+            <p>9. Rainer M, Sebesta E, Wertli MM, Burden AM, Stämpfli D. Optimizing deprescribing of hospital-initiated opioids: a multi-level consensus study bridging evidence, expertise, and patient perspectives. Sci Rep. 2025. doi:10.1038/s41598-025-19823-9.</p>
+            <p>10. McLean S, Twomey F. Methods of rotation from another strong opioid to methadone for the management of cancer pain: a systematic review of the available evidence. J Pain Symptom Manage. 2015;50(2):248-59.e1.</p>
+            <p>11. Michenot N, Rostaing S, Baron L, Faure S, Jovenin N, Hubault P, et al. Opioid switch and change of route of administration in cancer patients treated by morphine [Article in French]. Bull Cancer. 2018;105(11):1052-73.</p>
           </div>
         </div>
       </div>
@@ -548,6 +675,7 @@
       { id: 'sedation', route: 'sedation', title: 'Sedoanalgesia & BNM', tag: 'MAV • TOF / PRIS', desc: 'Separação entre sedoanalgesia e BNM com alerta automático para Propofol.' },
       { id: 'renal', route: 'renal', title: 'Função Renal (KDIGO 2024)', tag: 'TFGe • ClCr', desc: 'CKD-EPI 2021, Cockcroft-Gault, CKD-EPI 2009, MDRD-4 e Mosteller.' },
       { id: 'phenytoin', route: 'phenytoin', title: 'Fenitoína corrigida pela albumina', tag: 'Sheiner-Tozer • Nível sérico', desc: 'Fenitoína total corrigida pela albumina e fenitoína livre estimada, com avisos de limitação (UTI, função renal, valproato).' },
+      { id: 'opioid', route: 'opioid', title: 'Conversão de opioides', tag: 'Rotação • MME', desc: 'Rotação entre opioides com razões do consenso MASCC-ASCO 2025, redução por tolerância cruzada, resgate e MME diário (CDC).' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
       { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
     ];
@@ -765,6 +893,15 @@
         state.sedLastSource = 'dose';
         renderSedDrugUI();
       }
+      if (route === 'opioid') {
+        blank(['opDose', ...OP_MME_IDS]);
+        ['opFrom', 'opTo'].forEach(id => { document.getElementById(id).value = ''; });
+        document.getElementById('opRed').value = '25';
+        document.getElementById('opSplit').value = '';
+        ['opFlagAge', 'opFlagAdv', 'opFlagEsc', 'opFlagOrg', 'opFlagSed'].forEach(id => { document.getElementById(id).checked = false; });
+        opCalculate();
+        opMmeCalculate();
+      }
       if (route === 'phenytoin') {
         blank(['phtTotal', 'phtAlb']);
         document.getElementById('phtTotalUnit').value = 'ugml';
@@ -799,6 +936,7 @@
       if (route === 'sedation') syncSedFavBtn();
       if (route === 'renal') { syncRenalFavBtn(); renalCalculate(); }
       if (route === 'phenytoin') { syncFavButtons(); phtCalculate(); }
+      if (route === 'opioid') { syncFavButtons(); opCalculate(); opMmeCalculate(); }
     }
 
     function initTheme() {
@@ -830,8 +968,9 @@
         const matchMod = `${m.title} ${m.tag} ${m.desc}`.toLowerCase().includes(q);
         const matchDva = m.id === 'dva' && DVA_DRUGS.some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
         const matchSed = m.id === 'sedation' && [...SEDATION_DRUGS, ...BNM_DRUGS].some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
+        const matchOp = m.id === 'opioid' && /opioid|opiace|morfin|oxicod|hidromorf|oximorf|hidrocod|tramadol|tapentad|fentan|metadon|buprenorf|codeín|codein|mme|rota[cç]/.test(q);
         const matchPht = m.id === 'phenytoin' && /fenito|phenyto|hidantal|hidantoina|sheiner|winter|tozer|albumina/.test(q);
-        return matchMod || matchDva || matchSed || matchPht;
+        return matchMod || matchDva || matchSed || matchPht || matchOp;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -872,7 +1011,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -1421,6 +1560,150 @@
     }
 
     // =========================================================================
+    // CONVERSÃO DE OPIOIDES (consenso MASCC-ASCO 2025 + MME do CDC 2016)
+    // =========================================================================
+    // f = mg de morfina VO por 24 h equivalentes a 1 unidade da dose (mg, mcg ou mcg/h)
+    const OP_DRUGS = [
+      { id: 'morf_vo', name: 'Morfina VO', unit: 'mg', f: 1 },
+      { id: 'morf_iv', name: 'Morfina IV', unit: 'mg', f: 3, par: true, note: 'Morfina IV: razão IV:VO de 1:3, modal da pesquisa internacional (ref. 4); não consta na tabela do consenso.' },
+      { id: 'morf_sc', name: 'Morfina SC', unit: 'mg', f: 3, par: true, note: 'Morfina SC: equivale à IV (1:1, ref. 2); razão IV:VO de 1:3, modal da pesquisa internacional (ref. 4).' },
+      { id: 'oxi_vo', name: 'Oxicodona VO', unit: 'mg', f: 1.5, note: 'Oxicodona VO: o app usa 1,5 mg de morfina VO por 1 mg (morfina:oxicodona 1,5:1); o consenso admite de 1:1 a 1:2 de oxicodona para morfina (ref. 2).' },
+      { id: 'cod_vo', name: 'Codeína VO', unit: 'mg', f: 0.15, note: 'Codeína VO: fator 0,15 de morfina VO por mg, do CDC (ref. 5); não consta na tabela do consenso, então a razão não tem a base do consenso.' },
+      { id: 'tram_vo', name: 'Tramadol VO', unit: 'mg', f: 0.1 },
+      { id: 'fent_iv', name: 'Fentanil IV', unit: 'mcg', f: 0.3, par: true, note: 'Fentanil IV: o app usa 10 mcg de fentanil IV por 1 mg de morfina IV (100 mcg ≈ 10 mg de morfina IV; razão modal da ref. 4). Confirme a razão.' }
+    ];
+    const OP_MME_IDS = ['opM_codeina', 'opM_morfina', 'opM_oxicodona', 'opM_tramadol'];
+
+    function opBox(tone, html) {
+      const t = { rose: 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200',
+                  amber: 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200',
+                  slate: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300' }[tone];
+      return `<div class="rounded-xl border ${t} p-3.5 text-xs font-medium">${html}</div>`;
+    }
+    function opFmt(v) { return PtBr.fmt(v, v < 10 ? 2 : 1); }
+    function opCard(title, big, sub) {
+      return `<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">${title}</div>
+        <div class="text-xl font-extrabold">${big}</div>
+        <div class="text-[11px] text-slate-600 dark:text-slate-400">${sub}</div></div>`;
+    }
+    function opUnitText(d) { return d.td ? 'mcg/h' : `${d.unit}/dia`; }
+
+    function opFillSelects() {
+      const opts = '<option value="">Selecione…</option>'
+        + OP_DRUGS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+      document.getElementById('opFrom').innerHTML = opts;
+      document.getElementById('opTo').innerHTML = opts;
+    }
+
+    function opCalculate() {
+      const out = document.getElementById('opResults');
+      const fromId = document.getElementById('opFrom').value;
+      const toId = document.getElementById('opTo').value;
+      const from = OP_DRUGS.find(d => d.id === fromId);
+      const to = OP_DRUGS.find(d => d.id === toId);
+      document.getElementById('opDoseLabel').textContent = from
+        ? `Dose total em 24 h (${from.unit}/dia)`
+        : 'Dose total em 24 h';
+
+      const dose = PtBr.parse(document.getElementById('opDose').value);
+      if (!from || !to || dose === null) { out.innerHTML = opBox('slate', 'Selecione o opioide atual e o novo opioide e informe a dose para calcular.'); return; }
+      if (from.id === to.id) { out.innerHTML = opBox('amber', 'O opioide atual e o novo opioide são o mesmo. Escolha fármacos ou vias diferentes.'); return; }
+      if (dose <= 0) { out.innerHTML = opBox('rose', 'Informe uma dose maior que zero.'); return; }
+
+      const mme = dose * from.f;                       // mg de morfina VO / 24 h
+      if (mme > 20000) { out.innerHTML = opBox('rose', 'Dose fora do intervalo plausível. Confira o valor e a unidade.'); return; }
+      const red = Number(document.getElementById('opRed').value);
+      const n = Number(document.getElementById('opSplit').value) || 0;
+      const full = mme / to.f;                          // dose equianalgésica no novo opioide
+      const reduced = full * (1 - red / 100);
+      const mmeNew = mme * (1 - red / 100);
+      const unitTo = opUnitText(to);
+      const flags = ['opFlagAge', 'opFlagAdv', 'opFlagEsc', 'opFlagOrg', 'opFlagSed'].map(id => document.getElementById(id).checked);
+      const risk50 = flags[0] || flags[1] || flags[2] || mme >= 1000;
+
+      let split = '';
+      if (to.td) split = 'Adesivo: arredonde para a apresentação disponível e reavalie a resposta.';
+      else {
+        split = n ? `${opFmt(reduced / n)} ${to.unit} por dose (${n}×/dia)` : 'Selecione em quantas doses fracionar para ver a dose por vez';
+        if (to.par) split += ` · ou infusão contínua de ${opFmt(reduced / 24)} ${to.unit}/h`;
+      }
+      const rUnit = to.td ? 'mg de morfina VO' : to.unit;
+      const rBase = to.td ? mmeNew : reduced;
+      const rescueBig = `${opFmt(rBase * 0.10)} a ${opFmt(rBase * 0.15)} ${rUnit}`;
+      const rescueSub = to.td ? 'por resgate, em morfina VO equivalente (use opioide de curta ação); reavalie' : 'por resgate, ajustado pela via e reavaliado';
+
+      const w = [];
+      if (mme >= 1000) w.push(opBox('rose', '<strong>Dose alta:</strong> equivalente a morfina ≥ 1 g/24 h. Reduza cerca de 50% e encaminhe a protocolo local ou especialista (refs. 1 e 8).'));
+      if (risk50 && red < 50) w.push(opBox('rose', '<strong>Reduza cerca de 50%</strong> neste cenário (dose alta, idoso ou frágil, efeitos adversos intoleráveis ou escalonamento rápido recente; refs. 1 e 8). A redução selecionada é menor.'));
+      if (flags[3] || flags[4]) w.push(opBox('amber', 'Insuficiência renal ou hepática e sedação basal justificam uma conduta mais conservadora (refs. 1 e 8).'));
+      if (red < 25 || red > 50) w.push(opBox('amber', `Redução de ${red}% fora da faixa de 25 a 50% descrita nas refs. 6 a 8. Os esquemas de iniciar com 30%, 50% ou 100% da dose equianalgésica vêm de uma calculadora publicada (ref. 9); ajuste conforme a resposta.`));
+      [from, to].forEach(d => { if (d.note) w.push(opBox('slate', d.note)); });
+      w.push(opBox('amber', '<strong>Estimativa:</strong> reavalie dor, sedação e efeitos adversos após a troca e ajuste conforme a resposta. Considere a via de administração e a comedicação sedativa.'));
+
+      out.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${opCard('Dose equianalgésica (sem redução)', `${opFmt(full)} ${unitTo}`, `${from.name} → ${to.name} · equivale a ${opFmt(mme)} mg de morfina VO/24 h (razões do consenso)`)}
+          ${opCard(`Dose inicial sugerida (redução de ${red}%)`, `${opFmt(reduced)} ${unitTo}`, split)}
+          ${opCard('Resgate (10 a 15% da dose de 24 h)', rescueBig, rescueSub)}
+        </div>` + w.join('');
+    }
+
+    function opMmeCalculate() {
+      const out = document.getElementById('opMmeResults');
+      const val = id => PtBr.parse(document.getElementById(id).value) || 0;
+      const rows = [
+        ['Codeína VO', val('opM_codeina'), 0.15, 'mg/dia'], ['Morfina VO', val('opM_morfina'), 1, 'mg/dia'],
+        ['Oxicodona VO', val('opM_oxicodona'), 1.5, 'mg/dia'], ['Tramadol VO (razão do consenso, não é fator CDC)', val('opM_tramadol'), 0.1, 'mg/dia']
+      ].filter(x => x[1] > 0).map(([name, dose, f, u]) => ({ name, dose, f, u, mme: dose * f }));
+
+      if (!rows.length) { out.innerHTML = opBox('slate', 'Informe a dose diária de pelo menos um opioide.'); return; }
+
+      const total = rows.reduce((a, x) => a + x.mme, 0);
+      const w = [];
+      if (total >= 90) w.push(opBox('rose', '<strong>≥ 90 MME/dia:</strong> no CDC 2016, evitar escalonar a esta faixa ou justificar a decisão (ref. 5).'));
+      else if (total >= 50) w.push(opBox('amber', '<strong>≥ 50 MME/dia:</strong> no CDC 2016, reavaliar com cuidado benefícios e riscos (ref. 5).'));
+      w.push(opBox('amber', 'Os fatores do CDC (2016) estimam exposição e risco, não equivalência para rotação; use a aba Rotação para converter. O CDC não traz fatores para vias parenterais.'));
+
+      out.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${opCard('MME total por dia', `${opFmt(total)} mg de morfina VO`, rows.map(x => `${x.name}: ${PtBr.fmt(x.dose, 1)} ${x.u} × ${PtBr.fmt(x.f, 2)} = ${opFmt(x.mme)}`).join('<br>'))}
+        </div>` + w.join('');
+    }
+
+    function opSetTab(tab) {
+      const rot = tab === 'rot';
+      document.getElementById('opTabRot').classList.toggle('active', rot);
+      document.getElementById('opTabMme').classList.toggle('active', !rot);
+      document.getElementById('opPanelRot').classList.toggle('hidden', !rot);
+      document.getElementById('opPanelMme').classList.toggle('hidden', rot);
+    }
+
+    function initOpioid() {
+      opFillSelects();
+      document.getElementById('opFrom').addEventListener('change', e => {
+        const v = e.target.value;
+        clearFields('opioid');            // trocar o opioide atual zera os campos
+        e.target.value = v;
+        opCalculate();
+      });
+      document.getElementById('opTo').addEventListener('change', opCalculate);
+      ['opDose', ...OP_MME_IDS].forEach(id => document.getElementById(id).addEventListener('input', () => { opCalculate(); opMmeCalculate(); }));
+      ['opRed', 'opSplit'].forEach(id => document.getElementById(id).addEventListener('change', opCalculate));
+      ['opFlagAge', 'opFlagAdv', 'opFlagEsc', 'opFlagOrg', 'opFlagSed'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+        const any = ['opFlagAge', 'opFlagAdv', 'opFlagEsc'].some(i => document.getElementById(i).checked);
+        document.getElementById('opRed').value = any ? '50' : '25';   // sugestão; o usuário pode alterar
+        opCalculate();
+      }));
+      document.getElementById('opTabRot').addEventListener('click', () => { clearFields('opioid'); opSetTab('rot'); });
+      document.getElementById('opTabMme').addEventListener('click', () => { clearFields('opioid'); opSetTab('mme'); });
+      document.getElementById('opClearBtn').addEventListener('click', () => clearFields('opioid'));
+      document.getElementById('opFavBtn').addEventListener('click', () => toggleFavModule('opioid', 'de conversão de opioides'));
+      opCalculate();
+      opMmeCalculate();
+    }
+
+    // =========================================================================
     // BOOTSTRAP
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
@@ -1429,6 +1712,7 @@
       initSedation();
       initRenal();
       initPhenytoin();
+      initOpioid();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
