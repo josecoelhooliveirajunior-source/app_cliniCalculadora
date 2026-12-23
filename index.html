@@ -479,6 +479,57 @@
       </div>
     </section>
 
+    <!-- ROTA: EQUIVALÊNCIA DE CORTICOIDES -->
+    <section id="route-corticoid" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Equivalência de corticoides</h2>
+            <button type="button" id="ccFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="ccClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>A equivalência refere-se à potência glicocorticoide</strong> e vale para uso oral ou intravenoso. A atividade mineralocorticoide, a meia-vida biológica e a supressão do eixo HHA não são capturadas pela conversão.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="ccFrom" class="block text-xs font-bold mb-1">Corticoide atual</label>
+            <select id="ccFrom" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label for="ccDose" class="block text-xs font-bold mb-1">Dose atual (mg)</label>
+            <input id="ccDose" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+          </div>
+          <div>
+            <label for="ccTo" class="block text-xs font-bold mb-1">Corticoide alvo</label>
+            <select id="ccTo" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label for="ccRoute" class="block text-xs font-bold mb-1">Via de administração</label>
+            <select id="ccRoute" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold">
+              <option value="vo">Oral</option>
+              <option value="iv">Intravenosa</option>
+              <option value="im">Intramuscular</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div id="ccResults" class="space-y-3"></div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>A tabela, a fórmula e as referências (ref. n) estão em Metodologia e Referências, Parte VI.</p>
+          <p>Arredonde para doses disponíveis comercialmente e individualize em desmame prolongado ou na troca por reposição. Em insuficiência adrenal, a hidrocortisona e a fludrocortisona têm papel específico que a conversão não captura.</p>
+          <p>As equivalências valem para uso oral ou intravenoso; por via intramuscular as propriedades relativas podem se alterar (ref. 1).</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
     <section id="route-methodology" class="route-section hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
@@ -585,6 +636,33 @@
             <p>10. McLean S, Twomey F. Methods of rotation from another strong opioid to methadone for the management of cancer pain: a systematic review of the available evidence. J Pain Symptom Manage. 2015;50(2):248-59.e1.</p>
             <p>11. Michenot N, Rostaing S, Baron L, Faure S, Jovenin N, Hubault P, et al. Opioid switch and change of route of administration in cancer patients treated by morphine [Article in French]. Bull Cancer. 2018;105(11):1052-73.</p>
           </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte VI — Equivalência de corticoides</h3>
+            <p class="font-bold pt-1">Fórmula</p>
+            <p>• Dose alvo = dose atual × (dose equivalente do alvo ÷ dose equivalente do fármaco atual). Âncora: prednisona 5 mg = hidrocortisona 20 mg (refs. 1 a 5).</p>
+            <p class="font-bold pt-1">Doses equivalentes (mg, VO/IV) · potência anti-inflamatória (hidrocortisona = 1) · atividade mineralocorticoide · duração de ação (h)</p>
+            <p>• Hidrocortisona: 20 · 1 · 1 · 8–12 (refs. 1, 3 a 5)</p>
+            <p>• Cortisona: 25 · 0,8 · 0,8 · 8–12 (refs. 1, 3 e 5)</p>
+            <p>• Prednisona: 5 · 4 · 0,8 · 12–36 (refs. 1, 3 a 5)</p>
+            <p>• Prednisolona: 5 · 4 · 0,8 · 12–36 (refs. 1, 3 a 5)</p>
+            <p>• Metilprednisolona: 4 · 4–5 · 0,2–0,5 · 12–36 (refs. 1, 3 e 5)</p>
+            <p>• Dexametasona: 0,75 (0,5 em alguns textos) · 25–30 · 0 · 36–72 (refs. 1, 3 a 5)</p>
+            <p class="font-bold pt-1">Decisões e cuidados</p>
+            <p>• Dexametasona: o app usa 0,75 mg (bula FDA); alguns textos usam 0,5 mg, sem opção de ajuste no app.</p>
+            <p>• Betametasona, triamcinolona, deflazacort e parametasona não foram incluídos no app.</p>
+            <p>• As relações valem apenas para uso oral ou intravenoso. O app permite escolher a via oral, intravenosa ou intramuscular; por via intramuscular o cálculo é feito, com aviso de que as propriedades relativas podem se alterar (ref. 1). As vias intra-articular e as formulações depot não estão disponíveis no app.</p>
+            <p>• Algumas tabelas secundárias trazem valores incompatíveis com a base padrão (por exemplo, a coluna de dose equivalente da ref. 7) e não foram usadas como fonte de valores.</p>
+            <p>• A equivalência refere-se à potência glicocorticoide. Atividade mineralocorticoide (relevante na insuficiência adrenal, em que a hidrocortisona e a fludrocortisona têm papel específico), meia-vida biológica e supressão do eixo HHA não são capturadas. Arredondar para doses comerciais e individualizar em desmame prolongado ou troca por reposição. Referências complementares de potência e meia-vida: refs. 4, 6 e 8.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. U.S. Food and Drug Administration. Prednisone delayed release [drug label]. Bethesda: DailyMed; 2026 Sep 23. Disponível em: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01bdc479-1f1f-af94-837c-12e7e861321a</p>
+            <p>2. U.S. Food and Drug Administration. Prednisone delayed release [drug label]. Bethesda: DailyMed; 2026 Apr 30. Disponível em: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=474974ac-9811-c9f5-4050-58e535351d00</p>
+            <p>3. Sali E, Paschou IA, Dimopoulou SM, et al. Glucocorticoids: an enemy or a friend for the dermatologist? Recommendations for proper use and safe discontinuation. Endocrine. 2026. doi:10.1007/s12020-026-04778-2.</p>
+            <p>4. Karatzanis A, Chatzidakis A, Milioni A, et al. Contemporary use of corticosteroids in rhinology. Curr Allergy Asthma Rep. 2017. doi:10.1007/s11882-017-0679-0.</p>
+            <p>5. Scaglione F, Ciprandi G. Corticosteroids or NSAIDs in managing acute respiratory infections: valuable differences. J Immunol Res. 2026. doi:10.1155/jimr/9991040.</p>
+            <p>6. Prasath S, Harsha SP, Swamy AM, et al. Revisiting the use of steroids in oncology. Med Oncol. 2025. doi:10.1007/s12032-025-03214-1.</p>
+            <p>7. Chiloiro S, Vicari A, Mongelli G, et al. Effects of glucocorticoid replacement therapy in patients with pituitary disease: a new perspective for personalized replacement therapy. Rev Endocr Metab Disord. 2024. doi:10.1007/s11154-024-09898-6. (Não usada como fonte de valores: a tabela secundária tem coluna de dose equivalente incompatível com a base padrão.)</p>
+            <p>8. Young K, Koshi EJ, Mostales JC, Saha B, Burgess LP. Medicolegal considerations regarding steroid use in otolaryngology: a review of the literature. Ann Otol Rhinol Laryngol. 2022. doi:10.1177/00034894211026737.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -676,6 +754,7 @@
       { id: 'renal', route: 'renal', title: 'Função Renal (KDIGO 2024)', tag: 'TFGe • ClCr', desc: 'CKD-EPI 2021, Cockcroft-Gault, CKD-EPI 2009, MDRD-4 e Mosteller.' },
       { id: 'phenytoin', route: 'phenytoin', title: 'Fenitoína corrigida pela albumina', tag: 'Sheiner-Tozer • Nível sérico', desc: 'Fenitoína total corrigida pela albumina e fenitoína livre estimada, com avisos de limitação (UTI, função renal, valproato).' },
       { id: 'opioid', route: 'opioid', title: 'Conversão de opioides', tag: 'Rotação • MME', desc: 'Rotação entre opioides com razões do consenso MASCC-ASCO 2025, redução por tolerância cruzada, resgate e MME diário (CDC).' },
+      { id: 'corticoid', route: 'corticoid', title: 'Equivalência de corticoides', tag: 'Glicocorticoides • VO/IV', desc: 'Conversão de dose entre hidrocortisona, prednisona, metilprednisolona, dexametasona e outros, ancorada em prednisona 5 mg = hidrocortisona 20 mg.' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
       { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
     ];
@@ -893,6 +972,12 @@
         state.sedLastSource = 'dose';
         renderSedDrugUI();
       }
+      if (route === 'corticoid') {
+        blank(['ccDose']);
+        ['ccFrom', 'ccTo'].forEach(id => { document.getElementById(id).value = ''; });
+        document.getElementById('ccRoute').value = 'vo';
+        ccCalculate();
+      }
       if (route === 'opioid') {
         blank(['opDose', ...OP_MME_IDS]);
         ['opFrom', 'opTo'].forEach(id => { document.getElementById(id).value = ''; });
@@ -937,6 +1022,7 @@
       if (route === 'renal') { syncRenalFavBtn(); renalCalculate(); }
       if (route === 'phenytoin') { syncFavButtons(); phtCalculate(); }
       if (route === 'opioid') { syncFavButtons(); opCalculate(); opMmeCalculate(); }
+      if (route === 'corticoid') { syncFavButtons(); ccCalculate(); }
     }
 
     function initTheme() {
@@ -969,8 +1055,9 @@
         const matchDva = m.id === 'dva' && DVA_DRUGS.some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
         const matchSed = m.id === 'sedation' && [...SEDATION_DRUGS, ...BNM_DRUGS].some(d => `${d.name} ${d.subtitle}`.toLowerCase().includes(q));
         const matchOp = m.id === 'opioid' && /opioid|opiace|morfin|oxicod|hidromorf|oximorf|hidrocod|tramadol|tapentad|fentan|metadon|buprenorf|codeín|codein|mme|rota[cç]/.test(q);
+        const matchCc = m.id === 'corticoid' && /cortic|esteroid|prednis|dexameta|hidrocort|metilpred|betameta|deflaz|triamc|cortison|glicocort/.test(q);
         const matchPht = m.id === 'phenytoin' && /fenito|phenyto|hidantal|hidantoina|sheiner|winter|tozer|albumina/.test(q);
-        return matchMod || matchDva || matchSed || matchPht || matchOp;
+        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -1011,7 +1098,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -1704,6 +1791,96 @@
     }
 
     // =========================================================================
+    // EQUIVALÊNCIA DE CORTICOIDES (VO/IV; prednisona 5 mg = hidrocortisona 20 mg)
+    // =========================================================================
+    // eq = dose equivalente (mg); pot = potência anti-inflamatória (hidrocortisona = 1);
+    // min = atividade mineralocorticoide; dur = duração de ação (h)
+    const CC_DRUGS = [
+      { id: 'hidrocortisona', name: 'Hidrocortisona', eq: 20, pot: '1', min: '1', minN: 1, dur: '8–12' },
+      { id: 'cortisona', name: 'Cortisona', eq: 25, pot: '0,8', min: '0,8', minN: 0.8, dur: '8–12' },
+      { id: 'prednisona', name: 'Prednisona', eq: 5, pot: '4', min: '0,8', minN: 0.8, dur: '12–36' },
+      { id: 'prednisolona', name: 'Prednisolona', eq: 5, pot: '4', min: '0,8', minN: 0.8, dur: '12–36' },
+      { id: 'metilprednisolona', name: 'Metilprednisolona', eq: 4, pot: '4–5', min: '0,2–0,5', minN: 0.35, dur: '12–36' },
+      { id: 'dexametasona', name: 'Dexametasona', eq: 0.75, pot: '25–30', min: '0', minN: 0, dur: '36–72', note: 'Dexametasona: o app usa 0,75 mg (bula FDA); alguns textos usam 0,5 mg, o que mudaria o resultado (refs. 1 e 3 a 5).' }
+    ];
+    function ccEq(d) { return d.eq; }
+
+    function ccFillSelects() {
+      const opts = '<option value="">Selecione…</option>' + CC_DRUGS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+      document.getElementById('ccFrom').innerHTML = opts;
+      document.getElementById('ccTo').innerHTML = opts;
+    }
+    function ccFmt(v) {
+      let t = PtBr.fmt(v, v < 1 ? 3 : v < 10 ? 2 : 1);
+      if (t.includes(',')) t = t.replace(/0+$/, '').replace(/,$/, '');
+      return t;
+    }
+
+    function ccCalculate() {
+      const out = document.getElementById('ccResults');
+      const box = (tone, html) => {
+        const t = { rose: 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200',
+                    amber: 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200',
+                    slate: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300' }[tone];
+        return `<div class="rounded-xl border ${t} p-3.5 text-xs font-medium">${html}</div>`;
+      };
+      const from = CC_DRUGS.find(d => d.id === document.getElementById('ccFrom').value);
+      const to = CC_DRUGS.find(d => d.id === document.getElementById('ccTo').value);
+      const dose = PtBr.parse(document.getElementById('ccDose').value);
+      if (!from || !to || dose === null) { out.innerHTML = box('slate', 'Selecione o corticoide atual e o alvo e informe a dose para calcular.'); return; }
+      if (dose <= 0) { out.innerHTML = box('rose', 'Informe uma dose maior que zero.'); return; }
+      if (dose > 5000) { out.innerHTML = box('rose', 'Dose fora do intervalo plausível. Confira o valor e a unidade (mg).'); return; }
+      if (from.id === to.id) { out.innerHTML = box('amber', 'O corticoide atual e o alvo são o mesmo. Escolha fármacos diferentes.'); return; }
+
+      const eqF = ccEq(from), eqT = ccEq(to);
+      const target = dose * (eqT / eqF);
+      const w = [];
+      if (document.getElementById('ccRoute').value === 'im') w.push(box('amber', '<strong>Via intramuscular:</strong> as equivalências da tabela valem para uso oral ou intravenoso; por via intramuscular as propriedades relativas podem se alterar (ref. 1). Interprete com cautela ou consulte protocolo local ou especialista.'));
+      [from, to].forEach(d => { if (d.note) w.push(box('slate', d.note)); });
+      if (Math.abs(from.minN - to.minN) >= 0.5) w.push(box('amber', `A atividade mineralocorticoide muda de ${from.min} (${from.name}) para ${to.min} (${to.name}). Isso importa na insuficiência adrenal, em que a hidrocortisona e a fludrocortisona têm papel específico.`));
+      if (to.dur !== from.dur) w.push(box('slate', `A duração de ação muda de ${from.dur} h (${from.name}) para ${to.dur} h (${to.name}); ajuste o intervalo entre as doses.`));
+      w.push(box('amber', '<strong>Estimativa:</strong> arredonde para doses disponíveis comercialmente e individualize em desmame prolongado ou na troca por reposição. A supressão do eixo HHA não é capturada pela conversão.'));
+
+      const list = CC_DRUGS.filter(d => d.id !== from.id).map(d => `<div class="flex justify-between gap-3"><span>${d.name}</span><span class="font-bold">${ccFmt(dose * ccEq(d) / eqF)} mg</span></div>`).join('');
+      const row = (d) => `<tr><td class="pr-3 font-bold">${d.name}</td><td class="pr-3">${ccFmt(ccEq(d))} mg</td><td class="pr-3">${d.pot}</td><td class="pr-3">${d.min}</td><td>${d.dur} h</td></tr>`;
+
+      out.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Dose equivalente de ${to.name}</div>
+            <div class="text-2xl font-extrabold">${ccFmt(target)} mg</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">Via: ${{ vo: 'oral', iv: 'intravenosa', im: 'intramuscular' }[document.getElementById('ccRoute').value]}</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">${ccFmt(dose)} mg de ${from.name} × (${ccFmt(eqT)} ÷ ${ccFmt(eqF)}) = ${ccFmt(target)} mg</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 text-xs overflow-x-auto">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Comparação</div>
+            <table class="w-full text-left"><thead><tr class="text-[10px] uppercase text-slate-500"><th class="pr-3">Fármaco</th><th class="pr-3">Equiv.</th><th class="pr-3">Potência</th><th class="pr-3">Mineralo.</th><th>Duração</th></tr></thead><tbody>${row(from)}${row(to)}</tbody></table>
+            <div class="text-[10px] text-slate-500 mt-2">Potência anti-inflamatória com hidrocortisona = 1.</div>
+          </div>
+        </div>
+        <details class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-xs">
+          <summary class="cursor-pointer font-bold">Equivalentes de ${ccFmt(dose)} mg de ${from.name} nos outros corticoides</summary>
+          <div class="mt-3 space-y-1">${list}</div>
+        </details>` + w.join('');
+    }
+
+    function initCorticoid() {
+      ccFillSelects();
+      document.getElementById('ccFrom').addEventListener('change', e => {
+        const v = e.target.value;
+        clearFields('corticoid');          // trocar o corticoide atual zera os campos
+        e.target.value = v;
+        ccCalculate();
+      });
+      document.getElementById('ccTo').addEventListener('change', ccCalculate);
+      document.getElementById('ccDose').addEventListener('input', ccCalculate);
+      ['ccRoute'].forEach(id => document.getElementById(id).addEventListener('change', ccCalculate));
+      document.getElementById('ccClearBtn').addEventListener('click', () => clearFields('corticoid'));
+      document.getElementById('ccFavBtn').addEventListener('click', () => toggleFavModule('corticoid', 'de equivalência de corticoides'));
+      ccCalculate();
+    }
+
+    // =========================================================================
     // BOOTSTRAP
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
@@ -1713,6 +1890,7 @@
       initRenal();
       initPhenytoin();
       initOpioid();
+      initCorticoid();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
