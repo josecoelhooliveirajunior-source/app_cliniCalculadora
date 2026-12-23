@@ -99,8 +99,9 @@
             <select id="dvaDrugSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"></select>
           </div>
           <div>
-            <label for="dvaWeightInput" class="block text-xs font-bold mb-1">Peso (kg)</label>
+            <label id="dvaWeightLabel" for="dvaWeightInput" class="block text-xs font-bold mb-1">Peso (kg)</label>
             <input id="dvaWeightInput" type="text" inputmode="decimal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <p id="dvaWeightNote" class="hidden mt-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">⚠ Peso não é obrigatório para o cálculo desta droga (dose fixa, sem ajuste por kg).</p>
           </div>
         </div>
 
@@ -698,11 +699,14 @@
     }
 
     function setRoute(route) {
+      const previous = state.route;
       state.route = route;
       document.querySelectorAll('.route-section').forEach(sec => {
         sec.classList.toggle('hidden', sec.id !== `route-${route}`);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      // zera os campos ao sair de uma calculadora e ao entrar em uma
+      if (previous && previous !== route) clearFields(previous);
       clearFields(route);
       if (route === 'home') renderHome();
       if (route === 'dva') syncDvaFavBtn();
@@ -854,6 +858,10 @@
       const weightEl = document.getElementById('dvaWeightInput');
       weightEl.disabled = drug.fixedWeight;
       weightEl.classList.toggle('opacity-50', drug.fixedWeight);
+      if (drug.fixedWeight) weightEl.value = '';
+      weightEl.placeholder = drug.fixedWeight ? 'Não obrigatório' : '';
+      document.getElementById('dvaWeightLabel').textContent = 'Peso (kg)';
+      document.getElementById('dvaWeightNote').classList.toggle('hidden', !drug.fixedWeight);
 
       renderDilutionList(document.getElementById('dvaDilutionsList'), 'dvaDil', drug.dilutions, state.dvaDilIdx, idx => {
         state.dvaDilIdx = idx;
@@ -943,8 +951,7 @@
 
       sel.addEventListener('change', () => {
         state.dvaId = sel.value;
-        state.dvaDilIdx = 0;
-        renderDvaDrugUI();
+        clearFields('dva');   // trocar de medicamento zera todos os campos
       });
       document.getElementById('dvaWeightInput').addEventListener('input', () => calculateDva(state.dvaLastSource));
       document.getElementById('dvaCustomAmount').addEventListener('input', () => calculateDva(state.dvaLastSource));
@@ -953,8 +960,7 @@
       document.getElementById('dvaRateInput').addEventListener('input', () => calculateDva('rate'));
 
       document.getElementById('dvaClearBtn').addEventListener('click', () => {
-        document.getElementById('dvaDoseInput').value = '';
-        document.getElementById('dvaRateInput').value = '';
+        clearFields('dva');   // peso, dose, vazão, solução personalizada e diluição padrão
         calculateDva('dose');
       });
 
@@ -1099,18 +1105,18 @@
         state.sedTab = 'sedo';
         document.getElementById('sedTabSedo').classList.add('active');
         document.getElementById('sedTabBnm').classList.remove('active');
-        renderSedDrugUI();
+        clearFields('sedation');
       });
       document.getElementById('sedTabBnm').addEventListener('click', () => {
         state.sedTab = 'bnm';
         document.getElementById('sedTabBnm').classList.add('active');
         document.getElementById('sedTabSedo').classList.remove('active');
-        renderSedDrugUI();
+        clearFields('sedation');
       });
 
       document.getElementById('sedDrugSelect').addEventListener('change', e => {
         state.sedId = e.target.value;
-        renderSedDrugUI();
+        clearFields('sedation');   // trocar de fármaco zera todos os campos
       });
       document.getElementById('sedWeightInput').addEventListener('input', () => calculateSed(state.sedLastSource));
       document.getElementById('sedCustomAmount').addEventListener('input', () => calculateSed(state.sedLastSource));
@@ -1119,8 +1125,7 @@
       document.getElementById('sedRateInput').addEventListener('input', () => calculateSed('rate'));
 
       document.getElementById('sedClearBtn').addEventListener('click', () => {
-        document.getElementById('sedDoseInput').value = '';
-        document.getElementById('sedRateInput').value = '';
+        clearFields('sedation');   // peso, dose, vazão, solução personalizada e diluição padrão
         calculateSed('dose');
       });
 
