@@ -887,6 +887,116 @@
       </div>
     </section>
 
+    <section id="route-oxy" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Oxigenação: PaO₂/FiO₂ e índice ROX</h2>
+            <button type="button" id="pxFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="pxClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>A FiO₂ é a principal fonte de erro nos dois cálculos.</strong> Use a FiO₂ programada no equipamento; estimativas por cânula nasal ou máscara são aproximadas. Apoio à decisão, sem substituir o julgamento clínico.
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="pxTabF" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 active">PaO₂/FiO₂ (Berlin)</button>
+          <button type="button" id="pxTabR" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Índice ROX (CNAF)</button>
+        </div>
+
+        <div id="pxPanelF" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label for="pxPao2" class="block text-xs font-bold mb-1">PaO₂ arterial (mmHg)</label><input id="pxPao2" type="text" inputmode="decimal" placeholder="ex.: 80" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="pxFio2" class="block text-xs font-bold mb-1">FiO₂ (%)</label><input id="pxFio2" type="text" inputmode="decimal" placeholder="ex.: 40" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><p class="text-[11px] text-slate-500 mt-1">Digite em %, de 21 a 100.</p></div>
+            <div><label for="pxSrc" class="block text-xs font-bold mb-1">Origem da FiO₂</label><select id="pxSrc" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="set">Medida ou programada no equipamento (ventilador, CNAF, Venturi)</option><option value="est">Estimada (cânula nasal, máscara simples)</option></select></div>
+            <div><label for="pxPeep" class="block text-xs font-bold mb-1">PEEP ou CPAP (cmH₂O)</label><input id="pxPeep" type="text" inputmode="decimal" placeholder="ex.: 8" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><p class="text-[11px] text-slate-500 mt-1">A categoria de Berlin só é atribuída com PEEP/CPAP ≥5.</p></div>
+            <div><label for="pxPb" class="block text-xs font-bold mb-1">Pressão barométrica local (mmHg), opcional</label><input id="pxPb" type="text" inputmode="decimal" placeholder="ex.: 560" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><p class="text-[11px] text-slate-500 mt-1">Preencha só se quiser corrigir por altitude (Berlin propõe a partir de 1.000 m).</p></div>
+          </div>
+          <div id="pxResultsF" class="space-y-3"></div>
+        </div>
+
+        <div id="pxPanelR" class="space-y-4 hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label for="pxSpo2" class="block text-xs font-bold mb-1">SpO₂ (%)</label><input id="pxSpo2" type="text" inputmode="decimal" placeholder="ex.: 94" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="pxRFio2" class="block text-xs font-bold mb-1">FiO₂ (%)</label><input id="pxRFio2" type="text" inputmode="decimal" placeholder="ex.: 50" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><p class="text-[11px] text-slate-500 mt-1">Digite em %, de 21 a 100.</p></div>
+            <div><label for="pxRr" class="block text-xs font-bold mb-1">Frequência respiratória (irpm)</label><input id="pxRr" type="text" inputmode="decimal" placeholder="ex.: 24" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="pxRSrc" class="block text-xs font-bold mb-1">Origem da FiO₂</label><select id="pxRSrc" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="set">Medida ou programada no equipamento (ventilador, CNAF, Venturi)</option><option value="est">Estimada (cânula nasal, máscara simples)</option></select></div>
+            <div><label for="pxRT" class="block text-xs font-bold mb-1">Tempo desde o início da CNAF</label><select id="pxRT" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="2">2 horas</option><option value="6">6 horas</option><option value="12">12 horas</option><option value="x">Outro horário (sem corte por horário)</option></select></div>
+          </div>
+          <div id="pxResultsR" class="space-y-3"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="pxRegBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">Registrar este valor na série</button>
+            <span class="text-[11px] text-slate-500">A série fica só nesta tela e é apagada ao sair ou limpar.</span>
+          </div>
+          <div id="pxLog" class="space-y-2"></div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As fórmulas, os cortes, as decisões do app e as referências (refs. 1 a 14) estão em Metodologia e Referências, Parte XV. O app não guarda dados de pacientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-calcium" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Cálcio corrigido pela albumina</h2>
+            <button type="button" id="caFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="caClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>A correção pela albumina tem acurácia limitada.</strong> Em estudos recentes ela não superou o cálcio total e pode mascarar hipocalcemia verdadeira. Em UTI, hipoalbuminemia importante ou doença renal, o cálcio ionizado medido é preferível. Apoio à decisão, sem substituir o julgamento clínico.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="caCa" class="block text-xs font-bold mb-1">Cálcio total</label>
+            <div class="flex gap-2"><input id="caCa" type="text" inputmode="decimal" placeholder="ex.: 7,2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <select id="caCaU" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold !w-28"><option value="mgdl">mg/dL</option><option value="mmol">mmol/L</option></select></div></div>
+          <div><label for="caAlb" class="block text-xs font-bold mb-1">Albumina sérica</label>
+            <div class="flex gap-2"><input id="caAlb" type="text" inputmode="decimal" placeholder="ex.: 2,0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <select id="caAlbU" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold !w-28"><option value="gdl">g/dL</option><option value="gl">g/L</option></select></div></div>
+        </div>
+        <div id="caResults" class="space-y-3"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As fórmulas, as decisões do app e as referências (refs. 1 a 9) estão em Metodologia e Referências, Parte XVI. O app não guarda dados de pacientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-aniongap" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Ânion gap e ânion gap corrigido pela albumina</h2>
+            <button type="button" id="agFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="agClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>A correção do ânion gap pela albumina é contestada.</strong> Os estudos de prognóstico mostram associação com mortalidade, mas não provam benefício diagnóstico nem melhora de desfechos. O ânion gap não substitui lactato, cetonas e o quadro clínico. Apoio à decisão, sem substituir o julgamento clínico.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="agNa" class="block text-xs font-bold mb-1">Sódio (mmol/L ou mEq/L)</label><input id="agNa" type="text" inputmode="decimal" placeholder="ex.: 140" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          <div><label for="agCl" class="block text-xs font-bold mb-1">Cloreto (mmol/L ou mEq/L)</label><input id="agCl" type="text" inputmode="decimal" placeholder="ex.: 108" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          <div><label for="agHco3" class="block text-xs font-bold mb-1">Bicarbonato (mmol/L ou mEq/L)</label><input id="agHco3" type="text" inputmode="decimal" placeholder="ex.: 14" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          <div><label for="agAlb" class="block text-xs font-bold mb-1">Albumina sérica (opcional para o AG simples)</label>
+            <div class="flex gap-2"><input id="agAlb" type="text" inputmode="decimal" placeholder="ex.: 2,0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <select id="agAlbU" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold !w-28"><option value="gdl">g/dL</option><option value="gl">g/L</option></select></div></div>
+        </div>
+        <div id="agResults" class="space-y-3"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As fórmulas, as decisões do app e as referências (refs. 1 a 9) estão em Metodologia e Referências, Parte XVII. O app não guarda dados de pacientes.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
     <section id="route-methodology" class="route-section hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
@@ -1285,6 +1395,98 @@
             <p>7. Friesen JHP. Practical estimation of ideal body weight and normalized lean weight. Obes Surg. 2020;30(6):2437-8. doi:10.1007/s11695-019-04380-8.</p>
             <p>8. Calfee CS, McAuley DF. Acute respiratory distress syndrome. N Engl J Med. 2026;395(20):2027-42. doi:10.1056/NEJMra2601172.</p>
           </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XV — Oxigenação: PaO₂/FiO₂ e índice ROX</h3>
+            <p class="font-bold pt-1">PaO₂/FiO₂ e classificação de Berlin</p>
+            <p>• PaO₂/FiO₂ = PaO₂ (mmHg) ÷ FiO₂ (fração). O app recebe a FiO₂ em % (21 a 100) e calcula PaO₂ × 100 ÷ FiO₂. Categorias de Berlin pela oxigenação: leve, 200 &lt; P/F ≤ 300; moderada, 100 &lt; P/F ≤ 200; grave, P/F ≤ 100, sempre com PEEP/CPAP ≥5 cmH₂O (refs. 1 e 2). Sem PEEP/CPAP informada ou com valor &lt;5, o app calcula o P/F e não atribui categoria. O PEEP ≥5 vem do texto fornecido; os resumos consultados não o detalham.</p>
+            <p>• Mortalidade hospitalar por categoria: 27% (IC 95% 24 a 30), 32% (29 a 34) e 45% (42 a 48), em meta-análise de 4.188 pacientes (ref. 1, o artigo original da definição de Berlin, acrescentado por mim; o resumo da ref. 2 não traz esses números).</p>
+            <p>• A calculadora classifica só a oxigenação; o diagnóstico de SDRA exige também critérios de início, imagem e origem do edema, que o app não avalia.</p>
+            <p>• Ajuste opcional por altitude: P/F ajustada = P/F medida × (pressão barométrica local ÷ 760). O app pede a pressão barométrica (400 a 800 mmHg) e não a converte de altitude. A fórmula e a proposta de correção a partir de 1.000 m vêm do texto fornecido; o resumo da ref. 3 confirma apenas que o P/F costuma ser ajustado acima de 1.000 m e que, em 2.210 pacientes a 2.600 m, o modelo com P/F ajustado teve AUC de 0,754 contra 0,7601 do modelo sem ajuste (p = 0,6795). A frase "sem evidência de estudos clínicos" não consta do resumo.</p>
+            <p>• Prono: o resumo da ref. 2 associa decúbito prono a benefício de mortalidade com P/F &lt;150 mmHg. Esse valor é apresentado como informação, não como indicação.</p>
+            <p>• <strong>ECMO e HFOV:</strong> o texto fornecido sugeria "considerar ECMO ou HFOV em casos selecionados com P/F ≤80 mmHg". Esse número não consta do resumo da ref. 2. A legenda do fluxograma, também no texto fornecido, diz que não há recomendação sobre ECMO venovenosa na SDRA grave e que a HFOV não é recomendada de rotina, podendo ser considerada na hipoxemia refratária (PaO₂/FiO₂ &lt;64 mmHg). O app mostra apenas essa versão da legenda, sem o limite de 80.</p>
+            <p>• SpO₂/FiO₂ (S/F): não foi implementada. O texto fornecido cita a definição global de 2023 com SpO₂ ≤97% e S/F ≤315 (leve 235 a 315, moderada 145 a 235, grave ≤148), mas esses números não constam dos resumos consultados e têm faixas que se sobrepõem. A ref. 4 mostra que a S/F classificou a gravidade de forma diferente em 33% dos pontos (84% deles como mais grave) e tem trending limitado; a ref. 5 avalia índices que incorporam PEEP e não foi usada no cálculo.</p>
+            <p class="font-bold pt-1">Índice ROX</p>
+            <p>• ROX = (SpO₂ ÷ FiO₂ em fração) ÷ frequência respiratória, calculado como SpO₂ × 100 ÷ (FiO₂ % × FR) e arredondado a duas casas (ref. 6). Uso em CNAF na insuficiência respiratória hipoxêmica aguda.</p>
+            <p>• Estudo original (ref. 6): 191 pacientes com pneumonia na validação, 35,6% intubados; ROX ≥4,88 em 2, 6 ou 12 h associou-se a menor risco de intubação; &lt;2,85 (2 h), &lt;3,47 (6 h) e &lt;3,85 (12 h) predisseram falha; AUC 0,679, 0,703 e 0,759. A leitura do app: ≥4,88 sucesso favorecido; abaixo do corte do horário, alto risco de falha; entre os dois, faixa intermediária. Para horários diferentes de 2, 6 e 12 h não há corte de falha.</p>
+            <p>• Tempo desde o início da CNAF, origem da FiO₂ (programada ou estimada) e as três medidas são obrigatórios. FiO₂ estimada gera aviso.</p>
+            <p>• Outras populações: ponto ótimo 5,23 em meta-análise de 24 estudos e 4.790 pacientes com COVID-19, sAUC 0,771 (ref. 7); ≤5,84 em 212 pacientes tailandeses com SDRA por COVID-19, AUC 0,84 contra 0,77 para 4,88 (ref. 8); em Singapura (483 pacientes), AUC entre 0,62 e 0,71 e corte &lt;6,06 após 1 h em pneumonia, com sensibilidade 51% e especificidade 80% (ref. 9); em COVID-19 alternando CNAF e VNI (105 pacientes), AUC 0,702 em 2 h, com ponto ótimo de 5,22 (ref. 10); em sepse, AUC 0,721 após 12 h (ref. 11). O mROX com PaO₂ (ref. 12) não foi implementado.</p>
+            <p>• Série: o app permite registrar o ROX em 2, 6 e 12 h (e outros horários) e mostra a diferença entre o primeiro e o último valor. No estudo original, quem falhou teve menor aumento ao longo de 12 h. Não há limite de variação definido, e a série não é gravada.</p>
+            <p class="font-bold pt-1">Pendências e itens do texto original não usados</p>
+            <p>• Abe 2023 (ref. 13): o PubMed não traz resumo; a metanálise de 8 estudos (AUC 0,81, sensibilidade 0,70, especificidade 0,79; corte &gt;5 com AUC 0,87 contra 0,76) não foi confirmada e não é usada.</p>
+            <p>• Blakeley 2025 (ref. 10): o resumo confirma 105 pacientes, 47% intubados e AUC de 0,702 em 2 h, mas a "zona inconclusiva de 3,69 a 5,68 em 41,9% da coorte" não consta do resumo (só da legenda da figura, no texto fornecido). Por isso o app não mostra essa zona; a faixa intermediária usada é a do estudo original. O resumo de Yau (ref. 7) traz cortes por horário (&lt;5,33 em 2 a 6 h e &lt;3,69 em 6 a 12 h para 80% de especificidade; &gt;6,07 em 12 a 24 h para 80% de sensibilidade), que não foram adotados.</p>
+            <p>• Calfee e McAuley 2026 (ref. 14) aparece só como legenda de figura no texto fornecido e não foi usado no cálculo. Apenas os resumos do PubMed foram lidos; não houve comparação com calculadoras prontas (MDCalc).</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. ARDS Definition Task Force; Ranieri VM, Rubenfeld GD, Thompson BT, et al. Acute respiratory distress syndrome: the Berlin Definition. JAMA. 2012;307(23):2526-33. doi:10.1001/jama.2012.5669.</p>
+            <p>2. Fan E, Brodie D, Slutsky AS. Acute respiratory distress syndrome: advances in diagnosis and treatment. JAMA. 2018;319(7):698-710. doi:10.1001/jama.2017.21907.</p>
+            <p>3. Rodriguez Lima DR, Rubio Ramos C, Yepes Velasco AF, et al. Prediction model for in-hospital mortality in patients at high altitudes with ARDS due to COVID-19. PLoS One. 2023;18(10):e0293476. doi:10.1371/journal.pone.0293476.</p>
+            <p>4. Erlebach R, Pale U, Beck T, et al. Limitations of SpO2/FiO2-ratio for classification and monitoring of acute respiratory distress syndrome: an observational cohort study. Crit Care. 2025;29(1):82. doi:10.1186/s13054-025-05317-7.</p>
+            <p>5. Wei Z, Li C, Liu Z, et al. Evaluation of oxygenation indices incorporating SpO2 and PEEP for assessing ARDS severity: evidence from the MIMIC-IV and eICU Collaborative Research Database v2.0 databases. PLoS One. 2026;21(2):e0341004. doi:10.1371/journal.pone.0341004.</p>
+            <p>6. Roca O, Caralt B, Messika J, et al. An index combining respiratory rate and oxygenation to predict outcome of nasal high-flow therapy. Am J Respir Crit Care Med. 2019;199(11):1368-76. doi:10.1164/rccm.201803-0589OC.</p>
+            <p>7. Yau CE, Lee DYX, Vasudevan A, et al. Performance of the ROX index in predicting high flow nasal cannula failure in COVID-19 patients: a systematic review and meta-analysis. Crit Care. 2023;27(1):320. doi:10.1186/s13054-023-04567-7.</p>
+            <p>8. Poopipatpab S, Nuchpramool P, Phairatwet P, Lertwattanachai T, Trongtrakul K. The use of respiratory rate-oxygenation index to predict failure of high-flow nasal cannula in patients with coronavirus disease 2019-associated acute respiratory distress syndrome: a retrospective study. PLoS One. 2023;18(6):e0287432. doi:10.1371/journal.pone.0287432.</p>
+            <p>9. Li A, Cove ME, Phua J, et al. Expanding the utility of the ROX index among patients with acute hypoxemic respiratory failure. PLoS One. 2022;17(4):e0261234. doi:10.1371/journal.pone.0261234.</p>
+            <p>10. Blakeley C, Pons S, Pardo E, et al. Respiratory-rate oxygenation index for predicting noninvasive ventilation associated with high-flow nasal cannula failure in acute respiratory failure due to SARS-CoV-2. J Intensive Care Med. 2025;40(2):151-63. doi:10.1177/08850666241268452.</p>
+            <p>11. Ye Y, Li F, Lin L, et al. Prediction of high-flow nasal cannula failure in patients with sepsis by a preliminary risk stratification model based on the ROX index. BMC Infect Dis. 2026;26(1):1693. doi:10.1186/s12879-026-14135-3.</p>
+            <p>12. Li Z, Chen C, Tan Z, et al. Prediction of high-flow nasal cannula outcomes at the early phase using the modified respiratory rate oxygenation index. BMC Pulm Med. 2022;22(1):227. doi:10.1186/s12890-022-02017-8.</p>
+            <p>13. Abe T, Takagi T, Fujii T. Update on the management of acute respiratory failure using non-invasive ventilation and pulse oximetry. Crit Care. 2023;27(1):92. doi:10.1186/s13054-023-04370-4.</p>
+            <p>14. Calfee CS, McAuley DF. Acute respiratory distress syndrome. N Engl J Med. 2026;395(20):2027-42. doi:10.1056/NEJMra2601172.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XVI — Cálcio corrigido pela albumina</h3>
+            <p class="font-bold pt-1">Fórmulas</p>
+            <p>• Fórmula usual: cálcio corrigido (mg/dL) = cálcio total + 0,8 × (4,0 − albumina em g/dL). Em unidades SI, +0,02 mmol/L por cada 1 g/L de albumina abaixo de 40 g/L, e o inverso acima de 40. O resumo da ref. 2 identifica essa forma (cálcio mmol/L + 0,02 × [40 − albumina g/L]) como a "fórmula de Payne simplificada", a mais usada na prática.</p>
+            <p>• <strong>O texto fornecido chama a fórmula de 0,8 de "Payne".</strong> O resumo do artigo original de 1973 (ref. 1) traz outra: cálcio ajustado = cálcio − albumina + 4,0 (mg/100 mL e g/100 mL), isto é, coeficiente 1,0. Por isso o app mostra as duas: a usual (0,8), como resultado principal, e a original (1,0). Em Desgagnés (ref. 2), a "Payne original" teve o menor R² (60,3%) e a simplificada, 68,9%. A informação de que a versão simplificada foi "publicada em 1977" não foi confirmada.</p>
+            <p>• Conversões: cálcio mmol/L = mg/dL ÷ 4,008; albumina g/L = g/dL × 10. O app calcula sempre em mg/dL e g/dL e converte para exibição; para a fórmula SI de 0,02, o resultado coincide até arredondamento.</p>
+            <p>• Proposta de Albert e Isbell (ref. 4): cálcio + [(4 − albumina) × (cálcio × 0,052)], derivada por regressão de 468 exames de um serviço, com protocolo de correção local. Aparece só como comparação, e a ref. 4 conclui que a fórmula usual é pouco confiável com cálcio baixo ou alto.</p>
+            <p>• O app não classifica hipo, normo ou hipercalcemia, porque o corte depende do laboratório e do analisador. Faixas de referência do ajustado em estudo turco (ref. 8): 2,17 a 2,55 mmol/L (18 a 49 anos) e 2,20 a 2,61 mmol/L (50 a 79 anos); o estudo pede validação em outros analisadores.</p>
+            <p class="font-bold pt-1">Evidência sobre a acurácia</p>
+            <p>• Desgagnés 2025 (ref. 2): estudo transversal com <strong>22.658 adultos de Alberta</strong> (o texto fornecido dizia 4,3 milhões de pessoas; o resumo não confirma esse número). O cálcio total teve R² de 71,7% com o ionizado, contra 68,9% da Payne simplificada e 60,3% da Payne original (a mais baixa); a de maior R² foi a de James (76,7%). Concordância na classificação: 74,5% para o total, 63,0% e 58,7% para a original e a simplificada. A classificação errada foi pior com albumina &lt;30 g/L. O texto fornecido falava em "tendência a subestimar a hipocalcemia verdadeira", o que o resumo não afirma com essas palavras. Existe correção publicada (JAMA Netw Open 2025;8(3):e256345), que não foi lida.</p>
+            <p>• Özdemir 2026 (ref. 3): coorte prospectiva de 250 pacientes de UTI, hipocalcemia (cálcio ionizado &lt;1,12 mmol/L) em 58,0%. A Payne identificou 15,2% dos realmente hipocalcêmicos (κ 0,08), contra 62,8% do cálcio total (κ 0,40). Foram comparadas <strong>12 medidas</strong>, e não 7: nenhuma fórmula simples superou o cálcio total (AUC 0,69 a 0,75 contra 0,74); só o estimador de Pekar, de quatro variáveis, teve AUC maior (0,78; p = 0,005). Esse estimador não foi implementado.</p>
+            <p>• Fatores que alteram a correção: a ref. 7 mostra que a maioria dos critérios de exclusão pouco muda a equação local derivada. As refs. 5 e 6 mostram que a equação derivada de pacientes internados classificou corretamente só 46% de 123 voluntários saudáveis, contra 92% da equação comunitária, e que a prevalência de hipocalcemia pela fórmula ajustada variou de 6% a 44% entre 15 laboratórios, sendo maior com albumina por verde de bromocresol. O texto fornecido atribuía à ref. 7 a variação entre analisadores e os dados da fórmula SI; o resumo da ref. 7 trata de critérios de exclusão.</p>
+            <p>• Yap 2022 (ref. 9): em 200 pacientes com COVID-19 e insuficiência renal, um modelo que ajusta o cálcio por albumina e pelos três componentes do hiato aniônico teve AUC de 0,872 contra 0,835 do cálcio corrigido. Não foi implementado (os coeficientes não constam do resumo).</p>
+            <p class="font-bold pt-1">Decisões e pendências</p>
+            <p>• Cálcio e albumina são obrigatórios; as unidades (mg/dL e g/dL) têm padrão natural e voltam a ele ao limpar. Faixas aceitas: cálcio 4 a 20 mg/dL (1 a 5 mmol/L) e albumina 0,5 a 6,5 g/dL (5 a 65 g/L).</p>
+            <p>• Os resumos não confirmam o uso de albumina por verde de bromocresol na derivação de Payne. O resumo da ref. 5 diz apenas que a fórmula veio de dados de pacientes hospitalizados. Apenas os resumos do PubMed foram lidos; não houve comparação com calculadoras prontas (MDCalc).</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Payne RB, Little AJ, Williams RB, Milner JR. Interpretation of serum calcium in patients with abnormal serum proteins. Br Med J. 1973;4(5893):643-6. doi:10.1136/bmj.4.5893.643.</p>
+            <p>2. Desgagnés N, King JA, Kline GA, Seiden-Long I, Leung AA. Use of albumin-adjusted calcium measurements in clinical practice. JAMA Netw Open. 2025;8(1):e2455251. doi:10.1001/jamanetworkopen.2024.55251.</p>
+            <p>3. Özdemir E, Yılmaz T, Düzenci D. Limited diagnostic utility of albumin-corrected calcium in the intensive care unit: a prospective comparison with ionised calcium. PLoS One. 2026;21(7):e0354233. doi:10.1371/journal.pone.0354233.</p>
+            <p>4. Albert SG, Isbell TS. Reconsideration of "albumin corrected total calcium" determinations: potential errors in the clinical management of disorders of calcium metabolism. Clin Chim Acta. 2023;544:117353. doi:10.1016/j.cca.2023.117353.</p>
+            <p>5. Jassam N, Hayden K, Dearman R, Allgar V, Barth JH. Prospective study comparing the outcome of a population-specific adjusted calcium equation to ionized calcium. Ann Clin Biochem. 2020;57(4):316-24. doi:10.1177/0004563220926542.</p>
+            <p>6. Jassam N, Narayanan D, Turnock D, et al. The effect of different analytical platforms and methods on the performance of population-specific adjusted calcium equation. Ann Clin Biochem. 2020;57(4):300-11. doi:10.1177/0004563220931876.</p>
+            <p>7. Conrich-Wilks G, Ivison F, Kilpatrick ES. Factors influencing the derivation and clinical application of blood calcium adjustment equations. Ann Clin Biochem. 2023;60(1):54-62. doi:10.1177/00045632221131673.</p>
+            <p>8. Paydaş Hataysal E, İşman FK. Use of data mining in the establishment of reference intervals for albumin-adjusted calcium. Clin Endocrinol (Oxf). 2025;103(4):456-62. doi:10.1111/cen.15289.</p>
+            <p>9. Yap E, Melaku Y, Puri I, Ouyang J, Goldwasser P. Predicting ionized hypocalcemia: external validation of an ionized calcium prediction model in patients with COVID-19 and renal failure. Ann Clin Biochem. 2022;59(2):110-5. doi:10.1177/00045632211049983.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XVII — Ânion gap e ânion gap corrigido pela albumina</h3>
+            <p class="font-bold pt-1">Fórmulas</p>
+            <p>• AG = Na − (Cl + HCO₃), em mmol/L (igual a mEq/L para esses íons). O app não inclui o potássio.</p>
+            <p>• AG corrigido (ACAG): o texto fornecido dá duas referências para a albumina normal, 4,4 g/dL na fórmula e 4,0 g/dL na apresentação, e pede que os valores sejam mantidos como na fonte. Por isso o app mostra as duas, sem escolher uma. Referência 4,4 g/dL: ACAG = AG + (4,4 − albumina g/dL) × 2,5, equivalente a (44 − albumina g/L) × 0,25 + AG, que é a forma descrita na ref. 4 (Xiao). Referência 4,0 g/dL: cAG = AG + 2,5 × (4,0 − albumina g/dL), descrita como correção de Figge na ref. 5 (Yang). O card principal usa a de 4,4 por ser a fórmula escrita no texto fornecido.</p>
+            <p>• O texto fornecido cita ajuste de "cerca de 2,3 a 2,5 mmol/L por g/dL". O app usa 2,5, o fator que consta nos resumos das refs. 4 e 5; o valor de 2,3 não foi confirmado.</p>
+            <p>• Albumina em g/L é convertida por ÷10. Albumina elevada: a fórmula linear subtrai (2,5 mmol/L por g/dL acima da referência), como o texto fornecido descreve para a cetoacidose diabética (ref. 2); o resumo dessa referência não está disponível, e o uso não foi confirmado.</p>
+            <p>• Albumina é opcional: sem ela o app mostra o AG simples e informa que o corrigido não foi calculado. Sódio, cloreto e bicarbonato são obrigatórios. Faixas aceitas: sódio 90 a 200, cloreto 60 a 160, bicarbonato 2 a 60 mmol/L, albumina 0,5 a 6,5 g/dL (5 a 65 g/L).</p>
+            <p class="font-bold pt-1">Faixa de referência</p>
+            <p>• O texto fornecido afirma que a faixa de referência do ACAG é "geralmente 12 a 20 mmol/L", citando a ref. 9 (Lin e Chen, bexiga hiperativa). O resumo dessa referência não traz esse intervalo. Os grupos de 12 a 20 (normal) e acima de 20 aparecem como categorias de análise nos estudos das refs. 6 (Liao) e 7 (Hu), que também usam abaixo de 12. O app apresenta essas faixas só como grupos de estudo de mortalidade, e não classifica o AG como normal ou elevado.</p>
+            <p class="font-bold pt-1">Evidência</p>
+            <p>• Posen 2022 (ref. 3): a eletroneutralidade já incorpora a hipoalbuminemia no AG original; a fórmula de correção foi derivada de amostras não representativas da fisiologia humana; "evidência de ensaios clínicos não mostra benefício"; conclusão de que não há vantagem em corrigir e de que a correção pode aumentar o risco de erro. O resumo é de uma posição crítica de farmacêuticos clínicos.</p>
+            <p>• Estudos prognósticos, todos retrospectivos e observacionais: Xiao 2026 (ref. 4), 715 pacientes com sepse e insuficiência cardíaca, ACAG com melhor discriminação que o AG para mortalidade em 28 dias e hospitalar, e corte de 20 mmol/L derivado por X-tile; Liao 2025 (ref. 6), 2.387 pacientes com sepse e LRA, ACAG &gt;20 com mortalidade hospitalar de 48,5% contra 20,2% e AUC 0,697 após pareamento; Hu 2026 (ref. 7), 5.006 pacientes de cirurgia cardíaca, AUC 0,776 do ACAG contra 0,690 do AG para mortalidade em 28 dias, risco crescendo acima de 20 mmol/L; Liu 2025 (ref. 8), ARDS, HR 1,04 para mortalidade em 28 dias e AUC 0,73 em modelo de aprendizado de máquina; Lin e Chen 2025 (ref. 9), 6.592 pacientes com bexiga hiperativa do NHANES, HR 1,11 por unidade de ACAG para mortalidade geral. O estudo de Hu ressalta que a causalidade não pode ser inferida.</p>
+            <p>• Yang 2026 (ref. 5): em MIMIC-IV, com validação no eICU, o AG precoce e o AG corrigido por Figge associaram-se à mortalidade em 28 dias; o resumo afirma que os resultados apoiam o AG como marcador de desarranjo metabólico, mas não estabelecem valor incremental.</p>
+            <p>• O texto fornecido data Liao como 2024 no corpo; a lista e o PubMed indicam 2025. Os HR de Xiao e de Liao no resumo são idênticos (1,80; IC 95% 1,27 a 2,56), coincidência que não afeta o app, pois esses números não são usados.</p>
+            <p class="font-bold pt-1">Pendências</p>
+            <p>• Berend 2014 (ref. 1) e Kamel e Halperin 2015 (ref. 2) não têm resumo no PubMed. As afirmações do texto fornecido a esse respeito (albumina responde por até 75% do AG; sem correção, mais de 50% dos aumentos clinicamente significativos não são detectados; sensibilidade e especificidade do AG abaixo de 80% para lactato elevado; correção nos dois sentidos na cetoacidose) não foram confirmadas e não são exibidas como fato no app. Existe correção publicada de Berend (N Engl J Med 2014;371:1948), que não foi lida.</p>
+            <p>• Zhang e colegas 2026 (razão AG/bicarbonato, BMC Infect Dis) não foi encontrado no PubMed e só aparece como legenda de figura no texto fornecido; não foi usado. Apenas os resumos foram lidos, e não houve comparação com calculadoras prontas (MDCalc).</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Berend K, de Vries AP, Gans RO. Physiological approach to assessment of acid-base disturbances. N Engl J Med. 2014;371(15):1434-45. doi:10.1056/NEJMra1003327.</p>
+            <p>2. Kamel KS, Halperin ML. Acid-base problems in diabetic ketoacidosis. N Engl J Med. 2015;372(6):546-54. doi:10.1056/NEJMra1207788.</p>
+            <p>3. Posen AK, Paloucek FP, Petzel R. Anion gap physiology and faults of the correction formula. Am J Health Syst Pharm. 2022;79(6):446-51. doi:10.1093/ajhp/zxab423.</p>
+            <p>4. Xiao Q, Liu T, Zhang X, Sun Z. Albumin-corrected anion gap and short-term mortality in patients with sepsis and heart failure: a retrospective cohort study. Medicine (Baltimore). 2026;105(5):e47383. doi:10.1097/MD.0000000000047383.</p>
+            <p>5. Yang S, Ren Z, Li Y, et al. Association of early anion gap with 28-day mortality: a landmark cohort study in MIMIC-IV with multicenter validation in eICU-CRD. Sci Rep. 2026. doi:10.1038/s41598-026-61991-9.</p>
+            <p>6. Liao J, Xiao X, Lu D, Wang M, Huang W. The role of albumin-corrected anion gap as a predictor of all-cause mortality in patients with sepsis-AKI: a propensity score-matched cohort study. PLoS One. 2025;20(7):e0327914. doi:10.1371/journal.pone.0327914.</p>
+            <p>7. Hu H, Zhang Z, Peng W, Du P, Yu W. Association of preoperative albumin-corrected anion gap with 28-day mortality in cardiac surgery patients: a retrospective cohort study. BMC Cardiovasc Disord. 2026;26(1):397. doi:10.1186/s12872-026-05779-9.</p>
+            <p>8. Liu Q, Zhang M, Wang D. Albumin-corrected anion gap as a predictor of 28-day mortality in acute respiratory distress syndrome: a machine learning-based retrospective study. PLoS One. 2025;20(11):e0336662. doi:10.1371/journal.pone.0336662.</p>
+            <p>9. Lin S, Chen X. Association of albumin-corrected anion gap with all-cause and cardiovascular mortality in overactive bladder patients. Sci Rep. 2025;15(1):44284. doi:10.1038/s41598-025-27920-y.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1385,6 +1587,9 @@
       { id: 'chadsvasc', route: 'chadsvasc', title: 'CHA₂DS₂-VASc', tag: 'Fibrilação atrial • Risco de AVC', desc: 'Escore de risco de AVC e tromboembolismo em fibrilação atrial não valvar (0 a 9), com a faixa de decisão sobre anticoagulação conforme o sexo.' },
       { id: 'wells', route: 'wells', title: 'Escore de Wells (EP e TVP)', tag: 'Tromboembolismo • Probabilidade pré-teste', desc: 'Dois escores separados: Wells para embolia pulmonar e Wells para trombose venosa profunda, com pontos de corte de dois e de três níveis.' },
       { id: 'pbw', route: 'pbw', title: 'Peso predito (PBW) e volume corrente', tag: 'Ventilação • SDRA', desc: 'Peso predito pela altura e sexo (ARDS Network) e volumes correntes a 4, 6 e 8 mL/kg, com lembrete de pressão de platô.' },
+      { id: 'oxy', route: 'oxy', title: 'Oxigenação: PaO₂/FiO₂ e índice ROX', tag: 'Ventilação • Insuficiência respiratória', desc: 'Relação PaO₂/FiO₂ com gravidade de Berlin e correção opcional por altitude; índice ROX (SpO₂/FiO₂ ÷ FR) para cânula nasal de alto fluxo, com registro seriado.' },
+      { id: 'calcium', route: 'calcium', title: 'Cálcio corrigido pela albumina', tag: 'Metabolismo • Eletrólitos', desc: 'Cálcio total ajustado pela albumina (fórmula usual de 0,8 e Payne original), em mg/dL ou mmol/L, com os limites de acurácia frente ao cálcio ionizado.' },
+      { id: 'aniongap', route: 'aniongap', title: 'Ânion gap e ânion gap corrigido', tag: 'Ácido-base • Eletrólitos', desc: 'AG = Na − (Cl + HCO₃) e AG corrigido pela albumina (referências 4,4 e 4,0 g/dL), com a controvérsia sobre o benefício da correção.' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
       { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
     ];
@@ -1620,6 +1825,15 @@
       if (route === 'pbw') {
         wpClear();
       }
+      if (route === 'oxy') {
+        pxClear();
+      }
+      if (route === 'calcium') {
+        caClear();
+      }
+      if (route === 'aniongap') {
+        agClear();
+      }
       if (route === 'consciousness') {
         ['ncE', 'ncV', 'ncM', 'ncPupils', 'ncRass'].forEach(id => { document.getElementById(id).value = ''; });
         ncSetTab('gcs');
@@ -1691,6 +1905,9 @@
       if (route === 'chadsvasc') { syncFavButtons(); cvCalculate(); }
       if (route === 'wells') { syncFavButtons(); wlAll(); }
       if (route === 'pbw') { syncFavButtons(); wpCalculate(); }
+      if (route === 'oxy') { syncFavButtons(); pxAll(); }
+      if (route === 'calcium') { syncFavButtons(); caCalculate(); }
+      if (route === 'aniongap') { syncFavButtons(); agCalculate(); }
     }
 
     function initTheme() {
@@ -1733,7 +1950,10 @@
         const matchCv = m.id === 'chadsvasc' && /cha|vasc|fibrila|avc|anticoag|tromboembol/.test(q);
         const matchWl = m.id === 'wells' && /wells|embolia|\bep\b|tvp|trombose|tromboembol|\btev\b/.test(q);
         const matchWp = m.id === 'pbw' && /pbw|peso predito|volume corrente|tidal|ventila|sdra|\bards\b|devine|protetora|\bvt\b/.test(q);
-        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc || matchSv || matchPs || matchCm || matchCv || matchWl || matchWp;
+        const matchPx = m.id === 'oxy' && /p\/?f\b|pao2|pao₂|fio2|fio₂|\brox\b|berlin|oxigena|cnaf|alto fluxo|hipoxemia|\bsdra\b|\bards\b|\bs\/f\b/.test(q);
+        const matchCa = m.id === 'calcium' && /c[aá]lcio|calcio|albumina|payne|corrigid|hipocalc|hipercalc|ionizado/.test(q);
+        const matchAg = m.id === 'aniongap' && /[aâ]nion|anion|\bag\b|acag|acidose|cetoacidose|bicarbonato|albumina|\bgap\b/.test(q);
+        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc || matchSv || matchPs || matchCm || matchCv || matchWl || matchWp || matchPx || matchCa || matchAg;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -1774,7 +1994,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness'], ['svFavBtn', 'severity'], ['psFavBtn', 'prognosis'], ['cmFavBtn', 'camicu'], ['cvFavBtn', 'chadsvasc'], ['wlFavBtn', 'wells'], ['wpFavBtn', 'pbw']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness'], ['svFavBtn', 'severity'], ['psFavBtn', 'prognosis'], ['cmFavBtn', 'camicu'], ['cvFavBtn', 'chadsvasc'], ['wlFavBtn', 'wells'], ['wpFavBtn', 'pbw'], ['pxFavBtn', 'oxy'], ['caFavBtn', 'calcium'], ['agFavBtn', 'aniongap']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -3506,6 +3726,238 @@
       wpCalculate();
     }
 
+
+    // ---------- Oxigenação: PaO2/FiO2 (Berlin) e índice ROX ----------
+    let pxLogArr = [];
+    let pxCur = null;
+    const PX_TLAB = { '2': '2 h', '6': '6 h', '12': '12 h', 'x': 'outro horário' };
+    function pxSetTab(tab) {
+      [['f', 'pxPanelF', 'pxTabF'], ['r', 'pxPanelR', 'pxTabR']].forEach(([k, panel, btn]) => {
+        document.getElementById(panel).classList.toggle('hidden', k !== tab);
+        document.getElementById(btn).classList.toggle('active', k === tab);
+      });
+    }
+    function pxBerlin(v) { return v > 300 ? null : v > 200 ? 'leve' : v > 100 ? 'moderada' : 'grave'; }
+    function pxPfCalc() {
+      const out = document.getElementById('pxResultsF');
+      const ids = ['pxPao2', 'pxFio2', 'pxPeep', 'pxPb'];
+      const src = document.getElementById('pxSrc').value;
+      if (src === '' && ids.every(id => document.getElementById(id).value.trim() === '')) { out.innerHTML = svBox('slate', 'Informe PaO₂, FiO₂ e a origem da FiO₂ para calcular a relação PaO₂/FiO₂.'); return; }
+      const pa = psRead('pxPao2', 'PaO₂', 20, 700, 0);
+      const fi = psRead('pxFio2', 'FiO₂', 21, 100, 0);
+      const pe = psRead('pxPeep', 'PEEP/CPAP', 0, 40, 0);
+      const pb = psRead('pxPb', 'Pressão barométrica', 400, 800, 0);
+      const err = [pa, fi, pe, pb].find(x => x.st === 'err');
+      if (err) { out.innerHTML = svBox('rose', err.msg); return; }
+      const miss = [];
+      if (pa.st === 'empty') miss.push('PaO₂');
+      if (fi.st === 'empty') miss.push('FiO₂');
+      if (src === '') miss.push('origem da FiO₂');
+      if (miss.length) { out.innerHTML = svBox('amber', `<strong>Incompleto.</strong> Falta informar: ${miss.join(', ')}. O app não assume valores.`); return; }
+      const pf = pa.v * 100 / fi.v;
+      const adj = pb.st === 'ok' ? pf * pb.v / 760 : null;
+      const ref = adj !== null ? adj : pf;
+      const cls = pxBerlin(ref);
+      const mort = { leve: '27% (IC 95% 24 a 30)', moderada: '32% (IC 95% 29 a 34)', grave: '45% (IC 95% 42 a 48)' };
+      const w = [];
+      if (src === 'est') w.push(svBox('amber', '<strong>FiO₂ estimada.</strong> Com cânula nasal ou máscara a FiO₂ real é incerta, e a relação PaO₂/FiO₂ fica aproximada.'));
+      let clsTxt, clsSub, tone;
+      if (pe.st === 'empty') { clsTxt = 'Não classificada'; clsSub = 'Informe PEEP/CPAP: Berlin exige ≥5 cmH₂O'; tone = 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'; }
+      else if (pe.v < 5) { clsTxt = 'Não classificada'; clsSub = 'PEEP/CPAP <5 cmH₂O: fora do critério de Berlin'; tone = 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'; }
+      else if (cls === null) { clsTxt = 'Acima de 300'; clsSub = 'Não atende ao critério de oxigenação de Berlin'; tone = 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30'; }
+      else { clsTxt = `SDRA ${cls} (oxigenação)`; clsSub = 'Gravidade de Berlin pelo valor' + (adj !== null ? ' ajustado' : ''); tone = cls === 'leve' ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30' : 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30'; }
+      if (pe.st === 'ok' && pe.v >= 5 && cls !== null) w.push(svBox('slate', `Na meta-análise da definição de Berlin (4.188 pacientes com SDRA), a mortalidade hospitalar foi de ${mort[cls]} na categoria ${cls} (ref. 1). São dados de grupo, não previsão individual.`));
+      w.push(svBox('slate', 'Esta calculadora classifica só a oxigenação. O diagnóstico de SDRA também exige início agudo (até uma semana), opacidades bilaterais e edema não explicado por insuficiência cardíaca ou sobrecarga hídrica (refs. 1 e 2).'));
+      if (adj !== null) w.push(svBox('slate', `<strong>Ajuste por altitude:</strong> PaO₂/FiO₂ ajustada = medida × (pressão barométrica ÷ 760) = ${Math.round(pf)} × ${pb.v} ÷ 760 = ${Math.round(adj)} mmHg. A classificação acima usa o valor ajustado. Essa correção é proposta pela definição de Berlin sem sustentação em estudos clínicos, e em um modelo de mortalidade a 2.600 m o P/F ajustado não discriminou melhor que o medido (ref. 3).`));
+      if (ref < 150) w.push(svBox('slate', 'Na revisão de Fan (ref. 2), o decúbito prono em pacientes com PaO₂/FiO₂ <150 mmHg associou-se a benefício de mortalidade. A indicação depende do quadro clínico e do protocolo da unidade.'));
+      if (ref <= 100 && pe.st === 'ok' && pe.v >= 5) w.push(svBox('slate', 'Segundo a legenda do fluxograma da revisão de Fan (ref. 2): não há recomendação sobre ECMO venovenosa na SDRA grave, e a ventilação de alta frequência oscilatória não é recomendada de rotina, podendo ser considerada em hipoxemia refratária (PaO₂/FiO₂ <64 mmHg).'));
+      w.push(svBox('slate', 'A relação SpO₂/FiO₂ não substitui a PaO₂/FiO₂: em coorte de 708 pacientes, classificou a gravidade de forma diferente em 33% dos pontos, e 84% desses como mais grave (ref. 4).'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('PaO₂/FiO₂' + (adj !== null ? ' (ajustada)' : ''), `${Math.round(ref)} mmHg`, adj !== null ? `Medida: ${Math.round(pf)} mmHg • ${pa.v} ÷ ${PtBr.fmt(fi.v / 100, 2)}` : `${pa.v} ÷ ${PtBr.fmt(fi.v / 100, 2)}`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60')}${svTotalCard('Gravidade de Berlin', clsTxt, clsSub, tone)}</div>` + w.join('');
+    }
+    function pxRoxCalc() {
+      const out = document.getElementById('pxResultsR');
+      pxCur = null;
+      const src = document.getElementById('pxRSrc').value;
+      const t = document.getElementById('pxRT').value;
+      const ids = ['pxSpo2', 'pxRFio2', 'pxRr'];
+      if (src === '' && t === '' && ids.every(id => document.getElementById(id).value.trim() === '')) { out.innerHTML = svBox('slate', 'Informe SpO₂, FiO₂, frequência respiratória, origem da FiO₂ e tempo de CNAF para calcular o índice ROX.'); return; }
+      const sp = psRead('pxSpo2', 'SpO₂', 50, 100, 0);
+      const fi = psRead('pxRFio2', 'FiO₂', 21, 100, 0);
+      const rr = psRead('pxRr', 'Frequência respiratória', 5, 70, 0);
+      const err = [sp, fi, rr].find(x => x.st === 'err');
+      if (err) { out.innerHTML = svBox('rose', err.msg); return; }
+      const miss = [];
+      if (sp.st === 'empty') miss.push('SpO₂');
+      if (fi.st === 'empty') miss.push('FiO₂');
+      if (rr.st === 'empty') miss.push('frequência respiratória');
+      if (src === '') miss.push('origem da FiO₂');
+      if (t === '') miss.push('tempo desde o início da CNAF');
+      if (miss.length) { out.innerHTML = svBox('amber', `<strong>Incompleto.</strong> Falta informar: ${miss.join(', ')}. O app não assume valores.`); return; }
+      const rox = Math.round(sp.v * 100 / (fi.v * rr.v) * 100) / 100;
+      pxCur = { t, rox };
+      const cut = { '2': 2.85, '6': 3.47, '12': 3.85 }[t];
+      let head, sub, tone;
+      if (rox >= 4.88) { head = 'Acima do corte de 4,88'; sub = 'Associado a menor risco de intubação (ref. 6)'; tone = 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30'; }
+      else if (cut !== undefined && rox < cut) { head = `Abaixo de ${PtBr.fmt(cut, 2)}`; sub = `Corte de falha da CNAF em ${PX_TLAB[t]} (ref. 6)`; tone = 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30'; }
+      else if (cut !== undefined) { head = 'Faixa intermediária'; sub = `Entre ${PtBr.fmt(cut, 2)} e 4,88 em ${PX_TLAB[t]}: reavaliar em série`; tone = 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'; }
+      else { head = 'Abaixo de 4,88'; sub = 'Sem corte de falha para este horário: reavaliar em série'; tone = 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'; }
+      const w = [];
+      if (src === 'est') w.push(svBox('amber', '<strong>FiO₂ estimada.</strong> O índice ROX depende diretamente da FiO₂ e perde confiabilidade quando ela é aproximada. Use a FiO₂ programada na CNAF.'));
+      w.push(svBox('slate', 'Os cortes são valores de referência, não decisões isoladas de intubar. No estudo original (191 pacientes com pneumonia, 35,6% intubados), a AUC foi de 0,679 (2 h), 0,703 (6 h) e 0,759 (12 h), e ≥4,88 em 2, 6 ou 12 h se associou a menor risco de intubação (ref. 6). A tendência importa mais que um valor único.'));
+      w.push(svBox('amber', 'O índice foi derivado e validado em CNAF por pneumonia e COVID-19. Em outras causas, e na pneumonia no início da CNAF e após 1 h, o desempenho foi moderado (AUC 0,62 a 0,71; ref. 9). Na COVID-19 alternando CNAF e VNI, a AUC do ROX em 2 h foi de 0,702 (ref. 10).'));
+      w.push(svBox('slate', `Outros cortes publicados, em populações diferentes: em COVID-19 com CNAF, o ponto ótimo de uma meta-análise foi 5,23 (24 estudos, 4.790 pacientes; ref. 7) e o de uma coorte tailandesa foi ≤5,84 (AUC 0,84 contra 0,77 para 4,88; ref. 8); em pneumonia, <6,06 após 1 h (sensibilidade 51%, especificidade 80%; ref. 9). Não alteram a classificação acima.`));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('Índice ROX', PtBr.fmt(rox, 2), `(SpO₂ ÷ FiO₂ ${PtBr.fmt(fi.v / 100, 2)}) ÷ FR ${rr.v} • ${PX_TLAB[t]} de CNAF`, tone)}${svTotalCard('Leitura', head, sub)}</div>` + w.join('');
+    }
+    function pxLogRender() {
+      const el = document.getElementById('pxLog');
+      if (!pxLogArr.length) { el.innerHTML = ''; return; }
+      const order = ['2', '6', '12', 'x'];
+      const arr = pxLogArr.slice().sort((a, b) => order.indexOf(a.t) - order.indexOf(b.t));
+      let html = `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Tempo de CNAF</th><th class="py-1.5 text-right">ROX</th></tr></thead><tbody>` +
+        arr.map(e => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${PX_TLAB[e.t]}</td><td class="py-1.5 text-right font-extrabold">${PtBr.fmt(e.rox, 2)}</td></tr>`).join('') + '</tbody></table></div>';
+      if (arr.length >= 2) {
+        const f = arr[0], l = arr[arr.length - 1];
+        const d = Math.round((l.rox - f.rox) * 100) / 100;
+        const word = d > 0 ? `aumento de ${PtBr.fmt(d, 2)}` : d < 0 ? `queda de ${PtBr.fmt(-d, 2)}` : 'sem variação';
+        html += svBox('slate', `De ${PtBr.fmt(f.rox, 2)} (${PX_TLAB[f.t]}) para ${PtBr.fmt(l.rox, 2)} (${PX_TLAB[l.t]}): ${word}. No estudo original, quem falhou teve menor aumento do índice ao longo de 12 h (ref. 6). Interprete junto ao quadro clínico; o app não define um limite de variação.`);
+      }
+      el.innerHTML = html;
+    }
+    function pxAll() { pxPfCalc(); pxRoxCalc(); pxLogRender(); }
+    function pxClear() {
+      document.querySelectorAll('#route-oxy input, #route-oxy select').forEach(el => { el.value = ''; });
+      pxLogArr = [];
+      pxSetTab('f');
+      pxAll();
+    }
+    function initOxy() {
+      document.querySelectorAll('#route-oxy input').forEach(el => el.addEventListener('input', pxAll));
+      document.querySelectorAll('#route-oxy select').forEach(el => el.addEventListener('change', pxAll));
+      document.getElementById('pxTabF').addEventListener('click', () => pxSetTab('f'));
+      document.getElementById('pxTabR').addEventListener('click', () => pxSetTab('r'));
+      document.getElementById('pxRegBtn').addEventListener('click', () => {
+        if (!pxCur) return;
+        pxLogArr = pxLogArr.filter(e => e.t !== pxCur.t || pxCur.t === 'x');
+        pxLogArr.push({ t: pxCur.t, rox: pxCur.rox });
+        pxLogRender();
+      });
+      document.getElementById('pxClearBtn').addEventListener('click', () => clearFields('oxy'));
+      document.getElementById('pxFavBtn').addEventListener('click', () => toggleFavModule('oxy', 'de oxigenação (PaO₂/FiO₂ e ROX)'));
+      pxAll();
+    }
+
+
+    // ---------- Cálcio corrigido pela albumina ----------
+    function caCalculate() {
+      const out = document.getElementById('caResults');
+      const cU = document.getElementById('caCaU').value === 'mmol';
+      const aU = document.getElementById('caAlbU').value === 'gl';
+      if (document.getElementById('caCa').value.trim() === '' && document.getElementById('caAlb').value.trim() === '') {
+        out.innerHTML = svBox('slate', 'Informe o cálcio total e a albumina para calcular o cálcio corrigido.'); return;
+      }
+      const c = psRead('caCa', 'Cálcio total', cU ? 1 : 4, cU ? 5 : 20, 1);
+      const a = psRead('caAlb', 'Albumina', aU ? 5 : 0.5, aU ? 65 : 6.5, 1);
+      const err = [c, a].find(x => x.st === 'err');
+      if (err) { out.innerHTML = svBox('rose', err.msg); return; }
+      const miss = [];
+      if (c.st === 'empty') miss.push('cálcio total');
+      if (a.st === 'empty') miss.push('albumina');
+      if (miss.length) { out.innerHTML = svBox('amber', `<strong>Incompleto.</strong> Falta informar: ${miss.join(', ')}. O app não assume valores.`); return; }
+      const mg = cU ? Math.round(c.v * 4.008 * 1e6) / 1e6 : c.v;          // mg/dL
+      const alb = aU ? Math.round(a.v / 10 * 1e6) / 1e6 : a.v;   // g/dL
+      const usual = mg + 0.8 * (4 - alb);
+      const orig = mg + (4 - alb);
+      const rev = mg + (4 - alb) * (mg * 0.052);
+      const both = v => cU ? `${PtBr.fmt(v / 4.008, 2)} mmol/L (${PtBr.fmt(v, 2)} mg/dL)` : `${PtBr.fmt(v, 2)} mg/dL (${PtBr.fmt(v / 4.008, 2)} mmol/L)`;
+      const main = v => cU ? `${PtBr.fmt(v / 4.008, 2)} mmol/L` : `${PtBr.fmt(v, 2)} mg/dL`;
+      const other = v => cU ? `${PtBr.fmt(v, 2)} mg/dL` : `${PtBr.fmt(v / 4.008, 2)} mmol/L`;
+      const albG = alb * 10;
+      const w = [];
+      w.push(svBox('amber', '<strong>Evidência sobre a acurácia.</strong> Em 22.658 adultos de Alberta, o cálcio total sem ajuste teve a melhor concordância com o cálcio ionizado na classificação (74,5%, contra 63,0% da fórmula de Payne original e 58,7% da simplificada), e os erros foram piores com albumina &lt;30 g/L (ref. 2). Em 250 pacientes de UTI, a fórmula de Payne identificou só 15,2% dos realmente hipocalcêmicos, contra 62,8% do cálcio total (ref. 3).'));
+      if (albG < 30) w.push(svBox('rose', `<strong>Albumina &lt;30 g/L (${PtBr.fmt(alb, 1)} g/dL).</strong> É a faixa em que a correção mais erra a classificação do cálcio (ref. 2). Prefira o cálcio ionizado medido.`));
+      if (alb > 4) w.push(svBox('slate', `Albumina acima de 4,0 g/dL: as fórmulas aplicam o inverso e reduzem o valor. As evidências citadas dizem respeito sobretudo à hipoalbuminemia.`));
+      w.push(svBox('slate', 'A fórmula supõe razão fixa de ligação cálcio-albumina; na hipoalbuminemia essa razão aumenta, e a sensibilidade para hipocalcemia cai. A albumina por verde de bromocresol pode estar superestimada na inflamação aguda, a medida é menos confiável na insuficiência renal e o pH altera a ligação do cálcio à albumina (refs. 2 e 3). Em UTI, hipoalbuminemia importante ou doença renal, meça o cálcio ionizado.'));
+      w.push(svBox('slate', 'O app não rotula o resultado como hipo, normo ou hipercalcemia: o ponto de corte depende do laboratório e do analisador. A faixa de referência do cálcio ajustado em estudo turco (33.159 adultos) foi de 2,17 a 2,55 mmol/L aos 18 a 49 anos e 2,20 a 2,61 mmol/L aos 50 a 79 anos (ref. 8); use a do seu laboratório. Equações locais, derivadas da população do próprio laboratório, mudam a classificação do cálcio (refs. 5 e 6).'));
+      const row = (n, d, v) => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${n}<span class="block font-medium text-slate-500">${d}</span></td><td class="py-1.5 text-right font-extrabold">${both(v)}</td></tr>`;
+      const tbl = `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Fórmula</th><th class="py-1.5 text-right">Resultado</th></tr></thead><tbody>` +
+        row('Usual (0,8)', 'cálcio + 0,8 × (4,0 − albumina g/dL); em SI, +0,02 mmol/L por g/L abaixo de 40', usual) +
+        row('Payne original (1,0)', 'cálcio + 1,0 × (4,0 − albumina g/dL), como no resumo do artigo de 1973', orig) +
+        row('Proposta revisada (Albert e Isbell)', 'cálcio + (4,0 − albumina) × (cálcio × 0,052); derivada de 468 exames de um serviço, sem validação externa', rev) +
+        '</tbody></table></div>';
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('Cálcio corrigido (fórmula usual)', main(usual), `Em ${other(usual)} • correção de ${PtBr.fmt(usual - mg, 2)} mg/dL`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60')}${svTotalCard('Cálcio total medido (sem ajuste)', main(mg), `Em ${other(mg)} • a evidência não mostra que a correção supere este valor`)}</div>` + tbl + w.join('');
+    }
+    function caClear() {
+      ['caCa', 'caAlb'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('caCaU').value = 'mgdl';
+      document.getElementById('caAlbU').value = 'gdl';
+      caCalculate();
+    }
+    function initCalcium() {
+      document.querySelectorAll('#route-calcium input').forEach(el => el.addEventListener('input', caCalculate));
+      document.querySelectorAll('#route-calcium select').forEach(el => el.addEventListener('change', caCalculate));
+      document.getElementById('caClearBtn').addEventListener('click', () => clearFields('calcium'));
+      document.getElementById('caFavBtn').addEventListener('click', () => toggleFavModule('calcium', 'de cálcio corrigido pela albumina'));
+      caCalculate();
+    }
+
+
+    // ---------- Ânion gap e ânion gap corrigido pela albumina ----------
+    function agCalculate() {
+      const out = document.getElementById('agResults');
+      const aU = document.getElementById('agAlbU').value === 'gl';
+      const ids = ['agNa', 'agCl', 'agHco3', 'agAlb'];
+      if (ids.every(id => document.getElementById(id).value.trim() === '')) { out.innerHTML = svBox('slate', 'Informe sódio, cloreto e bicarbonato para calcular o ânion gap. Com a albumina, o app calcula também o ânion gap corrigido.'); return; }
+      const na = psRead('agNa', 'Sódio', 90, 200, 0);
+      const cl = psRead('agCl', 'Cloreto', 60, 160, 0);
+      const hc = psRead('agHco3', 'Bicarbonato', 2, 60, 0);
+      const al = psRead('agAlb', 'Albumina', aU ? 5 : 0.5, aU ? 65 : 6.5, 1);
+      const err = [na, cl, hc, al].find(x => x.st === 'err');
+      if (err) { out.innerHTML = svBox('rose', err.msg); return; }
+      const miss = [];
+      if (na.st === 'empty') miss.push('sódio');
+      if (cl.st === 'empty') miss.push('cloreto');
+      if (hc.st === 'empty') miss.push('bicarbonato');
+      if (miss.length) { out.innerHTML = svBox('amber', `<strong>Incompleto.</strong> Falta informar: ${miss.join(', ')}. O app não assume valores.`); return; }
+      const ag = Math.round((na.v - (cl.v + hc.v)) * 1e6) / 1e6;
+      const f1 = v => PtBr.fmt(v, 1);
+      const w = [];
+      let cards = svTotalCard('Ânion gap (AG)', `${f1(ag)} mmol/L`, `${na.v} − (${cl.v} + ${hc.v})`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60');
+      let tbl = '';
+      if (al.st === 'empty') {
+        cards += svTotalCard('AG corrigido pela albumina', 'Não calculado', 'Falta informar a albumina', 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30');
+      } else {
+        const alb = aU ? Math.round(al.v / 10 * 1e6) / 1e6 : al.v;           // g/dL
+        const c44 = Math.round((ag + (4.4 - alb) * 2.5) * 1e6) / 1e6;         // referência 4,4 g/dL (44 g/L)
+        const c40 = Math.round((ag + (4.0 - alb) * 2.5) * 1e6) / 1e6;         // referência 4,0 g/dL
+        const band = c44 < 12 ? 'abaixo de 12' : c44 <= 20 ? 'de 12 a 20' : 'acima de 20';
+        cards += svTotalCard('AG corrigido (referência 4,4 g/dL)', `${f1(c44)} mmol/L`, `AG + (4,4 − ${PtBr.fmt(alb, 1)}) × 2,5 • com referência 4,0 g/dL: ${f1(c40)} mmol/L`, 'border-sky-300 bg-sky-50 dark:border-sky-800 dark:bg-sky-950/30');
+        const row = (n, d, v) => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${n}<span class="block font-medium text-slate-500">${d}</span></td><td class="py-1.5 text-right font-extrabold">${f1(v)} mmol/L</td></tr>`;
+        tbl = `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Fórmula</th><th class="py-1.5 text-right">Resultado</th></tr></thead><tbody>` +
+          row('AG simples', 'Na − (Cl + HCO₃)', ag) +
+          row('AG corrigido, referência 4,4 g/dL', 'AG + (4,4 − albumina g/dL) × 2,5; equivale a (44 − albumina g/L) × 0,25 + AG', c44) +
+          row('AG corrigido, referência 4,0 g/dL', 'AG + (4,0 − albumina g/dL) × 2,5 (correção de Figge)', c40) +
+          '</tbody></table></div>';
+        w.push(svBox('slate', `Nos estudos prognósticos, o ACAG foi agrupado em abaixo de 12, de 12 a 20 e acima de 20 mmol/L (refs. 6 e 7). Pela referência de 4,4 g/dL, este valor fica ${band}. <strong>Não é faixa diagnóstica</strong>: são grupos de análise de mortalidade, e a faixa normal depende do laboratório e do analisador. Na sepse com lesão renal aguda, o grupo acima de 20 teve mortalidade hospitalar de 48,5%, contra 20,2% no de 12 a 20 (ref. 6); é associação em estudo retrospectivo.`));
+        if (alb > 4.0) w.push(svBox('slate', 'Albumina acima do valor de referência: a fórmula subtrai (2,5 mmol/L por g/dL acima), como nas descrições de cetoacidose diabética citadas no texto de origem. Esse uso não foi confirmado nos resumos consultados.'));
+      }
+      if (ag < 0) w.push(svBox('amber', 'AG negativo: confira os valores e a calibração dos eletrodos. Entre as causas conhecidas estão hipoalbuminemia grave, paraproteínas e lítio.'));
+      w.push(svBox('amber', '<strong>A correção é contestada.</strong> Para Posen e colegas, a eletroneutralidade já incorpora a hipoalbuminemia no AG original, a fórmula foi derivada de amostras pouco representativas e não há vantagem em corrigir; a correção pode até aumentar o erro de interpretação (ref. 3). Já os estudos de prognóstico em UTI (retrospectivos) acharam melhor discriminação de mortalidade com o ACAG que com o AG simples, sem demonstrar benefício diagnóstico nem de desfecho (refs. 4, 6 e 7).'));
+      w.push(svBox('slate', 'O AG não identifica a causa da acidose. Lactato, cetonas, função renal e o quadro clínico continuam necessários. O app não rotula o resultado como normal ou elevado.'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cards}</div>` + tbl + w.join('');
+    }
+    function agClear() {
+      ['agNa', 'agCl', 'agHco3', 'agAlb'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('agAlbU').value = 'gdl';
+      agCalculate();
+    }
+    function initAnionGap() {
+      document.querySelectorAll('#route-aniongap input').forEach(el => el.addEventListener('input', agCalculate));
+      document.querySelectorAll('#route-aniongap select').forEach(el => el.addEventListener('change', agCalculate));
+      document.getElementById('agClearBtn').addEventListener('click', () => clearFields('aniongap'));
+      document.getElementById('agFavBtn').addEventListener('click', () => toggleFavModule('aniongap', 'de ânion gap'));
+      agCalculate();
+    }
+
     function initCorticoid() {
       ccFillSelects();
       document.getElementById('ccFrom').addEventListener('change', e => {
@@ -3541,6 +3993,9 @@
       initChadsVasc();
       initWells();
       initPbw();
+      initOxy();
+      initCalcium();
+      initAnionGap();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
