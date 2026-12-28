@@ -894,6 +894,7 @@
         <div class="flex flex-wrap gap-2">
           <button type="button" id="wlTabP" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 active">Wells — EP</button>
           <button type="button" id="wlTabD" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Wells — TVP</button>
+          <button type="button" id="wlTabC" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">PERC</button>
         </div>
 
         <div id="wlPanelP" class="space-y-4">
@@ -907,6 +908,18 @@
             <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlP7" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Neoplasia (1)<span class="block font-medium text-slate-500">em tratamento, nos últimos 6 meses ou em cuidado paliativo</span></span></label>
           </div>
           <div><label for="wlPAlt" class="block text-xs font-bold mb-1">EP é o diagnóstico mais provável, ou tão provável quanto outro? (3)</label><select id="wlPAlt" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim: EP é o mais provável ou tão provável quanto outro diagnóstico</option><option value="0">Não: outro diagnóstico é mais provável que EP</option></select><p class="text-[11px] text-slate-500 mt-1">Item de julgamento clínico: depende da avaliação do médico.</p></div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-3">
+            <div class="text-xs font-bold">Para o fluxo diagnóstico e as doses (opcional)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label for="wlPAge" class="block text-xs font-bold mb-1">Idade (anos)</label><input id="wlPAge" type="text" inputmode="numeric" placeholder="ex.: 62" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+              <div><label for="wlPWeight" class="block text-xs font-bold mb-1">Peso (kg)</label><input id="wlPWeight" type="text" inputmode="decimal" placeholder="ex.: 80" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+              <div><label for="wlPCrcl" class="block text-xs font-bold mb-1">Clearance de creatinina (mL/min)</label><input id="wlPCrcl" type="text" inputmode="decimal" placeholder="ex.: 75" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-rose-200 dark:border-rose-900 p-3 text-xs font-bold"><input id="wlPUnstable" type="checkbox" class="w-4 h-4 mt-0.5 accent-rose-600" /><span>Instabilidade hemodinâmica<span class="block font-medium text-slate-500">parada cardíaca, choque obstrutivo ou hipotensão persistente (definição ESC 2019)</span></span></label>
+              <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlPPreg" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Gestação ou amamentação<span class="block font-medium text-slate-500">muda o fluxo e contraindica anticoagulante oral direto</span></span></label>
+            </div>
+          </div>
           <div id="wlPResults" class="space-y-3"></div>
         </div>
 
@@ -927,9 +940,26 @@
           <div id="wlDResults" class="space-y-3"></div>
         </div>
 
+
+        <div id="wlPanelC" class="space-y-4 hidden">
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">PERC (regra de exclusão de EP, 8 critérios). Responda a todos: o app não assume ausência.</p>
+          <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3 text-xs text-amber-950 dark:text-amber-200 font-medium">O PERC <strong>só se aplica quando a probabilidade clínica (gestalt) é baixa, abaixo de 15%</strong>. Não use em paciente de probabilidade moderada ou alta. Com qualquer critério presente, o PERC não exclui EP.</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label for="wlC1" class="block text-xs font-bold mb-1">Idade de 50 anos ou mais</label><select id="wlC1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+            <div><label for="wlC2" class="block text-xs font-bold mb-1">Frequência cardíaca de 100 bpm ou mais</label><select id="wlC2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+            <div><label for="wlC3" class="block text-xs font-bold mb-1">SpO₂ abaixo de 95% em ar ambiente</label><select id="wlC3" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+            <div><label for="wlC4" class="block text-xs font-bold mb-1">Hemoptise</label><select id="wlC4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+            <div><label for="wlC5" class="block text-xs font-bold mb-1">Uso de estrogênio</label><select id="wlC5" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+            <div><label for="wlC6" class="block text-xs font-bold mb-1">TVP ou EP prévia</label><select id="wlC6" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+            <div><label for="wlC7" class="block text-xs font-bold mb-1">Edema unilateral de perna</label><select id="wlC7" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+            <div><label for="wlC8" class="block text-xs font-bold mb-1">Cirurgia ou trauma com internação nas últimas 4 semanas</label><select id="wlC8" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim (presente)</option><option value="0">Não (ausente)</option></select></div>
+          </div>
+          <div><label for="wlCGest" class="block text-xs font-bold mb-1">A probabilidade clínica (gestalt) de EP é inferior a 15%?</label><select id="wlCGest" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim, inferior a 15%</option><option value="0">Não, 15% ou mais</option></select></div>
+          <div id="wlCResults" class="space-y-3"></div>
+        </div>
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
           <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
-          <p>As regras, os pontos de corte, as decisões e as referências (refs. 1 a 14) estão em Metodologia e Referências, Parte XIII. O app não guarda dados de pacientes.</p>
+          <p>As regras, os pontos de corte, as decisões e as referências (refs. 1 a 19) estão em Metodologia e Referências, Parte XIII. O app não guarda dados de pacientes.</p>
         </div>
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
           <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
@@ -1251,12 +1281,21 @@
           <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-rose-200 dark:border-rose-900 p-2.5 text-sm"><input id="htAthero" type="checkbox" class="w-4 h-4 mt-0.5 accent-rose-600" /><span>Doença aterosclerótica conhecida<span class="block text-xs font-medium text-slate-500">doença coronariana, AVC, doença arterial periférica ou estenose carotídea sintomática (vale 2 pontos)</span></span></label>
           <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-sm"><input id="htRfNone" type="checkbox" class="w-4 h-4 accent-emerald-600" /><strong>Nenhum fator de risco</strong></label>
         </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
+          <div class="text-xs font-bold">Para as doses (opcional; só aparecem com HEART de 4 a 10)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label for="htWeight" class="block text-xs font-bold mb-1">Peso (kg)</label>
+              <input id="htWeight" type="text" inputmode="decimal" placeholder="ex.: 80" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="htCrcl" class="block text-xs font-bold mb-1">Clearance de creatinina (mL/min)</label>
+              <input id="htCrcl" type="text" inputmode="decimal" placeholder="ex.: 75" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          </div>
+        </div>
         <div id="htResults" class="space-y-3"></div>
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
           <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
           <p>O risco absoluto por faixa vem de coortes específicas. Em uma coorte turca, o risco absoluto previsto pela coorte de referência foi superestimado, e os autores sugerem recalibração local antes de usar probabilidades absolutas (ref. 2).</p>
           <p>A pontuação original usa ensaios convencionais de troponina; com troponina de alta sensibilidade, o desempenho exige cautela. Entre pacientes com troponina quantificável abaixo do percentil 99, o risco de MACE em 30 dias passou de 1% mesmo com escores baixos do HEAR (ref. 11). Este app usa os pontos de corte originais (0, 1 a 3 vezes, mais de 3 vezes o limite): não calcula o HEART recalibrado (refs. 8 e 9) nem protocolos de 0/1 hora (ref. 10).</p>
-          <p>As definições dos itens, as faixas, as discrepâncias entre as fontes e as referências (refs. 1 a 19) estão em Metodologia e Referências, Parte XX. O app não guarda dados de pacientes. Registre o ensaio de troponina usado e o limite superior de referência do seu laboratório.</p>
+          <p>As definições dos itens, as faixas, as discrepâncias entre as fontes e as referências (refs. 1 a 20) estão em Metodologia e Referências, Parte XX. O app não guarda dados de pacientes. Registre o ensaio de troponina usado e o limite superior de referência do seu laboratório.</p>
         </div>
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
           <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
@@ -1264,6 +1303,50 @@
           <p>5. Fernando SM, Tran A, Cheng W, et al. Prognostic accuracy of the HEART score for prediction of major adverse cardiac events in patients presenting with chest pain: a systematic review and meta-analysis. Acad Emerg Med. 2019;26(2):140-51. doi:10.1111/acem.13649.</p>
           <p>6. Poldervaart JM, Reitsma JB, Backus BE, et al. Effect of using the HEART score in patients with chest pain in the emergency department: a stepped-wedge, cluster randomized trial. Ann Intern Med. 2017;166(10):689-97. doi:10.7326/M16-1600.</p>
           <p class="text-slate-500">Numeração conforme Metodologia e Referências, Parte XX, onde estão as demais referências e a conferência de cada uma.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA: PACOTE DA 1ª HORA -->
+    <section id="route-sepsis1h" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Pacote da 1ª Hora (sepse e choque séptico)</h2>
+            <button type="button" id="s1hFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">☆ Favoritar calculadora</button>
+            <button type="button" id="s1hBackBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">← Gravidade (qSOFA/SOFA)</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/50 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="s1hClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          Lista de apoio para <strong>adultos</strong> com sepse ou choque séptico, montada a partir das recomendações do Surviving Sepsis Campaign 2026 (SSC). Cada item mostra o número da recomendação, sua força e o prazo próprio. Não substitui o protocolo da instituição nem o julgamento clínico. <strong>O app não escolhe antimicrobiano nem dose</strong>: use o guia empírico institucional (o ILAS preconiza um por serviço, ref. 4).
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-xs leading-relaxed space-y-1">
+          <p class="font-extrabold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">Definições (Sepsis-3)</p>
+          <p><strong>Sepse:</strong> disfunção orgânica que ameaça a vida, causada por resposta desregulada do hospedeiro à infecção; na prática, aumento de 2 pontos ou mais no SOFA, associado a mortalidade hospitalar acima de 10% (ref. 1). <strong>Choque séptico:</strong> necessidade de vasopressor para manter PAM ≥ 65 mmHg e lactato &gt; 2 mmol/L (&gt; 18 mg/dL) na ausência de hipovolemia, com mortalidade hospitalar acima de 40% (ref. 1). O SSC 2026 mantém essas definições (ref. 3).</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2"><label for="s1hScen" class="block text-xs font-bold mb-1">Cenário clínico (define o prazo do antimicrobiano)</label>
+            <select id="s1hScen" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="shock">Choque séptico possível, provável ou definido</option><option value="prob">Sepse provável ou definida, sem choque</option><option value="poss">Sepse possível, sem choque</option><option value="low">Baixa probabilidade de infecção, sem choque</option></select></div>
+          <div><label for="s1hWeight" class="block text-xs font-bold mb-1">Peso para o cálculo do volume (kg)</label>
+            <input id="s1hWeight" type="text" inputmode="decimal" placeholder="ex.: 70" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-sm self-end"><input id="s1hObese" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>IMC &gt; 30 kg/m²<span class="block text-xs font-medium text-slate-500">use peso ajustado ou ideal no campo ao lado</span></span></label>
+        </div>
+        <div id="s1hMsg" class="space-y-3"></div>
+        <div class="space-y-2.5" id="s1hList"></div>
+        <div id="s1hProgress" class="text-xs font-bold text-slate-600 dark:text-slate-400"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As marcações da lista são só um lembrete durante o uso e não são guardadas. O app não guarda dados de pacientes.</p>
+          <p>O SSC 2026 usa prazos diferentes por item (antimicrobiano em até 1 h, volume nas primeiras 3 h, controle de foco e UTI em até 6 h). O texto lido não define um "pacote" com prazo único; os prazos mostrados são os de cada recomendação. Detalhes e discrepâncias em Metodologia e Referências, Parte XXI.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
+          <p>1. Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-10. doi:10.1001/jama.2016.0287.</p>
+          <p>3. Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med. 2026;54(4):725-812. doi:10.1097/CCM.0000000000007075.</p>
+          <p>4. Instituto Latino Americano de Sepse. Guia prático de terapia antimicrobiana na sepse. 3ª ed. São Paulo: ILAS; 2024.</p>
+          <p class="text-slate-500">Numeração conforme Metodologia e Referências, Parte XXI (ref. 2: SOFA-2).</p>
         </div>
       </div>
     </section>
@@ -1605,7 +1688,7 @@
             <p>7. Su CH, Lo CH, Chen HH, Tsai CF, Yip HT, Hsu KC, et al. CHA2DS2-VASc score as an independent outcome predictor in patients hospitalized with acute ischemic stroke. PLoS One. 2022;17(7):e0270823. doi:10.1371/journal.pone.0270823.</p>
           </div>
           <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
-            <h3 class="font-extrabold">Parte XIII — Escore de Wells (EP e TVP)</h3>
+            <h3 class="font-extrabold">Parte XIII — Escore de Wells (EP e TVP) e PERC</h3>
             <p class="font-bold pt-1">Dois escores separados</p>
             <p>• O app calcula o Wells para EP e o Wells para TVP em abas distintas, com itens, pontos de corte e referências próprios. O resultado traz o nome do escore calculado para evitar confusão.</p>
             <p>• Em ambos, o item de julgamento clínico ("EP mais provável ou tão provável quanto outro diagnóstico"; "diagnóstico alternativo tão ou mais provável que TVP") é obrigatório: sem resposta o resultado fica parcial, e o app não assume "não". Caixas sem marca contam como ausência do fator.</p>
@@ -1624,6 +1707,14 @@
             <p>• Westafer e Raja (capítulo de livro) não consta do PubMed e não foi verificado. Dunn e McGinn 2002 não tem resumo no PubMed; a validação de 593 pacientes citada para ele é, na verdade, Wells et al. 1997 (ref. 2), acrescentada por mim, assim como a derivação do Wells-EP (ref. 1) e o estudo de Wells 2003 (ref. 3).</p>
             <p>• Chopard 2020 e Johnson 2016 foram citados para "escore −2 a 9, prevalência de ~5% mesmo com escore −2" e para "AUC 0,60 em 1.135 internados"; esses números não constam dos resumos, e o app não os usa. Roy 2021 (4PEPS), Etemadi 2025 e Klok 2008 (Geneva simplificado) aparecem só como legendas de figura no texto, não foram verificados e o app não implementa Geneva, YEARS nem 4PEPS.</p>
             <p>• Para a ref. 4 (Freund 2022), apenas o resumo foi lido. Não houve comparação com calculadoras estabelecidas (como o MDCalc).</p>
+            <p class="font-bold pt-1">Conduta, PERC e doses (acrescentado)</p>
+            <p>• <strong>Fluxo diagnóstico:</strong> Wells &lt;2 (baixa): PERC se o gestalt for &lt;15%, senão D-dímero; Wells 2 a 6 (moderada): D-dímero e, se acima do limiar, AngioTC; Wells &gt;6 (alta): AngioTC direta, sem D-dímero (ESC 2019, ref. 16; AHA/ACC 2026, ref. 15). A correspondência entre "alta" do Wells e "&gt;50%" da AHA/ACC é aproximada (prevalência de cerca de 65% na ESC) e não consta nos textos lidos como equivalência.</p>
+            <p>• <strong>Limiares de D-dímero</strong> (AHA/ACC 2026): ajustado à idade, idade × 10 µg/L FEU (COR 2a, B-R); YEARS, 500 µg/L se houver ao menos 1 de sinais de TVP, hemoptise ou "EP mais provável", senão 1000 µg/L (COR 2a, B-NR). Os 3 itens do YEARS são lidos do próprio Wells. A unidade (FEU ou DDU) depende do ensaio do laboratório.</p>
+            <p>• <strong>PERC:</strong> 8 critérios (Tabela 3 da AHA/ACC 2026 e resumo de Kline 2008, ref. 17); só se aplica com probabilidade &lt;15%; sem classe de recomendação formal na AHA/ACC. O app não deixa critério sem resposta ser tratado como ausente. Gestação não foi tratada.</p>
+            <p>• <strong>Instabilidade</strong> (definição da ESC 2019): parada cardíaca, choque obstrutivo (PAS &lt;90 mmHg ou vasopressor para manter ≥90 com hipoperfusão) ou hipotensão persistente (PAS &lt;90 mmHg ou queda ≥40 mmHg por mais de 15 min). Conduta: ecocardiograma à beira do leito ou AngioTC de emergência, HNF sem atraso, alteplase 100 mg em 2 h ou 0,6 mg/kg (máx. 50 mg) em 15 min, com as contraindicações da ESC 2019 (Tabela 10). A AHA/ACC 2026 admite trombólise nas categorias E1 e E2 (COR 2a, C-LD), a considera nas D (2b) e a contraindica nas A a C2 (COR 3, dano). Dose reduzida de 25 a 50 mg é discutida na AHA/ACC 2026 como possivelmente semelhante com menos sangramento, mas com evidência insuficiente (2b, C-LD): o app não a oferece.</p>
+            <p>• <strong>Enoxaparina:</strong> 1 mg/kg a cada 12 h ou 1,5 mg/kg 1×/dia no tratamento hospitalar do EP (bula do DailyMed, ref. 18); com CrCl &lt;30 mL/min, 1 mg/kg a cada 24 h (StatPearls, ref. 19, e bula: "ajustar dose"). Os textos das duas diretrizes que li não trazem a dose de enoxaparina; ela vem da bula americana e de uma revisão secundária. A regra de 0,75 mg/kg para ≥75 anos pertence ao infarto com supradesnivelamento e não foi aplicada ao EP. Peso em obesidade e hemodiálise: sem ajuste verificado.</p>
+            <p>• <strong>Rivaroxabana:</strong> 15 mg 12/12 h por 3 semanas e depois 20 mg/dia; apixabana: 10 mg 12/12 h por 7 dias e depois 5 mg 12/12 h; cautela com CrCl 15 a 29 mL/min e não recomendadas &lt;15 (ESC 2019). Child-Pugh C: não recomendados (AHA/ACC 2026). A recomendação de evitá-los na gestação e na amamentação é conhecimento geral e <strong>não foi conferida no texto lido</strong>.</p>
+            <p>• <strong>Lacunas declaradas:</strong> (1) dose de HNF para EP não conferida; (2) o ponto "EP provável (&gt;4) vai direto à AngioTC" no esquema de 2 níveis não foi reconferido no texto da ESC; (3) o texto da AHA/ACC 2026 foi lido por cópias de terceiros resumidas por ferramenta, sem acesso ao PMC, e há correção publicada (Circulation 2026;154:e24), que não foi lida; (4) a ESC 2019 é anterior à AHA/ACC 2026 e as duas diferem em categorias e termos; (5) não há comparação com calculadoras estabelecidas; (6) alergia a contraste, V/Q e gestação não foram detalhadas.</p>
             <p class="font-bold pt-1">Referências (Vancouver)</p>
             <p>1. Wells PS, et al. Derivation of a simple clinical model to categorize patients probability of pulmonary embolism: increasing the models utility with the SimpliRED D-dimer. Thromb Haemost. 2000;83(3):416-20. PMID: 10744147.</p>
             <p>2. Wells PS, et al. Value of assessment of pretest probability of deep-vein thrombosis in clinical management. Lancet. 1997;350(9094):1795-8. doi:10.1016/S0140-6736(97)08140-3.</p>
@@ -1639,6 +1730,11 @@
             <p>12. Trihan JE, Adam M, Jidal S, et al. Performance of the Wells score in predicting deep vein thrombosis in medical and surgical hospitalized patients with or without thromboprophylaxis: the R-WITT study. Vasc Med. 2021;26(3):288-96. doi:10.1177/1358863X21994672.</p>
             <p>13. Bates SM, Jaeschke R, Stevens SM, et al. Diagnosis of DVT: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed: American College of Chest Physicians evidence-based clinical practice guidelines. Chest. 2012;141(2 Suppl):e351S-e418S. doi:10.1378/chest.11-2299.</p>
             <p>14. Huisman MV, Barco S, Cannegieter SC, et al. Pulmonary embolism. Nat Rev Dis Primers. 2018;4:18028. doi:10.1038/nrdp.2018.28.</p>
+            <p>15. Creager MA, Barnes GD, Giri J, Mukherjee D, Jones WS, Burnett AE, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN guideline for the evaluation and management of acute pulmonary embolism in adults. Circulation. 2026;153:e977-e1051. doi:10.1161/CIR.0000000000001415. Correção: Circulation. 2026;154(2):e24. doi:10.1161/CIR.0000000000001462.</p>
+            <p>16. Konstantinides SV, Meyer G, Becattini C, Bueno H, Geersing GJ, Harjola VP, et al. 2019 ESC guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS). Eur Heart J. 2020;41(4):543-603. Eur Respir J. 2019;54(3):1901647. doi:10.1183/13993003.01647-2019.</p>
+            <p>17. Kline JA, Courtney DM, Kabrhel C, Moore CL, Smithline HA, Plewa MC, et al. Prospective multicenter evaluation of the pulmonary embolism rule-out criteria. J Thromb Haemost. 2008;6(5):772-80. doi:10.1111/j.1538-7836.2008.02944.x. PMID: 18318689.</p>
+            <p>18. Enoxaparin sodium injection (bula). DailyMed, National Library of Medicine. Seção de posologia: tratamento de TVP com ou sem EP.</p>
+            <p>19. Enoxaparin. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing. Bookshelf ID NBK539865.</p>
           </div>
           <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
             <h3 class="font-extrabold">Parte XIV — Peso predito (PBW) e volume corrente</h3>
@@ -1810,12 +1906,20 @@
             <p>• Derivação (ref. 19, 122 pacientes): 2,5%, 20,3% e 72,7% nas três faixas. Esses valores são mostrados como contexto; são de amostra pequena.</p>
             <p>• Fernando 2019 (ref. 5, 30 estudos, n = 44.202): HEART ≥ 4, sensibilidade 95,9% e especificidade 44,6%; HEART ≥ 7, sensibilidade 39,5% e especificidade 95,0% (conferido no resumo).</p>
             <p>• Impacto clínico: Poldervaart 2017 (ref. 6, 3.648 pacientes) encontrou MACE de 2,0% (IC 95% 1,2 a 3,3%) nos de baixo risco, com efeito limitado sobre o uso de recursos por baixa adesão. Mahler 2018 (ref. 7, 8.474 pacientes): 30,7% de baixo risco, morte ou IAM em 30 dias de 0,4% e internação 6 pontos percentuais menor com o protocolo HEART Pathway. O artigo da ref. 6 tem nota de correção no PubMed (Ann Intern Med 2017;167(2):144, doi:10.7326/L17-0301), que não foi lida.</p>
+            <p class="font-bold pt-1">Conduta por faixa e doses (SBC 2021)</p>
+            <p>• Conduta: 0 a 3, alta imediata; 4 a 6, internação para observação clínica; 7 ou mais, estratégias invasivas precoces (Six 2008, ref. 19, conferido no resumo do PubMed). A diretriz da SBC 2021 (ref. 20, texto completo em PMC) recomenda o HEART para estratificação e apoio à alta precoce (I, B) e aceita a alta com reavaliação ambulatorial se HEART ≤ 3 com troponina negativa em tempo hábil, ECG sem alteração isquêmica e sem antecedente de DAC (I, B). O app mostra esses critérios e avisa quando algum não é atendido pelos dados informados.</p>
+            <p>• Seriação de troponina: a SBC recomenda dosar na admissão e repetir (ultrassensível: em 1 h ou até 2 h; convencional: 3 a 6 h depois, se a primeira for normal ou discretamente elevada) (I, B). A associação da faixa 4 a 6 com "seriação de troponina" é do app, a partir do "internação para observação" de Six e dessa recomendação; a SBC não vincula a seriação a uma faixa do HEART.</p>
+            <p>• Estratégia invasiva: a SBC define o prazo pelo risco do paciente (muito alto: imediata, em até 2 h; alto: precoce, em até 24 h; intermediário: em até 72 h), e não pelo HEART. Para o intermediário, a figura da SBC traz nível A e o sumário traz nível C; o app mostra os dois. O critério "GRACE &gt; 140" e os demais vêm da figura da SBC.</p>
+            <p>• Doses (SBC 2021, Tabela 1.9 e sumários): AAS, ticagrelor, prasugrel, clopidogrel, enoxaparina, HNF e fondaparinux, como na tela. Discrepâncias dentro da própria diretriz, mostradas na tela: AAS 150 a 300 mg e manutenção 75 a 100 mg (emergência) contra 162 a 300 mg e 81 a 100 mg (antiplaquetários); enoxaparina com clearance de 15 a 29 mL/min (tabela) contra "igual ou inferior a 30" (texto); a SBC também recomenda ticagrelor de ataque "independentemente da estratégia" e, ao mesmo tempo, não pré-tratar quem vai para invasiva em menos de 24 h. O app não resolve essas diferenças.</p>
+            <p>• A calculadora de doses usa peso e clearance informados (opcionais). Idade acima de 75 anos reduz a enoxaparina para 0,75 mg/kg; a combinação com clearance de 15 a 29 mL/min não é especificada pela SBC e vem sinalizada. Não são calculados peso ajustado, clearance nem doses de inibidor de GP IIb/IIIa. A diretriz ESC 2023 e a ACC/AHA 2025 foram localizadas no PubMed, mas não lidas em texto completo; as doses vêm só da SBC.</p>
+            <p>• O HEART não indica, por si só, iniciar antitrombóticos: esse aviso é do app, sem fonte específica.</p>
             <p class="font-bold pt-1">Limitações e decisões do app</p>
             <p>• Não se aplica a supradesnivelamento de ST nem a instabilidade hemodinâmica (texto do usuário): o app oferece duas caixas de exclusão e, se marcadas, não calcula.</p>
             <p>• Faltando qualquer item o app mostra "incompleto" e lista o que falta, nunca assume normal. Com troponina ainda indisponível ele mostra o HEAR parcial e a faixa possível do total, com aviso de que o HEAR sem troponina é hipótese em avaliação (refs. 13 e 14).</p>
             <p>• Troponina de alta sensibilidade: o HEART foi criado com ensaio convencional. A ref. 8 (Khand 2023) propõe recalibração e a ref. 9 (Suh 2024) a validou externamente com VPN de 99,3%; a ref. 10 (Snavely 2023) validou um HEART Pathway com troponina T de alta sensibilidade com 0 e 1 hora. O app não implementa esses algoritmos. A ref. 11 (Ola 2023) encontrou risco de MACE de 3,4% com troponina de alta sensibilidade quantificável abaixo do percentil 99, o que pede cautela no ponto de corte "até o limite".</p>
             <p>• Calibração: a ref. 2 (Kurt 2026) relatou superestimação do risco absoluto em relação às probabilidades da ref. 4 e recomenda recalibração local; por isso o app apresenta o MACE das coortes como contexto, não como risco individual.</p>
             <p>• Idade: na ref. 12 (Ashburn 2022, HEART Pathway) a proporção de baixo risco foi 7,4% (65 anos ou mais), 32,0% (46 a 64) e 51,4% (21 a 45), com sensibilidade de 98,8% nos idosos; o app mostra o aviso de que idosos raramente ficam em baixo risco.</p>
+            <p>• Troponina e conduta: a SBC destaca que o HEART foi construído com troponina convencional e que estudos retrospectivos com ultrassensível tiveram resultados semelhantes; não há estudo que valide o uso no atendimento extra-hospitalar (ref. 20).</p>
             <p>• Divergência de faixas: a ref. 3 (Löfmark 2023, HET) usou faixas 0 a 2, 3 a 5 e 6 a 10 (MACE de 0,5%, 7,3% e 35,7%). Isso não é o HEART com faixas 0 a 3 e 4 a 6; o trecho "0 a 2, 0,5%" do texto enviado pertence a esse estudo e não foi usado.</p>
             <p>• Não verificados por falta de texto completo: itens e limiares das refs. 3, 8, 9, 10 e 11; o item ECG detalhado (a ref. 15 descreve alterações de ST e T com critérios próprios). Em Ataş 2026 (ref. 18) e Kurt 2026 (ref. 2) só foram lidos os resumos.</p>
             <p>• Fontes: PubMed, com os DOIs abaixo. Os resumos conferem com o texto do usuário nos pontos citados.</p>
@@ -1839,6 +1943,27 @@
             <p>17. Leite L, Baptista R, Leitão J, Cochicho J, Breda F, Elvas L, et al. Chest pain in the emergency department: risk stratification with Manchester triage system and HEART score. BMC Cardiovasc Disord. 2015;15:48. doi:10.1186/s12872-015-0049-6.</p>
             <p>18. Ataş İ, Yazıcı MM, Bilir Ö, Arıkan C, Şahin AS, Yavaşi Ö, et al. Comparative prognostic performance of HEART, HET, SVEAT, SCARE, EDACS, and INTERCHEST scores for predicting 30-day MACE in emergency department patients with chest pain without STEMI at initial assessment: a prospective multicenter study. BMC Emerg Med. 2026;26(1). doi:10.1186/s12873-026-01880-6.</p>
             <p>19. Six AJ, Backus BE, Kelder JC. Chest pain in the emergency room: value of the HEART score. Neth Heart J. 2008;16(6):191-6. doi:10.1007/BF03086144.</p>
+            <p>20. Nicolau JC, Feitosa Filho GS, Petriz JL, Furtado RHM, Précoma DB, Lemke W, et al. Diretrizes da Sociedade Brasileira de Cardiologia sobre Angina Instável e Infarto Agudo do Miocárdio sem Supradesnível do Segmento ST – 2021. Arq Bras Cardiol. 2021;117(1):181-264. doi:10.36660/abc.20210180.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XXI — Pacote da 1ª Hora (sepse e choque séptico)</h3>
+            <p class="font-bold pt-1">Fontes e método</p>
+            <p>• Fonte das condutas: Surviving Sepsis Campaign 2026 (ref. 3), lido no PDF enviado pelo usuário (Crit Care Med, abril de 2026). A Table 1 do documento é uma figura; as recomendações foram lidas nela, com o número, a força e a certeza de cada uma. O app cita "rec. N" com a numeração dessa tabela.</p>
+            <p>• Definições: Sepsis-3 (ref. 1), conferido no resumo do PubMed: sepse como disfunção orgânica com aumento do SOFA de 2 pontos ou mais (mortalidade hospitalar acima de 10%); choque séptico com vasopressor para PAM ≥ 65 mmHg e lactato acima de 2 mmol/L sem hipovolemia (mortalidade acima de 40%). O SSC 2026 declara seguir o Sepsis-3.</p>
+            <p>• SOFA-2 (ref. 2): conferido no resumo do PubMed (3,34 milhões de pacientes, AUROC 0,79 contra 0,77 do SOFA original). Ele não entra nas condutas da tela; os botões de qSOFA, SOFA e SOFA-2 levam a ela quando o resultado é 2 ou mais.</p>
+            <p>• Guia ILAS (ref. 4): usado para o contexto brasileiro (antimicrobiano na 1ª hora como indicador de desempenho, com suspensão e descalonamento). O guia traz as recomendações do SSC de 2021, não as de 2026.</p>
+            <p class="font-bold pt-1">Decisões e pontos a conferir</p>
+            <p>• O texto do SSC 2026 lido não apresenta um "pacote da 1ª hora" com prazo único. Os prazos vêm de cada recomendação: antimicrobiano em até 1 hora (choque ou sepse provável), em até 3 horas (sepse possível), 30 mL/kg de cristaloide nas primeiras 3 horas, controle de foco e UTI em até 6 horas. O nome do pacote e o uso de 1 hora para lactato, culturas e volume, como em versões anteriores da campanha, não foram confirmados nos arquivos enviados.</p>
+            <p>• A recomendação 10 (30 mL/kg) é condicional, de certeza baixa, e pede individualizar o volume e reavaliar. O cálculo usa o peso informado; com IMC acima de 30, o texto manda usar peso ajustado ou ideal, e o app não calcula esses pesos. A tela não define o limite de PAM, o tipo de reavaliação nem a dose de vasopressor.</p>
+            <p>• Triagem: o SSC 2026 recomenda NEWS, NEWS2, MEWS ou SIRS em vez do qSOFA como ferramenta única (rec. 4). O qSOFA continua na calculadora de gravidade, com esse aviso.</p>
+            <p>• A versão em Intensive Care Medicine do SSC 2026 tem uma correção publicada (Intensive Care Med 2026;52(6):1411-3). Ela não foi lida; o PDF usado é o do Critical Care Medicine.</p>
+            <p>• Não incluídos: escolha e dose de antimicrobianos, corticoide, vasopressina, controle ventilatório e demais recomendações do SSC; o resumo executivo e os materiais suplementares não foram consultados.</p>
+            <p>• Sem marcações salvas: os itens marcados são só um lembrete e são apagados ao sair da tela ou ao limpar.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Singer M, Deutschman CS, Seymour CW, Shankar-Hari M, Annane D, Bauer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-10. doi:10.1001/jama.2016.0287.</p>
+            <p>2. Ranzani OT, Singer M, Salluh JIF, et al. Development and validation of the Sequential Organ Failure Assessment (SOFA)-2 score. JAMA. 2025;334(23):2090-103. doi:10.1001/jama.2025.20516.</p>
+            <p>3. Prescott HC, Antonelli M, Alhazzani W, Møller MH, Alshamsi F, Azevedo LCP, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med. 2026;54(4):725-812. doi:10.1097/CCM.0000000000007075.</p>
+            <p>4. Instituto Latino Americano de Sepse. Guia prático de terapia antimicrobiana na sepse. 3ª ed. São Paulo: ILAS; 2024.</p>
           </div>
         </div>
       </div>
@@ -1938,7 +2063,7 @@
       { id: 'prognosis', route: 'prognosis', title: 'APACHE II e SAPS 3', tag: 'Gravidade • Mortalidade prevista', desc: 'APACHE II (escore de 0 a 71) e SAPS 3 (escore e mortalidade hospitalar prevista, com escolha da equação regional).' },
       { id: 'camicu', route: 'camicu', title: 'CAM-ICU', tag: 'Delirium • Triagem', desc: 'Triagem de delirium em pacientes de UTI, inclusive ventilados: etapa 0 pelo RASS e as quatro características, com resultado positivo, negativo ou não avaliável.' },
       { id: 'chadsvasc', route: 'chadsvasc', title: 'CHA₂DS₂-VASc', tag: 'Fibrilação atrial • Risco de AVC', desc: 'Escore de risco de AVC e tromboembolismo em fibrilação atrial não valvar (0 a 9), com a faixa de decisão sobre anticoagulação conforme o sexo.' },
-      { id: 'wells', route: 'wells', title: 'Escore de Wells (EP e TVP)', tag: 'Tromboembolismo • Probabilidade pré-teste', desc: 'Dois escores separados: Wells para embolia pulmonar e Wells para trombose venosa profunda, com pontos de corte de dois e de três níveis.' },
+      { id: 'wells', route: 'wells', title: 'Escore de Wells (EP e TVP) e PERC', tag: 'Tromboembolismo • Probabilidade pré-teste', desc: 'Wells para embolia pulmonar e para TVP, regra PERC, conduta (D-dímero ou angiotomografia) e doses de enoxaparina, rivaroxabana e alteplase.' },
       { id: 'pbw', route: 'pbw', title: 'Peso predito (PBW) e volume corrente', tag: 'Ventilação • SDRA', desc: 'Peso predito pela altura e sexo (ARDS Network) e volumes correntes a 4, 6 e 8 mL/kg, com lembrete de pressão de platô.' },
       { id: 'oxy', route: 'oxy', title: 'Oxigenação: PaO₂/FiO₂ e índice ROX', tag: 'Ventilação • Insuficiência respiratória', desc: 'Relação PaO₂/FiO₂ com gravidade de Berlin e correção opcional por altitude; índice ROX (SpO₂/FiO₂ ÷ FR) para cânula nasal de alto fluxo, com registro seriado.' },
       { id: 'calcium', route: 'calcium', title: 'Cálcio corrigido pela albumina', tag: 'Metabolismo • Eletrólitos', desc: 'Cálcio total ajustado pela albumina (fórmula usual de 0,8 e Payne original), em mg/dL ou mmol/L, com os limites de acurácia frente ao cálcio ionizado.' },
@@ -2197,6 +2322,9 @@
       if (route === 'heart') {
         htClear();
       }
+      if (route === 'sepsis1h') {
+        s1hClear();
+      }
       if (route === 'bulario') {
         document.getElementById('blSearch').value = '';
         state.blFrom = null;
@@ -2280,6 +2408,7 @@
       if (route === 'bulario') { syncFavButtons(); }
       if (route === 'burns') { syncFavButtons(); qmCalculate(); }
       if (route === 'heart') { syncFavButtons(); htCalculate(); }
+      if (route === 'sepsis1h') { syncFavButtons(); s1hRender(); }
     }
 
     function initTheme() {
@@ -2320,7 +2449,7 @@
         const matchPs = m.id === 'prognosis' && /apache|saps|gravidade|progn[oó]stico|mortalidade|escore|score/.test(q);
         const matchCm = m.id === 'camicu' && /cam|delirium|del[ií]rio|confus/.test(q);
         const matchCv = m.id === 'chadsvasc' && /cha|vasc|fibrila|avc|anticoag|tromboembol/.test(q);
-        const matchWl = m.id === 'wells' && /wells|embolia|\bep\b|tvp|trombose|tromboembol|\btev\b/.test(q);
+        const matchWl = m.id === 'wells' && /wells|embolia|\bep\b|tvp|trombose|tromboembol|\btev\b|perc|d-?d[ií]mero|angiotomografia|enoxaparina|rivaroxaban|alteplase/.test(q);
         const matchWp = m.id === 'pbw' && /pbw|peso predito|volume corrente|tidal|ventila|sdra|\bards\b|devine|protetora|\bvt\b/.test(q);
         const matchPx = m.id === 'oxy' && /p\/?f\b|pao2|pao₂|fio2|fio₂|\brox\b|berlin|oxigena|cnaf|alto fluxo|hipoxemia|\bsdra\b|\bards\b|\bs\/f\b/.test(q);
         const matchCa = m.id === 'calcium' && /c[aá]lcio|calcio|albumina|payne|corrigid|hipocalc|hipercalc|ionizado/.test(q);
@@ -2328,7 +2457,8 @@
         const matchBl = m.id === 'bulario' && /bul[aá]|ficha|f[aá]rmaco|medicamento|dilui[cç][aã]o|preparo|estabilidade|apresenta[cç][aã]o|incor|manual/.test(q);
         const matchQm = m.id === 'burns' && /queima|burn|parkland|brooke|scq|tbsa|regra dos 9|regra dos nove|wallace|lund|palma|superf[ií]cie|ressuscita|fluid creep|abrupt/.test(q);
         const matchHt = m.id === 'heart' && /heart|dor tor[aá]cica|chest pain|troponina|mace|s[ií]ndrome coronari|sca|infarto|iam|cardio/.test(q);
-        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc || matchSv || matchPs || matchCm || matchCv || matchWl || matchWp || matchPx || matchCa || matchAg || matchBl || matchQm || matchHt;
+        const matchS1 = m.id === 'sepsis1h' && /sepse|sepsis|choque|pacote|1[ªa] hora|primeira hora|bundle|lactato|hemocultura|cristaloide|vasopressor|noradrenalina|surviving|ssc|antimicrobian|antibi[oó]tico/.test(q);
+        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc || matchSv || matchPs || matchCm || matchCv || matchWl || matchWp || matchPx || matchCa || matchAg || matchBl || matchQm || matchHt || matchS1;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -2369,7 +2499,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness'], ['svFavBtn', 'severity'], ['psFavBtn', 'prognosis'], ['cmFavBtn', 'camicu'], ['cvFavBtn', 'chadsvasc'], ['wlFavBtn', 'wells'], ['wpFavBtn', 'pbw'], ['pxFavBtn', 'oxy'], ['caFavBtn', 'calcium'], ['agFavBtn', 'aniongap'], ['blFavBtn', 'bulario'], ['qmFavBtn', 'burns'], ['htFavBtn', 'heart']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness'], ['svFavBtn', 'severity'], ['psFavBtn', 'prognosis'], ['cmFavBtn', 'camicu'], ['cvFavBtn', 'chadsvasc'], ['wlFavBtn', 'wells'], ['wpFavBtn', 'pbw'], ['pxFavBtn', 'oxy'], ['caFavBtn', 'calcium'], ['agFavBtn', 'aniongap'], ['blFavBtn', 'bulario'], ['qmFavBtn', 'burns'], ['htFavBtn', 'heart'], ['s1hFavBtn', 'sepsis1h']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -3408,6 +3538,16 @@
     }
 
     // ---------- qSOFA ----------
+    // ---------- Atalho para o Pacote da 1ª Hora (qSOFA/SOFA com resultado >= 2) ----------
+    function svHourBtn() {
+      return `<div class="rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-800 p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs font-bold text-rose-900 dark:text-rose-200">Resultado ≥ 2. Com infecção suspeita ou confirmada, abra o Pacote da 1ª Hora.</span>
+        <button type="button" data-go-sepsis1h class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">Abrir Pacote da 1ª Hora →</button></div>`;
+    }
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-go-sepsis1h]')) setRoute('sepsis1h');
+      if (e.target.closest('#s1hBackBtn')) setRoute('severity');
+    });
     function svQCalculate() {
       const out = document.getElementById('svQResults');
       const g = svRead('svQGcs', 'Glasgow', 3, 15, { int: true }), p = svRead('svQPas', 'PAS', 30, 300), r = svRead('svQRr', 'FR', 2, 80);
@@ -3422,7 +3562,8 @@
       w.push(svBox(pos ? 'rose' : 'slate', pos
         ? '<strong>qSOFA ≥2:</strong> em paciente com infecção suspeita, identifica maior risco de desfecho ruim típico de sepse. Considere avaliar disfunção orgânica (SOFA) e iniciar o manejo adequado.'
         : '<strong>qSOFA &lt;2:</strong> não exclui sepse. Se houver infecção suspeita e outros sinais de gravidade, avalie disfunção orgânica (SOFA).'));
-      w.push(svBox('slate', 'Uso: triagem fora da UTI. Dentro da UTI, o SOFA tem validade preditiva superior (AUROC 0,74 contra 0,66). O qSOFA não diagnostica sepse e não deve ser o único gatilho para tratamento.'));
+      w.push(svBox('slate', 'Uso: triagem fora da UTI. Dentro da UTI, o SOFA tem validade preditiva superior (AUROC 0,74 contra 0,66). O qSOFA não diagnostica sepse e não deve ser o único gatilho para tratamento. O Surviving Sepsis Campaign 2026 recomenda NEWS, NEWS2, MEWS ou SIRS em vez do qSOFA como ferramenta única de triagem hospitalar (rec. 4, forte).'));
+      if (pos) w.unshift(svHourBtn());
       out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('qSOFA', `${score} / 3`, pos ? 'Positivo (≥2)' : 'Negativo (<2)', tone)}
         ${svTotalCard('Critérios', `${c.filter(Boolean).length} de 3`, `Mentação alterada (Glasgow ${g.v}): ${c[0] ? 'sim' : 'não'} • PAS ${svF(p.v, 0)} mmHg (≤100): ${c[1] ? 'sim' : 'não'} • FR ${svF(r.v, 0)}/min (≥22): ${c[2] ? 'sim' : 'não'}`)}</div>` + w.join('');
     }
@@ -3494,7 +3635,7 @@
           ${svTotalCard('SOFA total', `${total} / 24`, missing.length ? `Mínimo (${missing.length} ausente(s))` : 'Todas as variáveis informadas', tone)}
           ${svTotalCard('Aumento sobre o basal', `${delta >= 0 ? '+' : ''}${delta}`, `Basal ${b}${base.st === 'ok' ? '' : ' (assumido)'} • critério: ≥2`)}
           ${svTotalCard('Sepsis-3', shockCard ? 'Choque séptico' : sepsis ? 'Sepse' : '—', shockCard ? 'Critérios presentes' : sepsis ? 'Critérios presentes' : 'Critérios não preenchidos ou não avaliados')}
-        </div>` + svTable(rows) + w.join('');
+        </div>` + svTable(rows) + (total >= 2 ? svHourBtn() : '') + w.join('');
     }
 
     // ---------- SOFA-2 ----------
@@ -3576,7 +3717,7 @@
       notes.forEach(n => w.push(svBox('slate', n)));
       w.push(svBox('amber', '<strong>SOFA-2 ≠ SOFA original.</strong> Ainda precisa de validação externa e não substitui o SOFA original nas diretrizes atuais; o critério de sepse do Sepsis-3 usa o SOFA original. Dopamina, vasopressina e suporte circulatório mecânico não estão neste módulo.'));
       out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('SOFA-2 total', `${total} / 24`, missing.length ? `Mínimo (${missing.length} ausente(s))` : 'Todas as variáveis informadas')}
-        ${svTotalCard('Versão', 'SOFA-2 (2025)', 'Módulo separado do SOFA original')}</div>` + svTable(rows) + w.join('');
+        ${svTotalCard('Versão', 'SOFA-2 (2025)', 'Módulo separado do SOFA original')}</div>` + svTable(rows) + (total >= 2 ? svHourBtn() : '') + w.join('');
     }
 
     function svAll() { svQCalculate(); svSofaCalculate(); svS2Calculate(); }
@@ -3971,13 +4112,13 @@
 
     // ---------- Escore de Wells (EP e TVP, calculados separadamente) ----------
     function wlSetTab(tab) {
-      [['p', 'wlPanelP', 'wlTabP'], ['d', 'wlPanelD', 'wlTabD']].forEach(([k, panel, btn]) => {
+      [['p', 'wlPanelP', 'wlTabP'], ['d', 'wlPanelD', 'wlTabD'], ['c', 'wlPanelC', 'wlTabC']].forEach(([k, panel, btn]) => {
         document.getElementById(panel).classList.toggle('hidden', k !== tab);
         document.getElementById(btn).classList.toggle('active', k === tab);
       });
     }
     function wlF(v) { return Number.isInteger(v) ? String(v) : PtBr.fmt(v, 1); }
-    function wlPeCalculate() {
+    function wlPeCore() {
       const out = document.getElementById('wlPResults');
       const items = [['wlP1', 'Sinais clínicos de TVP', 3], ['wlP3', 'Frequência cardíaca >100 bpm', 1.5], ['wlP4', 'Imobilização ≥3 dias ou cirurgia em 4 semanas', 1.5],
         ['wlP5', 'TVP ou EP prévia', 1.5], ['wlP6', 'Hemoptise', 1], ['wlP7', 'Neoplasia', 1]];
@@ -4003,6 +4144,117 @@
       w.push(svBox('slate', 'Segundo a revisão da JAMA (ref. 4): com probabilidade clínica baixa ou intermediária, D-dímero &lt;500 ng/mL tem probabilidade pós-teste de EP &lt;1,85% e permite excluir EP sem imagem; com alta probabilidade (&gt;40%), indica-se imagem sem D-dímero. Alternativas comparáveis: Geneva revisado, YEARS e 4PEPS (refs. 7, 8 e 14).'));
       out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard(head, `${wlF(total)} / 12,5`, 'Escore de embolia pulmonar (não confundir com o Wells de TVP)', tone)}${svTotalCard('Classificação', `${t3} • ${likely ? 'EP provável' : 'EP improvável'}`, 'Três níveis • dois níveis')}</div>` + w.join('') + psTable(rows);
     }
+    // ===== Wells EP: fluxo diagnóstico, conduta e doses; aba PERC =====
+    function wlPeScore() {
+      const items = [['wlP1', 3], ['wlP3', 1.5], ['wlP4', 1.5], ['wlP5', 1.5], ['wlP6', 1], ['wlP7', 1]];
+      const alt = document.getElementById('wlPAlt').value;
+      let total = 0; items.forEach(([id, p]) => { if (psChk(id)) total += p; });
+      if (alt === '1') total += 3;
+      return { complete: alt !== '', total, alt };
+    }
+    function wlCtx() {
+      const age = psRead('wlPAge', 'Idade', 18, 120, 0, { int: true });
+      const wt = psRead('wlPWeight', 'Peso', 20, 400, 1);
+      const cr = psRead('wlPCrcl', 'Clearance de creatinina', 1, 250, 0);
+      return { age, wt, cr, unstable: psChk('wlPUnstable'), preg: psChk('wlPPreg') };
+    }
+    function wlUnstableHtml(c) {
+      const w = c.wt.st === 'ok' ? c.wt.v : null;
+      const acc = w ? `${PtBr.fmt(Math.min(0.6 * w, 50), 1)} mg (0,6 mg/kg, máx. 50 mg)` : '0,6 mg/kg (máx. 50 mg), informe o peso para calcular';
+      return svBox('rose', `<strong>Instabilidade hemodinâmica: tratar como EP de alto risco, sem esperar o escore nem o D-dímero.</strong>
+        <ul class="list-disc pl-5 mt-1 space-y-0.5">
+          <li><strong>Diagnóstico:</strong> ecocardiograma à beira do leito ou angiotomografia (AngioTC) de emergência, conforme disponibilidade e condição do paciente (ESC 2019, I C, ref. 16). Não transferir o instável antes de estabilizar (AHA/ACC 2026, COR 3 dano, ref. 15).</li>
+          <li><strong>Anticoagulação:</strong> iniciar heparina não fracionada (HNF) venosa com bolus ajustado ao peso, sem atraso (ESC 2019, I C). A dose do bolus não foi conferida em fonte lida: use o protocolo da sua instituição.</li>
+          <li><strong>Alteplase (trombólise sistêmica):</strong> indicada no EP de alto risco (ESC 2019, I B); AHA/ACC 2026: razoável nas categorias E1 e E2 com risco de sangramento aceitável (COR 2a, C-LD). Esquema padrão: <strong>100 mg em 2 h</strong>. Esquema acelerado, para instabilidade extrema e fora da bula: <strong>${acc} em 15 min</strong>. A HNF pode ser mantida durante a infusão.</li>
+          <li><strong>Contraindicações absolutas (ESC 2019):</strong> AVC hemorrágico ou de origem desconhecida; AVC isquêmico nos últimos 6 meses; neoplasia do sistema nervoso central; trauma maior, cirurgia ou lesão craniana nas últimas 3 semanas; diátese hemorrágica; sangramento ativo. <strong>Relativas:</strong> AIT nos últimos 6 meses; anticoagulação oral; gestação ou primeira semana de puerpério; punção não compressível; ressuscitação traumática; hipertensão refratária (PAS &gt;180 mmHg); hepatopatia avançada; endocardite; úlcera péptica ativa.</li>
+          <li>Se houver contraindicação ou falha da trombólise, a decisão passa a ser de embolectomia ou de suporte mecânico, com o time de resposta ao EP. O app não orienta essa etapa.</li>
+        </ul>`);
+    }
+    function wlDosesHtml(c, ctx) {
+      const rows = [];
+      const w = c.wt.st === 'ok' ? c.wt.v : null, cr = c.cr.st === 'ok' ? c.cr.v : null;
+      const errs = [c.wt, c.cr, c.age].filter(x => x.st === 'err').map(x => x.msg);
+      const calc = [];
+      if (w) {
+        if (cr !== null && cr < 30) calc.push(`<strong>Enoxaparina:</strong> CrCl ${PtBr.fmt(cr, 0)} mL/min (&lt;30): <strong>1 mg/kg a cada 24 h = ${PtBr.fmt(w, 1)} mg SC</strong> (ref. 18 e 19).`);
+        else calc.push(`<strong>Enoxaparina:</strong> 1 mg/kg a cada 12 h = <strong>${PtBr.fmt(w, 1)} mg SC 12/12 h</strong>, ou 1,5 mg/kg 1×/dia = <strong>${PtBr.fmt(w * 1.5, 1)} mg SC 1×/dia</strong> (ref. 18 e 19).${cr === null ? ' Sem o clearance informado, o ajuste renal não foi aplicado.' : ''}`);
+        calc.push(`<strong>Alteplase (se instável):</strong> 100 mg em 2 h; acelerado ${PtBr.fmt(Math.min(0.6 * w, 50), 1)} mg (0,6 mg/kg, máx. 50 mg) em 15 min.`);
+      } else calc.push('Informe o peso (kg) para calcular enoxaparina e alteplase acelerada.');
+      let riva = '<strong>Rivaroxabana:</strong> 15 mg 12/12 h por 21 dias (3 semanas) e depois 20 mg 1×/dia (ESC 2019, ref. 16).';
+      if (cr !== null && cr < 15) riva = '<strong>Rivaroxabana: não recomendada com CrCl &lt;15 mL/min</strong> (ESC 2019, ref. 16). Prefira heparina.';
+      else if (cr !== null && cr < 30) riva += ` <strong>Cautela:</strong> CrCl ${PtBr.fmt(cr, 0)} mL/min (15 a 29); a ESC 2019 pede cautela com rivaroxabana e apixabana nessa faixa.`;
+      if (ctx.preg) riva = '<strong>Rivaroxabana: evitar na gestação e na amamentação</strong> (anticoagulantes orais diretos não são recomendados nessa situação; item não conferido no texto lido, ref. 16). Use heparina de baixo peso molecular.';
+      calc.push(riva);
+      calc.push('<strong>Apixabana (alternativa):</strong> 10 mg 12/12 h por 7 dias e depois 5 mg 12/12 h (ref. 15 e 16).');
+      return `<details class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-xs" ${ctx.open ? 'open' : ''}><summary class="font-bold cursor-pointer">Doses de anticoagulação ${ctx.unstable ? 'e trombólise' : '(se EP confirmado ou enquanto aguarda a imagem)'}</summary>
+        <div class="mt-3 space-y-2">
+          ${errs.length ? svBox('rose', errs.join('<br>')) : ''}
+          <ul class="list-disc pl-5 space-y-1">${calc.map(x => `<li>${x}</li>`).join('')}</ul>
+          <p class="text-slate-600 dark:text-slate-400">Preferência por heparina de baixo peso molecular sobre HNF e por anticoagulante oral direto sobre antagonista de vitamina K quando elegíveis (AHA/ACC 2026, COR 1 B-R; ESC 2019, I A). Rivaroxabana e apixabana não são recomendadas na Child-Pugh C (AHA/ACC 2026). Dose de HNF para EP, idade avançada, obesidade e hemodiálise: não conferidas, use o protocolo local e a farmácia clínica.</p>
+          ${ctx.unstable ? '' : '<p class="text-slate-600 dark:text-slate-400">Alteplase só entra se houver instabilidade: nas categorias A a C2 da AHA/ACC a trombólise sistêmica não deve ser usada (COR 3, dano). Marque "Instabilidade hemodinâmica" para ver o esquema.</p>'}
+        </div></details>`;
+    }
+    function wlFlowHtml(sc, c) {
+      const total = sc.total, likely = total > 4;
+      const lvl = total < 2 ? 'baixa' : total <= 6 ? 'moderada' : 'alta';
+      const parts = [];
+      const age = c.age.st === 'ok' ? c.age.v : null;
+      const yearsPos = psChk('wlP1') || psChk('wlP6') || sc.alt === '1';
+      const yearsThr = yearsPos ? 500 : 1000;
+      const dd = [];
+      dd.push(`<strong>Limiar convencional:</strong> D-dímero &lt;500 µg/L FEU (= 500 ng/mL FEU) exclui EP.`);
+      if (age !== null) dd.push(age > 50 ? `<strong>Ajustado à idade</strong> (AHA/ACC 2026, COR 2a, B-R): idade × 10 = <strong>${age * 10} µg/L FEU</strong>.` : 'Ajuste por idade só se aplica acima de 50 anos (ESC 2019).');
+      else dd.push('Informe a idade para o limiar ajustado (idade × 10 µg/L FEU, acima de 50 anos).');
+      dd.push(`<strong>YEARS</strong> (AHA/ACC 2026, COR 2a, B-NR): ${yearsPos ? 'há ao menos 1 dos 3 itens (sinais de TVP, hemoptise, EP mais provável) → limiar <strong>500 µg/L</strong>' : 'nenhum dos 3 itens (sinais de TVP, hemoptise, EP mais provável) → limiar <strong>1000 µg/L</strong>'}.`);
+      const ddHtml = `<ul class="list-disc pl-5 mt-1 space-y-0.5">${dd.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      if (total < 2) {
+        parts.push(svBox('emerald', `<strong>Probabilidade ${lvl} (Wells &lt;2):</strong> prevalência de EP de cerca de 10% nos estudos (ESC 2019). Duas vias:
+          <ul class="list-disc pl-5 mt-1 space-y-0.5"><li>Se a sua estimativa clínica (gestalt) for &lt;15% e os 8 critérios do <strong>PERC</strong> forem negativos: sem exames adicionais. <button type="button" data-wl-tab="c" class="underline font-bold">Aplicar o PERC →</button></li>
+          <li>Caso contrário, solicite <strong>D-dímero</strong>. Resultado abaixo do limiar exclui EP; acima, <strong>AngioTC</strong> de tórax.</li></ul>${ddHtml}`));
+      } else if (total <= 6) {
+        parts.push(svBox('amber', `<strong>Probabilidade ${lvl} (Wells 2 a 6), esquema de 3 níveis:</strong> solicite <strong>D-dímero</strong>; abaixo do limiar exclui EP, acima solicite <strong>AngioTC</strong> (ESC 2019, I A). O PERC não se aplica.${ddHtml}`));
+        if (likely) parts.push(svBox('amber', `<strong>Esquema de 2 níveis:</strong> Wells ${wlF(total)} &gt;4 é "EP provável". Nesse esquema, o D-dímero não é usado e a conduta é <strong>AngioTC direta</strong> (ESC 2019; esse ponto não foi reconferido no texto lido). A faixa 4,5 a 6 cai em "moderada" no esquema de 3 níveis e em "provável" no de 2 níveis: siga o esquema adotado no seu serviço.`));
+        parts.push(svBox('slate', 'Com probabilidade moderada ou alta, a ESC 2019 recomenda iniciar anticoagulação sem esperar o resultado dos exames (I C). A AHA/ACC 2026 a considera razoável quando há risco baixo de sangramento e categoria C2 ou pior (COR 2a, C-EO).'));
+      } else {
+        parts.push(svBox('rose', `<strong>Probabilidade alta (Wells &gt;6):</strong> prevalência de cerca de 65% (ESC 2019). <strong>Solicite AngioTC direta; não use D-dímero</strong> (ESC 2019, III A: um valor normal não exclui EP nessa situação). A AHA/ACC 2026 indica imagem quando a probabilidade é &gt;50% (COR 1, A) e prefere a AngioTC à cintilografia V/Q (COR 1, B-R); o ecocardiograma não confirma nem exclui EP (COR 3).`));
+        parts.push(svBox('slate', 'Inicie anticoagulação sem esperar a imagem (ESC 2019, I C), salvo contraindicação ou sangramento ativo.'));
+      }
+      if (c.preg) parts.push(svBox('amber', 'Gestação ou amamentação: os limiares de D-dímero e o fluxo acima não foram verificados para essa população neste app. Anticoagulante oral direto deve ser evitado; use heparina de baixo peso molecular e discuta o fluxo de imagem com obstetrícia e radiologia.'));
+      parts.push(svBox('slate', 'Se a AngioTC não puder ser feita (alergia a contraste, insuficiência renal grave, instabilidade para transporte), a cintilografia V/Q é a alternativa, e o ecocardiograma à beira do leito ajuda apenas a avaliar o ventrículo direito. O app não detalha essas alternativas.'));
+      return parts.join('');
+    }
+    function wlPeExtras() {
+      const out = document.getElementById('wlPResults');
+      const sc = wlPeScore(), c = wlCtx();
+      let h = '';
+      if (c.unstable) h += wlUnstableHtml(c);
+      else if (sc.complete) h += wlFlowHtml(sc, c);
+      else h += svBox('slate', 'Para ver a conduta (D-dímero ou AngioTC), responda ao item de julgamento clínico do Wells. Se o paciente estiver instável, marque "Instabilidade hemodinâmica" acima.');
+      if (c.unstable || sc.complete) h += wlDosesHtml(c, { unstable: c.unstable, preg: c.preg, open: c.unstable });
+      h += svBox('amber', 'Apoio à decisão, não prescrição: confirme limiares do laboratório (unidade FEU ou DDU), doses, contraindicações e função renal e hepática antes de agir. Fontes e lacunas em Metodologia e Referências, Parte XIII.');
+      out.insertAdjacentHTML('beforeend', h);
+    }
+    function wlCCalculate() {
+      const out = document.getElementById('wlCResults');
+      const ids = ['wlC1', 'wlC2', 'wlC3', 'wlC4', 'wlC5', 'wlC6', 'wlC7', 'wlC8'];
+      const v = ids.map(i => document.getElementById(i).value);
+      const gest = document.getElementById('wlCGest').value;
+      const pos = v.filter(x => x === '1').length, miss = v.filter(x => x === '').length;
+      const sc = wlPeScore();
+      const link = sc.complete ? (sc.total < 2
+        ? svBox('slate', `Wells para EP calculado na outra aba: <strong>${wlF(sc.total)} (baixa probabilidade, &lt;2)</strong>, prevalência de cerca de 10% nos estudos (ESC 2019). É compatível com um gestalt &lt;15%, mas essa estimativa é sua: responda abaixo. <button type="button" data-wl-tab="p" class="underline font-bold">Voltar ao Wells →</button>`)
+        : svBox('amber', `Wells para EP calculado na outra aba: <strong>${wlF(sc.total)} (probabilidade ${sc.total <= 6 ? 'moderada' : 'alta'}, ≥2)</strong>. O PERC <strong>não se aplica</strong> a esse nível de probabilidade: siga o fluxo do Wells. <button type="button" data-wl-tab="p" class="underline font-bold">Voltar ao Wells →</button>`))
+        : svBox('slate', 'O Wells para EP ainda está incompleto na outra aba; o PERC pode ser usado de forma independente, desde que o gestalt seja &lt;15%.');
+      if (pos === 0 && miss === 8 && gest === '') { out.innerHTML = svBox('slate', 'Responda aos 8 critérios e à estimativa de probabilidade para ver a conclusão.') + link; return; }
+      let main;
+      if (pos > 0) main = svBox('amber', `<strong>PERC positivo (${pos} critério${pos > 1 ? 's' : ''} presente${pos > 1 ? 's' : ''}): o PERC não exclui EP.</strong> Siga o fluxo do Wells: D-dímero se a probabilidade for baixa ou moderada, AngioTC direta se alta.`);
+      else if (miss > 0) main = svBox('slate', `<strong>PERC incompleto:</strong> faltam ${miss} critério${miss > 1 ? 's' : ''}. Item sem resposta não é assumido como ausente.`);
+      else if (gest === '') main = svBox('slate', '<strong>Os 8 critérios estão ausentes</strong>, mas falta responder se o gestalt é &lt;15%. O PERC só vale nessa condição.');
+      else if (gest === '0') main = svBox('amber', '<strong>PERC não se aplica:</strong> a probabilidade clínica não é inferior a 15%. Siga o fluxo do Wells (D-dímero ou AngioTC).');
+      else main = svBox('emerald', '<strong>PERC negativo com gestalt &lt;15%: sem exames adicionais para EP</strong> (AHA/ACC 2026, Tabela 3, sem classe de recomendação formal). Em 8.138 pacientes de pronto-socorro, gestalt baixo com PERC negativo teve taxa de falso negativo de 1,0% (IC 95% 0,6 a 1,6%) para EP ou morte em 45 dias, em cerca de 20% dos pacientes (Kline 2008, ref. 17). Isso não substitui a avaliação clínica: se persistir dúvida, use o D-dímero.');
+      out.innerHTML = main + link + svBox('slate', 'Os 8 critérios (ref. 15 e 17): idade &lt;50 anos, FC &lt;100 bpm, SpO₂ ≥95%, sem hemoptise, sem estrogênio, sem TVP ou EP prévia, sem edema unilateral de perna, sem cirurgia ou trauma com internação nas últimas 4 semanas. Todos devem ser atendidos. Gestação não foi tratada pelo app.');
+    }
+    function wlPeCalculate() { wlPeCore(); wlPeExtras(); }
     function wlDvtCalculate() {
       const out = document.getElementById('wlDResults');
       const items = [['wlD1', 'Câncer ativo'], ['wlD2', 'Paralisia, paresia ou imobilização com gesso'], ['wlD3', 'Acamado >3 dias ou cirurgia maior em 12 semanas'],
@@ -4032,10 +4284,10 @@
       w.push(svBox('slate', 'Escore improvável (≤1) com D-dímero negativo: probabilidade de TVP de 1,2% (ref. 10). D-dímero &lt;500 ng/mL exclui TVP aguda quando combinado a baixa probabilidade pré-teste, e não pode ser usado sem essa avaliação (ref. 11).'));
       out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard(head, `${total} / 9`, 'Escore de trombose venosa profunda (não confundir com o Wells de EP)', tone)}${svTotalCard('Classificação', `${t3} • ${unlikely ? 'TVP improvável' : 'TVP provável'}`, 'Três níveis • dois níveis')}</div>` + w.join('') + psTable(rows);
     }
-    function wlAll() { wlPeCalculate(); wlDvtCalculate(); }
+    function wlAll() { wlPeCalculate(); wlDvtCalculate(); wlCCalculate(); }
     function wlClear() {
       document.querySelectorAll('#route-wells input[type="checkbox"]').forEach(el => { el.checked = false; });
-      ['wlPAlt', 'wlDAlt'].forEach(id => { document.getElementById(id).value = ''; });
+      document.querySelectorAll('#route-wells select, #route-wells input[type="text"]').forEach(el => { el.value = ''; });
       wlSetTab('p');
       wlAll();
     }
@@ -4043,6 +4295,9 @@
       document.querySelectorAll('#route-wells input, #route-wells select').forEach(el => el.addEventListener('change', wlAll));
       document.getElementById('wlTabP').addEventListener('click', () => wlSetTab('p'));
       document.getElementById('wlTabD').addEventListener('click', () => wlSetTab('d'));
+      document.getElementById('wlTabC').addEventListener('click', () => wlSetTab('c'));
+      document.querySelectorAll('#route-wells input[type="text"]').forEach(el => el.addEventListener('input', wlAll));
+      document.getElementById('route-wells').addEventListener('click', e => { const b = e.target.closest('[data-wl-tab]'); if (b) wlSetTab(b.dataset.wlTab); });
       document.getElementById('wlClearBtn').addEventListener('click', () => clearFields('wells'));
       document.getElementById('wlFavBtn').addEventListener('click', () => toggleFavModule('wells', 'de Wells (EP e TVP)'));
       wlAll();
@@ -4770,6 +5025,69 @@
     // HEART SCORE
     // =========================================================================
     const HT_RF = ['htRfHas', 'htRfChol', 'htRfDm', 'htRfObes', 'htRfSmk', 'htRfFam'];
+    // ---------- HEART: conduta sugerida e doses (SBC 2021) ----------
+    function htConductHtml(sum, c) {
+      const li = a => '<ul class="list-disc pl-5 space-y-1">' + a.map(x => `<li>${x}</li>`).join('') + '</ul>';
+      if (sum <= 3) {
+        const fails = [], notes = [];
+        if (c.trPts !== 0) fails.push('troponina acima do limite superior');
+        else notes.push('troponina até o limite superior (confirme que a coleta foi em tempo hábil em relação ao início da dor)');
+        if (c.ep === 2) fails.push('ECG com depressão significativa de ST');
+        else if (c.ep === 1) notes.push('ECG com alteração inespecífica da repolarização: confirme que não é alteração isquêmica');
+        if (c.athero) fails.push('doença aterosclerótica conhecida marcada (a SBC exige ausência de antecedente de DAC; confirme se há DAC)');
+        const head = fails.length
+          ? svBox('rose', '<strong>Critérios da SBC para alta não atendidos:</strong> ' + fails.join('; ') + '. Não use a alta precoce sem reavaliação.')
+          : svBox('emerald', '<strong>Critérios da SBC para alta precoce atendidos pelos dados informados</strong>, desde que a troponina tenha sido colhida em tempo hábil.');
+        return svBox('emerald', '<strong>Conduta sugerida: alta precoce com reavaliação ambulatorial.</strong> Os autores do HEART associam 0 a 3 à alta imediata (ref. 19). A SBC 2021 aceita a alta com reavaliação ambulatorial se HEART ≤ 3 <u>e</u> troponina negativa em tempo hábil, ECG sem alteração isquêmica e ausência de antecedente de DAC (recomendação I, nível B; ref. 20).') + head + (notes.length ? svBox('slate', li(notes)) : '')
+          + svBox('slate', 'Troponina: o HEART foi criado com ensaio convencional; estudos retrospectivos com troponina ultrassensível deram resultados semelhantes (SBC, ref. 20), mas veja as limitações abaixo. Se a troponina for ultrassensível, a SBC sugere nova dosagem em 1 h ou até 2 h; se convencional, 3 a 6 h depois, quando a primeira for normal ou discretamente elevada (recomendação I, nível B).');
+      }
+      if (sum <= 6) {
+        return svBox('amber', '<strong>Conduta sugerida: seriação de troponina e observação clínica.</strong> Os autores do HEART associam 4 a 6 à internação para observação clínica (ref. 19). A SBC 2021 recomenda medir a troponina na admissão e repetir: com ultrassensível, em 1 h ou até 2 h; com convencional, 3 a 6 h depois, se a primeira for normal ou discretamente elevada (recomendação I, nível B; ref. 20). Mantenha o ECG e a monitorização.')
+          + svBox('slate', '<strong>Escalonamento (critérios da SBC, não do HEART):</strong>' + li([
+            'recorrência de sintomas ou teste não invasivo positivo: coronariografia em até 72 h (I, C);',
+            'troponina positiva, alteração dinâmica de ST/T ou GRACE &gt; 140: alto risco, estratégia invasiva precoce em menos de 24 h (I, A);',
+            'instabilidade hemodinâmica ou choque, dor refratária, arritmia maligna ou parada, complicação mecânica, insuficiência cardíaca aguda ou alterações recorrentes de ST-T: muito alto risco, estratégia invasiva imediata, em até 2 h (I, A).']));
+      }
+      return svBox('rose', '<strong>Conduta sugerida: avaliação cardiológica e estratificação invasiva.</strong> Os autores do HEART associam 7 ou mais às estratégias invasivas precoces (ref. 19); a SBC 2021 descreve taxa de eventos acima de 50% em 6 semanas nessa faixa (ref. 20). <strong>O HEART não define o prazo da coronariografia.</strong> Pela SBC (ref. 20), o prazo segue o risco do paciente:' + li([
+          'muito alto risco (instabilidade hemodinâmica ou choque, dor refratária, arritmia maligna ou parada, complicação mecânica, insuficiência cardíaca aguda, alterações recorrentes de ST-T): imediata, em até 2 h (I, A);',
+          'alto risco (troponina positiva, alteração dinâmica de ST/T, GRACE &gt; 140): precoce, em até 24 h (I, A);',
+          'risco intermediário (diabetes ou insuficiência renal, ICC ou FEVE &lt; 40%, angina pós-IAM, ICP ou cirurgia prévia, GRACE 109 a 140, sintomas recorrentes ou teste funcional positivo): em até 72 h (I, A pela figura da SBC; I, C no sumário).']));
+    }
+    function htDosesHtml(c) {
+      const f1 = v => PtBr.fmt(v, 1);
+      const w = c.wt && c.wt.st === 'ok' ? c.wt.v : null, cr = c.cr && c.cr.st === 'ok' ? c.cr.v : null;
+      const calc = [];
+      [c.wt, c.cr].forEach(x => { if (x && x.st === 'err') calc.push(x.msg); });
+      if (w === null && cr === null) calc.push('Informe peso e clearance de creatinina (campos acima) para calcular as doses por peso e os ajustes renais.');
+      if (w !== null) {
+        const old = c.age > 75;
+        if (cr !== null && cr < 15) calc.push('<strong>Enoxaparina:</strong> não recomendada com clearance &lt; 15 mL/min; a SBC indica HNF.');
+        else if (cr !== null && cr < 30) calc.push(`<strong>Enoxaparina:</strong> clearance de 15 a 29 mL/min: 1 mg/kg SC 1 vez ao dia = <strong>${f1(w)} mg</strong> a cada 24 h.${old ? ' Idade acima de 75 anos: a SBC não especifica a combinação com a redução da dose por idade; confirme com o serviço.' : ''}`);
+        else calc.push(`<strong>Enoxaparina:</strong> ${old ? '0,75 mg/kg (idade acima de 75 anos)' : '1 mg/kg'} SC a cada 12 h = <strong>${f1(w * (old ? 0.75 : 1))} mg</strong> por dose.${cr === null ? ' Clearance não informado: ajuste renal não aplicado.' : ''}`);
+        calc.push(`<strong>HNF:</strong> bolus de 60 a 70 UI/kg IV (máximo 5.000 UI) = <strong>${Math.round(Math.min(w * 60, 5000))} a ${Math.round(Math.min(w * 70, 5000))} UI</strong>, seguido de infusão de 12 a 15 UI/kg/h = <strong>${Math.round(w * 12)} a ${Math.round(w * 15)} UI/h</strong>, alvo de TTPa de 1,5 a 2,5 vezes o controle. Na coronariografia: 70 a 100 UI/kg = ${Math.round(w * 70)} a ${Math.round(w * 100)} UI se não anticoagulado; 50 a 70 UI/kg = ${Math.round(w * 50)} a ${Math.round(w * 70)} UI com inibidor de GP IIb/IIIa.`);
+        if (w > 150) calc.push('Peso acima de 150 kg: a SBC prefere HNF e não recomenda enoxaparina com clearance &lt; 15 mL/min e peso &gt; 150 kg.');
+        if (w >= 100 || (cr !== null && cr >= 15 && cr <= 30)) calc.push('Clearance de 15 a 30 mL/min, ou obesidade (IMC &gt; 30 ou peso &gt; 100 kg): a SBC recomenda monitorar o fator anti-Xa com enoxaparina (IIa, B).');
+      } else if (cr !== null) {
+        calc.push(cr < 15 ? 'Clearance &lt; 15 mL/min: enoxaparina não recomendada; HNF (I, A).' : cr < 20 ? 'Clearance &lt; 20 mL/min: fondaparinux não recomendado.' : 'Informe o peso para calcular as doses por peso.');
+      }
+      if (cr !== null && cr < 20 && w !== null) calc.push('Fondaparinux: não recomendado com clearance &lt; 20 mL/min.');
+      const row = (d, t) => `<tr class="border-t border-slate-100 dark:border-slate-800 align-top"><td class="py-1.5 pr-3 font-bold whitespace-nowrap">${d}</td><td class="py-1.5">${t}</td></tr>`;
+      const tbl = `<div class="overflow-x-auto"><table class="w-full text-xs"><tbody>` +
+        row('AAS', 'Sem uso prévio: ataque de 150 a 300 mg e manutenção de 75 a 100 mg/dia (seção da emergência, I, A). A seção de antiplaquetários cita 162 a 300 mg e 81 a 100 mg/dia (I, A). Manter por tempo indeterminado.') +
+        row('Ticagrelor', 'Ataque de 180 mg e depois 90 mg 2 vezes/dia (I, B), por 12 meses, independentemente da estratégia (conservadora, percutânea ou cirúrgica), de preferência ao clopidogrel.') +
+        row('Prasugrel', 'Ataque de 60 mg e depois 10 mg/dia (I, B), só com anatomia coronariana conhecida e ICP, e sem fatores de risco de sangramento (idade ≥ 75 anos, peso &lt; 60 kg, AVC ou AIT prévios). Não usar como pré-tratamento (III).') +
+        row('Clopidogrel', 'Ataque de 300 mg e depois 75 mg/dia (I, B), se ticagrelor ou prasugrel estiverem indisponíveis ou contraindicados, risco de sangramento muito alto ou uso de anticoagulante oral. Em ICP de alto risco isquêmico e baixo risco de sangramento: ataque de 600 mg, 150 mg/dia por 7 dias e depois 75 mg/dia (IIa, B).') +
+        row('Duração', 'Dupla antiagregação por 12 meses após o evento, salvo contraindicações (I, A).') +
+        row('Pré-tratamento', 'A SBC não indica início rotineiro do inibidor de P2Y12 como pré-tratamento em quem vai para estratégia invasiva precoce (&lt; 24 h) (I, B) e não pré-trata pacientes instáveis ou de alto risco com indicação de estratégia imediata (I, B).') +
+        row('Enoxaparina', '1 mg/kg SC a cada 12 h; idade acima de 75 anos: 0,75 mg/kg a cada 12 h; clearance de 15 a 29 mL/min: 1 mg/kg a cada 24 h; abaixo de 15 mL/min: não recomendada (I, A: usar até a revascularização, por 8 dias ou até a alta). Preferir à HNF com clearance ≥ 15 mL/min, exceto se houver cirurgia de revascularização em 24 h (IIa, B). Na ICP: bolus adicional de 0,3 mg/kg IV se a última dose SC foi há 8 h ou mais.') +
+        row('HNF', 'Antes da coronariografia: bolus de 60 a 70 UI/kg IV (máximo 5.000 UI) e infusão de 12 a 15 UI/kg/h, TTPa de 1,5 a 2,5 vezes o controle. Preferir na emergência com coronariografia imediata (IIa, C), com clearance &lt; 15 mL/min (I, A) e peso &gt; 150 kg (IIa, B).') +
+        row('Fondaparinux', '2,5 mg SC 1 vez/dia por 8 dias ou até a alta, alternativa à enoxaparina, sobretudo com alto risco hemorrágico (I, B). Não usar com clearance &lt; 20 mL/min (III). Na ICP: HNF 85 UI/kg IV (60 UI/kg se em uso de inibidor de GP IIb/IIIa) (I, B). Não trocar entre heparinas (III).') +
+        '</tbody></table></div>';
+      return `<details class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5" open><summary class="cursor-pointer text-sm font-extrabold">Dupla antiagregação e anticoagulação (SBC 2021, ref. 20)</summary><div class="mt-3 space-y-3">`
+        + svBox('amber', '<strong>O HEART não indica, por si só, iniciar antitrombóticos.</strong> As doses abaixo são as da diretriz para síndrome coronariana aguda sem supra de ST; a decisão depende da confirmação diagnóstica, do ECG, da troponina e do risco de sangramento. Confirme com a bula e o protocolo da instituição.')
+        + (calc.length ? `<div class="rounded-xl border border-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-800 p-3 text-xs space-y-1.5">${calc.map(x => `<p>${x}</p>`).join('')}</div>` : '')
+        + tbl + `</div></details>`;
+    }
     function htCalculate() {
       const out = document.getElementById('htResults');
       const chk = id => document.getElementById(id).checked;
@@ -4823,7 +5141,9 @@
         const b = BANDS[bandOf(sumKnown)];
         cards = svTotalCard('HEART Score', `${sumKnown} de 10`, `${b.name}`, b.tone);
         cards += svTotalCard('MACE nas coortes publicadas', `${b.backus}`, `Backus 2013 (n = 2.440; MACE em 6 semanas). Derivação, Six 2008 (n = 122): ${b.six}. Não é a probabilidade individual do paciente.`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60');
-        w.push(svBox('slate', `Descrição dos autores originais (Six 2008): 0 a 3 respalda alta imediata; 4 a 6, internação para observação; 7 ou mais, estratégia invasiva precoce. Backus 2013: 0 a 3 exclui MACE de curto prazo com mais de 98% de certeza e permite considerar condutas reservadas; 7 a 10 pode indicar condutas mais agressivas. <strong>O app não define a conduta:</strong> ela depende do julgamento clínico e da troponina seriada.`));
+        w.push(svBox('slate', 'A conduta sugerida vem dos autores do HEART (ref. 19) e da diretriz da SBC 2021 (ref. 20) e não substitui o julgamento clínico nem a troponina seriada.'));
+        w.push(htConductHtml(sumKnown, { trPts, ep, athero }));
+        if (sumKnown >= 4) w.push(htDosesHtml({ wt: psRead('htWeight', 'Peso', 30, 300, 1), cr: psRead('htCrcl', 'Clearance de creatinina', 5, 200, 0), age: age.v }));
         if (sumKnown <= 3 && agePts === 2) w.push(svBox('amber', 'Idade de 65 anos ou mais: com a idade já valendo 2 pontos, poucos idosos ficam em baixo risco (7,4% no HEART Pathway, contra 32,0% aos 46 a 64 anos e 51,4% aos 21 a 45; ref. 12). Redobre a atenção à troponina seriada.'));
         if (sumKnown <= 3) w.push(svBox('amber', 'No ensaio randomizado em cluster (Poldervaart 2017), o MACE em 6 semanas nos pacientes de baixo risco foi de 2,0% (IC 95% 1,2 a 3,3%), e os médicos hesitaram em dar alta aos pacientes classificados como baixo risco (ref. 6).'));
       } else if (known && trRaw === 'pend' && !conflict) {
@@ -4841,6 +5161,8 @@
     function htClear() {
       ['htHist', 'htEcg', 'htTrop'].forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('htAge').value = '';
+      document.getElementById('htWeight').value = '';
+      document.getElementById('htCrcl').value = '';
       ['htExclSt', 'htExclHemo', 'htAthero', 'htRfNone', ...HT_RF].forEach(id => { document.getElementById(id).checked = false; });
       htCalculate();
     }
@@ -4853,6 +5175,70 @@
       document.getElementById('htClearBtn').addEventListener('click', () => clearFields('heart'));
       document.getElementById('htFavBtn').addEventListener('click', () => toggleFavModule('heart', 'de HEART Score'));
       htCalculate();
+    }
+
+    // =========================================================================
+    // PACOTE DA 1ª HORA (SSC 2026)
+    // =========================================================================
+    const S1H_ITEMS = [
+      { id: 'rec', t: '1. Reconhecer e acionar a equipe', d: 'Sepse e choque séptico são emergências médicas: o tratamento e a ressuscitação devem começar imediatamente (declaração de boa prática 9). Sepse é diagnóstico clínico e não deve ser confirmada nem excluída por um único biomarcador ou teste (declaração 5). Na triagem hospitalar, o SSC recomenda NEWS, NEWS2, MEWS ou SIRS em vez do qSOFA isolado (rec. 4, forte, certeza moderada). Sugere protocolo de "código sepse" ou huddle à beira do leito (rec. 2, condicional).' },
+      { id: 'cult', t: '2. Hemoculturas', d: 'Colher hemoculturas o mais rápido possível e, de preferência, antes do antimicrobiano, em adultos com sepse possível, provável ou definida ou choque séptico (rec. 7, forte, certeza baixa).' },
+      { id: 'lact', t: '3. Lactato', d: 'Medir o lactato em adultos com sepse possível ou provável ou com choque séptico (rec. 8, condicional). Em sepse com lactato elevado ou choque, sugere-se usar medidas seriadas de lactato para guiar a ressuscitação (rec. 51); o volume deve ser individualizado após o bolus inicial e a queda do lactato, e não mantido até a normalização.' },
+      { id: 'abx', t: '4. Antimicrobiano', dyn: 'abx' },
+      { id: 'fluid', t: '5. Cristaloide', dyn: 'fluid', d: 'Em hipoperfusão induzida pela sepse ou choque séptico, sugere-se pelo menos 30 mL/kg de cristaloide intravenoso nas primeiras 3 horas (rec. 10, condicional, certeza baixa); o volume deve ser individualizado e reavaliado com frequência para evitar o excesso e a falta. Cristaloide é o fluido de primeira linha (rec. 43, forte); sugere-se cristaloide balanceado em vez de salina a 0,9% (rec. 44; com lesão cerebral traumática, salina 0,9%). Recomenda-se contra amido (rec. 46) e sugere-se contra gelatina (rec. 47). Para guiar o volume, sugerem-se medidas dinâmicas (rec. 49).' },
+      { id: 'vaso', t: '6. Vasopressor e meta de pressão', d: 'Choque séptico: noradrenalina como primeira linha (rec. 53, forte). Meta inicial de PAM de 65 mmHg em vez de metas mais altas (rec. 13, forte, certeza moderada; na prática, uma faixa de cerca de 5 mmHg em torno de 65); a partir de 65 anos, sugere-se PAM de 60 a 65 mmHg (rec. 14). Pode-se iniciar o vasopressor por via periférica, sem esperar o acesso central (rec. 12). Na hipotensão por sepse, sugere-se começar com bolus de cristaloide seguido de vasopressor se a hipotensão persistir (rec. 11); no choque instável, o vasopressor pode ser iniciado junto com o cristaloide.' },
+      { id: 'src', t: '7. Controle do foco', d: 'Avaliar rapidamente se há diagnóstico anatômico ou foco que exija controle emergencial (declaração de boa prática 23). Havendo, sugere-se controle precoce em vez de tardio, idealmente em até 6 horas (rec. 24, condicional).' },
+      { id: 'icu', t: '8. Destino e reavaliação', d: 'Adultos com sepse ou choque séptico que precisem de UTI: sugere-se internar em até 6 horas (rec. 15). Reavaliar continuamente, buscar diagnósticos alternativos e suspender o antimicrobiano empírico se uma causa alternativa for demonstrada ou fortemente suspeita (declaração de boa prática 35).' }
+    ];
+    const S1H_ABX = {
+      shock: '<strong>Choque séptico possível, provável ou definido:</strong> antimicrobiano imediatamente, idealmente em até 1 hora do reconhecimento (rec. 16, forte, certeza muito baixa).',
+      prob: '<strong>Sepse provável ou definida, sem choque:</strong> antimicrobiano imediatamente, idealmente em até 1 hora do reconhecimento (rec. 17, forte, certeza muito baixa).',
+      poss: '<strong>Sepse possível, sem choque:</strong> sugere-se investigação rápida por tempo limitado e, se a suspeita de infecção persistir, antimicrobiano em até 3 horas desde a primeira suspeita (rec. 18, condicional). Fazer avaliação rápida da probabilidade de causa infecciosa ou não infecciosa (declaração de boa prática 19).',
+      low: '<strong>Baixa probabilidade de infecção, sem choque:</strong> sugere-se adiar o antimicrobiano mantendo monitorização rigorosa (rec. 20, condicional).'
+    };
+    function s1hRender() {
+      const scen = document.getElementById('s1hScen').value;
+      const wt = psRead('s1hWeight', 'Peso', 20, 300, 1);
+      const obese = document.getElementById('s1hObese').checked;
+      const msg = document.getElementById('s1hMsg');
+      const keep = {};
+      document.querySelectorAll('#s1hList input[type=checkbox]').forEach(c => { keep[c.dataset.id] = c.checked; });
+      let m = '';
+      if (wt.st === 'err') m += svBox('rose', wt.msg);
+      if (obese && wt.st !== 'ok') m += svBox('amber', 'IMC acima de 30: informe o peso ajustado ou ideal, não o peso real (observação da rec. 10).');
+      msg.innerHTML = m;
+      const fluidHtml = wt.st === 'ok'
+        ? `<div class="mt-2 rounded-lg border border-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-800 px-3 py-2 text-sm font-extrabold">30 mL/kg × ${PtBr.fmt(wt.v, 1)} kg = ${Math.round(wt.v * 30).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')} mL <span class="font-medium text-xs">(mínimo sugerido nas primeiras 3 h${obese ? '; peso ajustado ou ideal informado' : ''})</span></div>`
+        : `<div class="mt-2 text-xs text-slate-500">Informe o peso para calcular 30 mL/kg. Com IMC &gt; 30, use o peso ajustado ou ideal.</div>`;
+      const abxHtml = scen
+        ? `<div class="mt-1 text-xs leading-relaxed">${S1H_ABX[scen]}</div><div class="mt-1 text-[11px] text-slate-600 dark:text-slate-400">O ILAS considera sepse provável o paciente com disfunção orgânica e foco suspeito e preconiza o antimicrobiano na 1ª hora, como indicador de desempenho, desde que haja suspensão e descalonamento (ref. 4). A escolha do antimicrobiano segue o guia empírico da instituição, após hemoculturas quando possível.</div>`
+        : `<div class="mt-1 text-xs text-slate-500">Selecione o cenário clínico acima para ver o prazo do antimicrobiano. O app não assume um cenário.</div>`;
+      document.getElementById('s1hList').innerHTML = S1H_ITEMS.map(it => {
+        const body = it.dyn === 'abx' ? abxHtml : `<div class="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">${it.d}</div>${it.dyn === 'fluid' ? fluidHtml : ''}`;
+        return `<label class="block rounded-xl border border-slate-200 dark:border-slate-800 p-3 cursor-pointer"><span class="flex items-start gap-2.5"><input type="checkbox" data-id="${it.id}" class="w-4 h-4 mt-0.5 accent-emerald-600" ${keep[it.id] ? 'checked' : ''} /><span class="font-extrabold text-sm">${it.t}</span></span><span class="block pl-6">${body}</span></label>`;
+      }).join('');
+      document.querySelectorAll('#s1hList input[type=checkbox]').forEach(c => c.addEventListener('change', s1hProgress));
+      s1hProgress();
+    }
+    function s1hProgress() {
+      const all = document.querySelectorAll('#s1hList input[type=checkbox]');
+      const n = [...all].filter(c => c.checked).length;
+      document.getElementById('s1hProgress').textContent = `${n} de ${all.length} itens marcados (lembrete, não é registro)`;
+    }
+    function s1hClear() {
+      document.getElementById('s1hScen').value = '';
+      document.getElementById('s1hWeight').value = '';
+      document.getElementById('s1hObese').checked = false;
+      document.getElementById('s1hList').innerHTML = '';
+      s1hRender();
+    }
+    function initSepsis1h() {
+      document.getElementById('s1hScen').addEventListener('change', s1hRender);
+      document.getElementById('s1hWeight').addEventListener('input', s1hRender);
+      document.getElementById('s1hObese').addEventListener('change', s1hRender);
+      document.getElementById('s1hClearBtn').addEventListener('click', () => clearFields('sepsis1h'));
+      document.getElementById('s1hFavBtn').addEventListener('click', () => toggleFavModule('sepsis1h', 'do Pacote da 1ª Hora'));
+      s1hRender();
     }
 
     function initCorticoid() {
@@ -4896,6 +5282,7 @@
       initBulario();
       initBurns();
       initHeart();
+      initSepsis1h();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
