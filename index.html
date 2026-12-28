@@ -640,6 +640,253 @@
       </div>
     </section>
 
+    <!-- ROTA: ESCALAS DE GRAVIDADE -->
+    <section id="route-severity" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Gravidade e prognóstico</h2>
+            <button type="button" id="svFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="svClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="svTabQ" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 active">qSOFA</button>
+          <button type="button" id="svTabS" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">SOFA (original)</button>
+          <button type="button" id="svTabS2" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">SOFA-2 (2025)</button>
+        </div>
+
+        <div id="svPanelQ" class="space-y-4">
+          <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+            <strong>O qSOFA é triagem e prognóstico, não diagnostica sepse</strong> e não deve ser o único gatilho para tratamento. Um qSOFA negativo não exclui sepse. Não exige exames laboratoriais.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="svQGcs" class="block text-xs font-bold mb-1">Glasgow (3 a 15)</label><input id="svQGcs" type="text" inputmode="decimal" placeholder="Ex.: 14" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="svQPas" class="block text-xs font-bold mb-1">PAS (mmHg)</label><input id="svQPas" type="text" inputmode="decimal" placeholder="Ex.: 98" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="svQRr" class="block text-xs font-bold mb-1">FR (irpm)</label><input id="svQRr" type="text" inputmode="decimal" placeholder="Ex.: 24" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div></div>
+          <div id="svQResults" class="space-y-3"></div>
+        </div>
+
+        <div id="svPanelS" class="space-y-4 hidden">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 text-xs text-slate-700 dark:text-slate-300">
+            SOFA original (0 a 24). Use o <strong>pior valor em 24 horas</strong> de cada sistema. Variáveis em branco são pontuadas como 0 e listadas no resultado.
+          </div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Respiratório</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="svPao2" class="block text-xs font-bold mb-1">PaO2 (mmHg)</label><input id="svPao2" type="text" inputmode="decimal" placeholder="Ex.: 80" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="svFio2" class="block text-xs font-bold mb-1">FiO2 (%)</label><input id="svFio2" type="text" inputmode="decimal" placeholder="Ex.: 40" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="svVent" class="block text-xs font-bold mb-1">Ventilação mecânica</label><select id="svVent" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Coagulação, fígado e rim</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="svPlt" class="block text-xs font-bold mb-1">Plaquetas (×10³/µL)</label><input id="svPlt" type="text" inputmode="decimal" placeholder="Ex.: 120" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="svBili" class="block text-xs font-bold mb-1">Bilirrubina</label><div class="flex gap-2"><input id="svBili" type="text" inputmode="decimal" placeholder="Ex.: 2,5" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="svBiliU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="svCr" class="block text-xs font-bold mb-1">Creatinina</label><div class="flex gap-2"><input id="svCr" type="text" inputmode="decimal" placeholder="Ex.: 1,8" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="svCrU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Cardiovascular (pior categoria em 24 h; doses em µg/kg/min)</p><div><label for="svCv" class="block text-xs font-bold mb-1">Categoria</label><select id="svCv" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="0">0 · Sem hipotensão</option><option value="1">1 · PAM &lt;70 mmHg</option><option value="2">2 · Dopamina ≤5 ou dobutamina (qualquer dose)</option><option value="3">3 · Dopamina &gt;5, adrenalina ≤0,1 ou noradrenalina ≤0,1</option><option value="4">4 · Dopamina &gt;15, adrenalina &gt;0,1 ou noradrenalina &gt;0,1</option></select></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Neurológico</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="svGcs" class="block text-xs font-bold mb-1">Glasgow (3 a 15)</label><input id="svGcs" type="text" inputmode="decimal" placeholder="Ex.: 13" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div></div><details class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5"><summary class="cursor-pointer text-xs font-bold">Sepsis-3: infecção, SOFA basal e choque séptico (opcional)</summary><div class="pt-3 space-y-3"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="svInf" class="block text-xs font-bold mb-1">Infecção suspeita ou confirmada</label><select id="svInf" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div><div><label for="svBase" class="block text-xs font-bold mb-1">SOFA basal (em branco = 0)</label><input id="svBase" type="text" inputmode="decimal" placeholder="Ex.: 0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="svVaso" class="block text-xs font-bold mb-1">Vasopressor para manter PAM ≥65 mmHg</label><select id="svVaso" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div><div><label for="svLact" class="block text-xs font-bold mb-1">Lactato (mmol/L)</label><input id="svLact" type="text" inputmode="decimal" placeholder="Ex.: 3,1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="svFluid" class="block text-xs font-bold mb-1">Ressuscitação volêmica adequada</label><select id="svFluid" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div></div></div></details>
+          <div id="svSResults" class="space-y-3"></div>
+        </div>
+
+        <div id="svPanelS2" class="space-y-4 hidden">
+          <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+            <strong>SOFA-2 é um módulo separado.</strong> Foi desenvolvido e validado em adultos de UTI, ainda precisa de validação externa e não substitui o SOFA original nas diretrizes atuais (o Sepsis-3 usa o SOFA original). Não compare o total do SOFA-2 com o do SOFA original.
+          </div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Cérebro</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Gcs" class="block text-xs font-bold mb-1">Glasgow (3 a 15; sedado: último GCS antes da sedação)</label><input id="sv2Gcs" type="text" inputmode="decimal" placeholder="Ex.: 14" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Delir" class="block text-xs font-bold mb-1">Fármacos para delirium</label><select id="sv2Delir" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Respiratório</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Pao2" class="block text-xs font-bold mb-1">PaO2 (mmHg)</label><input id="sv2Pao2" type="text" inputmode="decimal" placeholder="Ex.: 80" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Fio2" class="block text-xs font-bold mb-1">FiO2 (%)</label><input id="sv2Fio2" type="text" inputmode="decimal" placeholder="Ex.: 40" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Spo2" class="block text-xs font-bold mb-1">SpO2 (%) — só se PaO2 indisponível</label><input id="sv2Spo2" type="text" inputmode="decimal" placeholder="Ex.: 94" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Supp" class="block text-xs font-bold mb-1">Suporte respiratório</label><select id="sv2Supp" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="nenhum">Sem suporte avançado</option><option value="avancado">Suporte ventilatório avançado</option><option value="ecmo">ECMO</option></select></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Cardiovascular (µg/kg/min)</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Pam" class="block text-xs font-bold mb-1">PAM (mmHg)</label><input id="sv2Pam" type="text" inputmode="decimal" placeholder="Ex.: 62" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Nor" class="block text-xs font-bold mb-1">Noradrenalina</label><div class="flex gap-2"><input id="sv2Nor" type="text" inputmode="decimal" placeholder="Ex.: 0,15" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="sv2NorU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="base">base</option><option value="bit">bitartarato</option></select></div></div><div><label for="sv2Epi" class="block text-xs font-bold mb-1">Adrenalina</label><input id="sv2Epi" type="text" inputmode="decimal" placeholder="Ex.: 0,05" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Inf" class="block text-xs font-bold mb-1">Vasopressor em infusão contínua por ≥1 h</label><select id="sv2Inf" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Fígado, rim e hemostasia</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Bili" class="block text-xs font-bold mb-1">Bilirrubina</label><div class="flex gap-2"><input id="sv2Bili" type="text" inputmode="decimal" placeholder="Ex.: 2,5" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="sv2BiliU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="sv2Cr" class="block text-xs font-bold mb-1">Creatinina</label><div class="flex gap-2"><input id="sv2Cr" type="text" inputmode="decimal" placeholder="Ex.: 1,8" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="sv2CrU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="sv2Uo" class="block text-xs font-bold mb-1">Diurese</label><select id="sv2Uo" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="ok">Sem critério de oligúria</option><option value="a">&lt;0,5 mL/kg/h por 6–12 h</option><option value="b">&lt;0,5 mL/kg/h por ≥12 h</option><option value="c">&lt;0,3 mL/kg/h por ≥24 h</option><option value="d">Anúria por ≥12 h</option></select></div><div><label for="sv2Rrt" class="block text-xs font-bold mb-1">Terapia renal substitutiva ou critérios para ela</label><select id="sv2Rrt" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div><div><label for="sv2Plt" class="block text-xs font-bold mb-1">Plaquetas (×10³/µL)</label><input id="sv2Plt" type="text" inputmode="decimal" placeholder="Ex.: 90" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div></div>
+          <div id="svS2Results" class="space-y-3"></div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-400">Tabela completa do SOFA-2: <a class="underline font-bold" href="https://doi.org/10.1001/jama.2025.20516" target="_blank" rel="noopener noreferrer">JAMA 2025 (Table 2)</a>, conteúdo da JAMA Network © American Medical Association. O app não reproduz a tabela.</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As regras, as decisões e as referências (refs. 1 a 6) estão em Metodologia e Referências, Parte IX.</p>
+          <p>O app não guarda dados de pacientes: valores anteriores (SOFA basal, carregamento da última observação) devem ser informados por você.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-prognosis" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">APACHE II e SAPS 3</h2>
+            <button type="button" id="psFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="psClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Estes escores estratificam a gravidade e comparam UTIs. Não decidem o tratamento de um paciente individual.</strong> A probabilidade de morte é uma estimativa populacional e a calibração varia entre serviços.
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="psTabA" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 active">APACHE II</button>
+          <button type="button" id="psTabS" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">SAPS 3</button>
+        </div>
+        <div id="psPanelA" class="space-y-4">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 text-xs text-slate-700 dark:text-slate-300">
+            APACHE II (0 a 71). Use o <strong>pior valor das primeiras 24 horas na UTI</strong>. Variáveis não informadas <strong>não são pontuadas como normais</strong>: o resultado fica marcado como parcial e a lista do que falta aparece.
+          </div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Sinais vitais e oxigenação</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="apTemp" class="block text-xs font-bold mb-1">Temperatura central (°C)</label><input id="apTemp" type="text" inputmode="decimal" placeholder="Ex.: 38,2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apMap" class="block text-xs font-bold mb-1">Pressão arterial média (mmHg)</label><input id="apMap" type="text" inputmode="decimal" placeholder="Ex.: 72" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apHr" class="block text-xs font-bold mb-1">Frequência cardíaca (bpm)</label><input id="apHr" type="text" inputmode="decimal" placeholder="Ex.: 105" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apRr" class="block text-xs font-bold mb-1">Frequência respiratória (irpm)</label><input id="apRr" type="text" inputmode="decimal" placeholder="Ex.: 22" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apFio2" class="block text-xs font-bold mb-1">FiO2 (%)</label><input id="apFio2" type="text" inputmode="decimal" placeholder="Ex.: 40" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apPao2" class="block text-xs font-bold mb-1">PaO2 (mmHg), se FiO2 &lt;50%</label><input id="apPao2" type="text" inputmode="decimal" placeholder="Ex.: 80" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apAado2" class="block text-xs font-bold mb-1">Gradiente A-a de O2 (mmHg), se FiO2 ≥50%</label><input id="apAado2" type="text" inputmode="decimal" placeholder="Ex.: 250" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Laboratório</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="apPh" class="block text-xs font-bold mb-1">pH arterial</label><input id="apPh" type="text" inputmode="decimal" placeholder="Ex.: 7,38" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apHco3" class="block text-xs font-bold mb-1">Bicarbonato sérico venoso (mmol/L), só se não houver gasometria arterial</label><input id="apHco3" type="text" inputmode="decimal" placeholder="Ex.: 24" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apNa" class="block text-xs font-bold mb-1">Sódio sérico (mmol/L)</label><input id="apNa" type="text" inputmode="decimal" placeholder="Ex.: 138" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apK" class="block text-xs font-bold mb-1">Potássio sérico (mmol/L)</label><input id="apK" type="text" inputmode="decimal" placeholder="Ex.: 4,2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apCr" class="block text-xs font-bold mb-1">Creatinina sérica</label><div class="flex gap-2"><input id="apCr" type="text" inputmode="decimal" placeholder="Ex.: 1,1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="apCrU" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 text-sm font-bold"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="apHct" class="block text-xs font-bold mb-1">Hematócrito (%)</label><input id="apHct" type="text" inputmode="decimal" placeholder="Ex.: 38" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apWbc" class="block text-xs font-bold mb-1">Leucócitos (×10³/µL)</label><input id="apWbc" type="text" inputmode="decimal" placeholder="Ex.: 11,5" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div></div><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="apArf" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Insuficiência renal aguda <span class="block font-medium text-slate-500">(dobra os pontos da creatinina)</span></span></label><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Neurológico, idade e saúde crônica</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="apGcs" class="block text-xs font-bold mb-1">Glasgow (3 a 15)</label><select id="apGcs" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option></select></div><div><label for="apAge" class="block text-xs font-bold mb-1">Idade (anos completos)</label><input id="apAge" type="text" inputmode="decimal" placeholder="Ex.: 67" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="apChr" class="block text-xs font-bold mb-1">Insuficiência orgânica grave ou imunocomprometimento prévios</label><select id="apChr" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Não (0)</option><option value="2">Sim, pós-operatório eletivo (2)</option><option value="5">Sim, não cirúrgico ou pós-operatório de emergência (5)</option></select></div></div>
+          <div id="apResults" class="space-y-3"></div>
+        </div>
+        <div id="psPanelS" class="space-y-4 hidden">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 text-xs text-slate-700 dark:text-slate-300">
+            SAPS 3 (20 variáveis, dados da admissão na UTI, janela de ±1 hora). Todos os pacientes recebem 16 pontos de base. Caixas de marcar sem marca contam como ausência da condição; campos numéricos e listas em branco não são pontuados como normais.
+          </div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Caixa I — antes da admissão</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="s3Age" class="block text-xs font-bold mb-1">Idade (anos completos)</label><input id="s3Age" type="text" inputmode="decimal" placeholder="Ex.: 67" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Los" class="block text-xs font-bold mb-1">Dias de internação hospitalar antes da UTI</label><input id="s3Los" type="text" inputmode="decimal" placeholder="Ex.: 2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Loc" class="block text-xs font-bold mb-1">Local antes da admissão na UTI</label><select id="s3Loc" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Centro cirúrgico (0)</option><option value="5">Pronto-socorro (5)</option><option value="7">Outra UTI, unidade intermediária ou sala de recuperação (7)</option><option value="8">Enfermaria ou outro local (8)</option></select></div></div><p class="text-xs font-bold text-slate-700 dark:text-slate-300 pt-1">Comorbidades e terapias prévias</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Ctx" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Terapia oncológica: quimioterapia, outra imunossupressão, radioterapia ou corticoide (3)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Ca" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Câncer metastático (11)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Haem" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Câncer hematológico (6)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Hf" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Insuficiência cardíaca crônica NYHA IV (6)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Cirr" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Cirrose (8)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Aids" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>AIDS (8)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Vaso" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Drogas vasoativas antes da admissão na UTI (3)</span></label></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Caixa II — circunstâncias da admissão</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="s3Plan" class="block text-xs font-bold mb-1">Admissão na UTI</label><select id="s3Plan" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Planejada (0)</option><option value="3">Não planejada (3)</option></select></div><div><label for="s3Surg" class="block text-xs font-bold mb-1">Status cirúrgico na admissão</label><select id="s3Surg" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Cirurgia eletiva (0)</option><option value="6">Cirurgia de urgência (6)</option><option value="5">Sem cirurgia (5)</option></select></div><div><label for="s3Site" class="block text-xs font-bold mb-1">Local anatômico da cirurgia (só se houve cirurgia)</label><select id="s3Site" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Outros (0)</option><option value="-11">Transplante (fígado, rim, pâncreas, rim e pâncreas ou outro) (−11)</option><option value="-8">Trauma isolado ou múltiplo (−8)</option><option value="-6">Cirurgia cardíaca: revascularização sem troca valvar (−6)</option><option value="5">Neurocirurgia: acidente vascular cerebral (5)</option></select></div></div><p class="text-xs font-bold text-slate-700 dark:text-slate-300 pt-1">Motivos da admissão (marque todos os que se aplicam)</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Rhythm" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Cardiovascular: distúrbio do ritmo (−5)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3HypoH" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Cardiovascular: choque hipovolêmico hemorrágico (3)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3HypoN" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Cardiovascular: choque hipovolêmico não hemorrágico (3)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Septic" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Cardiovascular: choque séptico (5)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Anaph" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Cardiovascular: choque anafilático, misto ou indefinido (5)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Liver" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Hepático: insuficiência hepática (6)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Pancr" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Digestivo: pancreatite grave (9)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Abdo" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Digestivo: abdome agudo (3)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3DigO" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Digestivo: outro (3)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Mass" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Neurológico: efeito de massa intracraniana (10)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Focal" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Neurológico: déficit neurológico focal (7)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Seiz" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Neurológico: convulsões (−4)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3Coma" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Neurológico: coma, estupor, obnubilação, agitação, distúrbio de vigilância, confusão ou delirium (4)</span></label></div><p class="text-xs font-bold text-slate-700 dark:text-slate-300 pt-1">Infecção aguda na admissão</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3InfNos" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Infecção nosocomial, adquirida no hospital (4)</span></label><label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="s3InfResp" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Infecção respiratória: trato respiratório inferior, como pneumonia ou abscesso pulmonar (5)</span></label></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Caixa III — fisiologia na admissão (±1 h)</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="s3Gcs" class="block text-xs font-bold mb-1">Glasgow estimado (menor valor). Sedado: último GCS antes da sedação</label><select id="s3Gcs" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="15">15</option><option value="14">14</option><option value="13">13</option><option value="12">12</option><option value="11">11</option><option value="10">10</option><option value="9">9</option><option value="8">8</option><option value="7">7</option><option value="6">6</option><option value="5">5</option><option value="4">4</option><option value="3">3</option></select></div><div><label for="s3Bili" class="block text-xs font-bold mb-1">Bilirrubina total (maior valor)</label><div class="flex gap-2"><input id="s3Bili" type="text" inputmode="decimal" placeholder="Ex.: 1,0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="s3BiliU" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 text-sm font-bold"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="s3Temp" class="block text-xs font-bold mb-1">Temperatura (maior valor, °C)</label><input id="s3Temp" type="text" inputmode="decimal" placeholder="Ex.: 37,5" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Cr" class="block text-xs font-bold mb-1">Creatinina (maior valor)</label><div class="flex gap-2"><input id="s3Cr" type="text" inputmode="decimal" placeholder="Ex.: 1,1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="s3CrU" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 text-sm font-bold"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="s3Hr" class="block text-xs font-bold mb-1">Frequência cardíaca (maior valor, bpm)</label><input id="s3Hr" type="text" inputmode="decimal" placeholder="Ex.: 100" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Wbc" class="block text-xs font-bold mb-1">Leucócitos (menor valor, ×10³/µL)</label><input id="s3Wbc" type="text" inputmode="decimal" placeholder="Ex.: 11" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Ph" class="block text-xs font-bold mb-1">pH (menor valor)</label><input id="s3Ph" type="text" inputmode="decimal" placeholder="Ex.: 7,35" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Plt" class="block text-xs font-bold mb-1">Plaquetas (menor valor, ×10³/µL)</label><input id="s3Plt" type="text" inputmode="decimal" placeholder="Ex.: 220" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Sbp" class="block text-xs font-bold mb-1">Pressão arterial sistólica (menor valor, mmHg)</label><input id="s3Sbp" type="text" inputmode="decimal" placeholder="Ex.: 110" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Mv" class="block text-xs font-bold mb-1">Ventilação mecânica</label><select id="s3Mv" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim</option><option value="0">Não</option></select></div><div><label for="s3Pao2" class="block text-xs font-bold mb-1">PaO2 (menor valor, mmHg)</label><input id="s3Pao2" type="text" inputmode="decimal" placeholder="Ex.: 85" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="s3Fio2" class="block text-xs font-bold mb-1">FiO2 (%), necessária se em ventilação mecânica</label><input id="s3Fio2" type="text" inputmode="decimal" placeholder="Ex.: 50" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div></div>
+          <div><label for="s3Eq" class="block text-xs font-bold mb-1">Equação para a mortalidade hospitalar prevista</label><select id="s3Eq" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione a equação…</option><option value="gen">Geral (todas as regiões)</option><option value="csa">América Central e do Sul</option><option value="aus">Australásia</option><option value="cwe">Europa Central e Ocidental</option><option value="eeu">Europa Oriental</option><option value="neu">Europa Setentrional</option><option value="seu">Europa Meridional e Mediterrâneo</option><option value="nam">América do Norte</option></select></div>
+          <div id="s3Results" class="space-y-3"></div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As tabelas, as decisões e as referências (refs. 1 a 9) estão em Metodologia e Referências, Parte X.</p>
+          <p>O app não guarda dados de pacientes. Confira os resultados com uma calculadora estabelecida antes de qualquer uso institucional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-camicu" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">CAM-ICU (delirium)</h2>
+            <button type="button" id="cmFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="cmClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>O CAM-ICU é uma triagem dicotômica (presente ou ausente), sem escore nem gravidade.</strong> Um resultado negativo não exclui delirium; repita a triagem, idealmente a cada turno. O desempenho depende do treinamento de quem avalia.
+        </div>
+        <div class="space-y-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Etapa 0 — nível de sedação</p>
+          <div class="grid grid-cols-1 gap-4"><div><label for="cmRass" class="block text-xs font-bold mb-1">RASS (−5 a +4). Aferir antes de aplicar o CAM-ICU</label><select id="cmRass" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option></select></div></div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Características</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label for="cmF1" class="block text-xs font-bold mb-1">1. Início agudo ou curso flutuante</label><select id="cmF1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim</option><option value="0">Não</option></select><p class="text-[11px] text-slate-500 mt-1">Mudança aguda em relação ao basal, ou flutuação do estado mental nas últimas 24 h.</p></div>
+            <div><label for="cmLet" class="block text-xs font-bold mb-1">2. Inatenção: erros no teste das letras</label><input id="cmLet" type="text" inputmode="numeric" placeholder="Ex.: 1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><p class="text-[11px] text-slate-500 mt-1">Ler C-A-S-A-B-L-A-N-C-A; o paciente aperta a mão a cada "A". Conte os "A" não sinalizados e os sinais em outras letras. Mais de 2 erros = inatenção (0 a 10).</p></div>
+            <div><label for="cmQ" class="block text-xs font-bold mb-1">4. Pensamento desorganizado: erros nas 4 perguntas de sim/não</label><select id="cmQ" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><p class="text-[11px] text-slate-500 mt-1">Pedra flutua na água? Há peixes no mar? 1 kg pesa mais que 2 kg? Martelo serve para bater prego?</p></div>
+            <div><label for="cmCmd" class="block text-xs font-bold mb-1">4. Comando (levantar dois dedos e repetir com a outra mão)</label><select id="cmCmd" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Cumprido corretamente</option><option value="1">Errado ou não cumprido</option></select><p class="text-[11px] text-slate-500 mt-1">Se o paciente não mover os dois braços, peça "mais um dedo" no segundo passo.</p></div>
+          </div>
+          <p class="text-[11px] text-slate-500">A característica 3 (nível de consciência alterado) é obtida do RASS: qualquer valor diferente de 0.</p>
+        </div>
+        <div id="cmResults" class="space-y-3"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As regras, a evidência de acurácia e as referências (refs. 1 a 7) estão em Metodologia e Referências, Parte XI. O app não guarda dados de pacientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-chadsvasc" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">CHA₂DS₂-VASc</h2>
+            <button type="button" id="cvFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="cvClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Risco de AVC e tromboembolismo em fibrilação atrial (FA) não valvar.</strong> O escore não substitui a avaliação do risco de sangramento (por exemplo, HAS-BLED) nem a decisão clínica sobre anticoagulação.
+        </div>
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label for="cvAge" class="block text-xs font-bold mb-1">Idade (anos completos)</label><input id="cvAge" type="text" inputmode="numeric" placeholder="Ex.: 72" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+            <div><label for="cvSex" class="block text-xs font-bold mb-1">Sexo</label><select id="cvSex" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
+          </div>
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300 pt-1">Marque os que se aplicam (sem marca = ausente)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="cvChf" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Insuficiência cardíaca (1)<span class="block font-medium text-slate-500">FE &lt;40% ou IC descompensada recente, independentemente da FE</span></span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="cvHtn" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Hipertensão arterial (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="cvDm" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Diabetes mellitus (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="cvStroke" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>AVC, AIT ou tromboembolismo prévio (2)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="cvVasc" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Doença vascular (1)<span class="block font-medium text-slate-500">infarto do miocárdio, doença arterial periférica ou placa aórtica</span></span></label>
+          </div>
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="cvValv" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>FA valvular: estenose mitral moderada a grave ou prótese valvar mecânica<span class="block font-medium text-slate-500">o escore foi desenvolvido para FA não valvar e não se aplica</span></span></label>
+        </div>
+        <div id="cvResults" class="space-y-3"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As regras, os valores de risco por coorte e as referências (refs. 1 a 7) estão em Metodologia e Referências, Parte XII. O app não guarda dados de pacientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-wells" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Escore de Wells</h2>
+            <button type="button" id="wlFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="wlClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>São dois escores diferentes com nomes parecidos: Wells para embolia pulmonar (EP) e Wells para trombose venosa profunda (TVP).</strong> Escolha a aba certa; o resultado informa qual escore foi calculado. Ambos estimam a probabilidade pré-teste e não substituem o julgamento clínico nem os exames.
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="wlTabP" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 active">Wells — EP</button>
+          <button type="button" id="wlTabD" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700">Wells — TVP</button>
+        </div>
+
+        <div id="wlPanelP" class="space-y-4">
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">Wells para EP (0 a 12,5). Marque os que se aplicam (sem marca = ausente)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlP1" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Sinais clínicos de TVP (3)<span class="block font-medium text-slate-500">edema de membro inferior e dor à palpação do sistema venoso profundo</span></span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlP3" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Frequência cardíaca &gt;100 bpm (1,5)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlP4" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Imobilização por ≥3 dias ou cirurgia nas últimas 4 semanas (1,5)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlP5" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>TVP ou EP prévia (1,5)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlP6" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Hemoptise (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlP7" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Neoplasia (1)<span class="block font-medium text-slate-500">em tratamento, nos últimos 6 meses ou em cuidado paliativo</span></span></label>
+          </div>
+          <div><label for="wlPAlt" class="block text-xs font-bold mb-1">EP é o diagnóstico mais provável, ou tão provável quanto outro? (3)</label><select id="wlPAlt" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim: EP é o mais provável ou tão provável quanto outro diagnóstico</option><option value="0">Não: outro diagnóstico é mais provável que EP</option></select><p class="text-[11px] text-slate-500 mt-1">Item de julgamento clínico: depende da avaliação do médico.</p></div>
+          <div id="wlPResults" class="space-y-3"></div>
+        </div>
+
+        <div id="wlPanelD" class="space-y-4 hidden">
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-300">Wells para TVP (−2 a 9). Marque os que se aplicam (sem marca = ausente)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD1" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Câncer ativo (1)<span class="block font-medium text-slate-500">em tratamento, nos últimos 6 meses ou em cuidado paliativo</span></span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD2" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Paralisia, paresia ou imobilização com gesso do membro inferior (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD3" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Acamado por mais de 3 dias ou cirurgia maior nas últimas 12 semanas (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD4" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Dor à palpação ao longo do sistema venoso profundo (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD5" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Perna inteira edemaciada (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD6" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Panturrilha &gt;3 cm maior que a contralateral (1)<span class="block font-medium text-slate-500">medida 10 cm abaixo da tuberosidade tibial</span></span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD7" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Edema com cacifo na perna sintomática (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD8" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>Veias colaterais superficiais, não varicosas (1)</span></label>
+            <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3 text-xs font-bold"><input id="wlD9" type="checkbox" class="w-4 h-4 mt-0.5 accent-sky-600" /><span>TVP prévia documentada (1)<span class="block font-medium text-slate-500">versão modificada; recomendada na suspeita de evento recorrente</span></span></label>
+          </div>
+          <div><label for="wlDAlt" class="block text-xs font-bold mb-1">Diagnóstico alternativo tão ou mais provável que TVP? (−2)</label><select id="wlDAlt" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="1">Sim: outro diagnóstico é tão ou mais provável (−2)</option><option value="0">Não</option></select><p class="text-[11px] text-slate-500 mt-1">Item de julgamento clínico: depende da avaliação do médico.</p></div>
+          <div id="wlDResults" class="space-y-3"></div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As regras, os pontos de corte, as decisões e as referências (refs. 1 a 14) estão em Metodologia e Referências, Parte XIII. O app não guarda dados de pacientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="route-pbw" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Peso predito (PBW) e volume corrente</h2>
+            <button type="button" id="wpFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="wpClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Use a altura medida, nunca o peso real.</strong> O PBW calculado aqui serve para ajustar o volume corrente (equação do ARDS Network) e não deve ser usado como peso para dose de fármacos. Calculadora de adultos; apoio à decisão, sem substituir o julgamento clínico.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="wpAge" class="block text-xs font-bold mb-1">Paciente</label>
+            <select id="wpAge" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="adult">Adulto (≥18 anos)</option><option value="child">Criança ou adolescente (&lt;18 anos)</option></select></div>
+          <div><label for="wpSex" class="block text-xs font-bold mb-1">Sexo</label>
+            <select id="wpSex" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
+          <div><label for="wpH" class="block text-xs font-bold mb-1">Altura medida</label>
+            <div class="flex gap-2"><input id="wpH" type="text" inputmode="decimal" placeholder="ex.: 170" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+            <select id="wpHU" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold !w-24"><option value="cm">cm</option><option value="in">pol</option></select></div></div>
+          <div><label for="wpK" class="block text-xs font-bold mb-1">Outro alvo em mL/kg de PBW (opcional)</label>
+            <input id="wpK" type="text" inputmode="decimal" placeholder="ex.: 7" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+        </div>
+        <div id="wpResults" class="space-y-3"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>A equação, o alvo de 6 mL/kg e as referências (refs. 1 a 8) estão em Metodologia e Referências, Parte XIV. O app não guarda dados de pacientes.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
     <section id="route-methodology" class="route-section hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
@@ -833,6 +1080,211 @@
             <p>14. Teasdale G, Jennett B. Assessment of coma and impaired consciousness. A practical scale. Lancet. 1974;2(7872):81-4. doi:10.1016/s0140-6736(74)91639-0.</p>
             <p>15. Teasdale G, Maas A, Lecky F, Manley G, Stocchetti N, Murray G. The Glasgow Coma Scale at 40 years: standing the test of time. Lancet Neurol. 2014;13(8):844-54. doi:10.1016/S1474-4422(14)70120-6.</p>
           </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte IX — Gravidade e prognóstico (qSOFA, SOFA e SOFA-2)</h3>
+            <p class="font-bold pt-1">Definições (Sepsis-3)</p>
+            <p>• Sepse: infecção suspeita ou confirmada com aumento agudo de ≥2 pontos no SOFA em relação ao basal, que pode ser assumido como 0 se não houver disfunção orgânica prévia conhecida. Um SOFA ≥2 corresponde a mortalidade hospitalar de cerca de 10% (ref. 1).</p>
+            <p>• Choque séptico: sepse com necessidade de vasopressor para manter PAM ≥65 mmHg e lactato &gt;2 mmol/L após ressuscitação volêmica adequada; mortalidade hospitalar &gt;40% (ref. 1).</p>
+            <p>• qSOFA (0 a 3; 1 ponto por critério): alteração do estado mental (qualquer Glasgow &lt;15), PAS ≤100 mmHg e FR ≥22/min. Escore ≥2 identifica pacientes com infecção suspeita e maior risco de desfecho ruim; em encontros fora da UTI, o qSOFA ≥2 se associou a mortalidade hospitalar 3 a 14 vezes maior em todos os decis de risco basal (ref. 3).</p>
+            <p>• Contexto: dentro da UTI, o SOFA teve validade preditiva superior (AUROC 0,74 contra 0,66 do qSOFA); fora da UTI, o qSOFA teve AUROC 0,81 contra 0,79 do SOFA (ref. 3). O qSOFA é um alerta para considerar sepse, não um diagnóstico.</p>
+            <p class="font-bold pt-1">SOFA original (0 a 4 por sistema; total de 0 a 24)</p>
+            <p>• Respiratório (PaO2/FiO2, mmHg): &gt;400 = 0; 300–399 = 1; 200–299 = 2; 100–199 com ventilação = 3; &lt;100 com ventilação = 4. O app calcula a razão a partir de PaO2 e FiO2 (em %).</p>
+            <p>• Coagulação (plaquetas, ×10³/µL): &gt;150 = 0; 100–150 = 1; 50–99 = 2; 20–49 = 3; &lt;20 = 4.</p>
+            <p>• Hepático (bilirrubina, mg/dL): &lt;1,2 = 0; 1,2–1,9 = 1; 2,0–5,9 = 2; 6,0–11,9 = 3; ≥12,0 = 4 (a tabela original traz "&gt;12,0"; o app usa limites contínuos, sem lacunas entre faixas).</p>
+            <p>• Cardiovascular: sem hipotensão = 0; PAM &lt;70 = 1; dopamina ≤5 ou dobutamina (qualquer dose) = 2; dopamina &gt;5, adrenalina ≤0,1 ou noradrenalina ≤0,1 = 3; dopamina &gt;15, adrenalina &gt;0,1 ou noradrenalina &gt;0,1 = 4 (µg/kg/min).</p>
+            <p>• Neurológico (Glasgow): 15 = 0; 13–14 = 1; 10–12 = 2; 6–9 = 3; &lt;6 = 4.</p>
+            <p>• Renal (creatinina, mg/dL): &lt;1,2 = 0; 1,2–1,9 = 1; 2,0–3,4 = 2; 3,5–4,9 = 3; ≥5,0 = 4 (equivalem a &lt;110, 110–170, 171–299, 300–440 e &gt;440 µmol/L). Os critérios de diurese da versão original não constam do texto usado e não foram incluídos.</p>
+            <p>• Os pontos de corte acima são os do SOFA original; a fonte (ref. 4) usa os mesmos pontos de corte para pacientes com mais de 18 anos. Usar o pior valor em 24 horas de cada sistema.</p>
+            <p>• Convenção: PaO2/FiO2 &lt;200 sem ventilação é pontuado como 2 (convenção de calculadoras); a fonte primária (ref. 6) deve ser conferida para esse caso. Se a ventilação não for informada com razão &lt;200, o app também pontua 2 e avisa.</p>
+            <p>• Unidades: bilirrubina e creatinina podem ser informadas em mg/dL ou µmol/L (bilirrubina: µmol/L ÷ 17,104; creatinina: µmol/L ÷ 88,4).</p>
+            <p>• Dados ausentes: variáveis em branco são pontuadas como 0 e listadas no resultado, que passa a ser um valor mínimo. O app não guarda valores anteriores, então o carregamento da última observação deve ser feito por você.</p>
+            <p>• Delta para sepse: aumento = SOFA atual − SOFA basal (basal em branco = 0, sem disfunção prévia conhecida). O choque séptico só é avaliado quando há sepse pelos critérios acima.</p>
+            <p class="font-bold pt-1">SOFA-2 (2025)</p>
+            <p>• Desenvolvido e validado em adultos de UTI (AUROC 0,79 contra 0,77 do SOFA original), ainda precisa de validação externa e não substitui o SOFA original nas diretrizes atuais; por isso é um módulo separado e identificado (refs. 2 e 5).</p>
+            <p>• Cérebro: GCS 15 = 0; 13–14 ou fármacos para delirium = 1; 9–12 = 2; 6–8 = 3; 3–5 = 4. Em paciente sedado, usar o último GCS antes da sedação; se desconhecido, pontuar 0.</p>
+            <p>• Respiratório: PaO2/FiO2 &gt;300 = 0; ≤300 = 1; ≤225 = 2; ≤150 com suporte ventilatório avançado = 3; ≤75 com suporte avançado ou ECMO = 4. A relação SpO2/FiO2 só é usada se a PaO2/FiO2 não estiver disponível e a SpO2 for &lt;98%, com cortes de &gt;300, ≤300, ≤250, ≤200 e ≤120 (o app interpreta esses cortes como os da SpO2/FiO2). Sem suporte avançado, a pontuação respiratória máxima é 2.</p>
+            <p>• Cardiovascular: soma de noradrenalina + adrenalina (≤0,2 = 2; &gt;0,2 a ≤0,4 = 3; &gt;0,4 = 4), contando apenas vasopressor em infusão contínua por pelo menos 1 hora. Sem vasopressor, PAM ≥70 = 0 e PAM &lt;70 = 1. A noradrenalina deve ser expressa como base; 1 mg de base equivale a 2 mg de bitartarato monoidratado, e o app converte quando a unidade é bitartarato. Outros vasopressores (dopamina, vasopressina) e suporte circulatório mecânico não constam do texto usado e não foram incluídos (ref. 2).</p>
+            <p>• Fígado (mg/dL): ≤1,2 = 0; ≤3,0 = 1; ≤6,0 = 2; ≤12,0 = 3; &gt;12,0 = 4.</p>
+            <p>• Rim: creatinina ≤1,2 = 0; ≤2,0 ou diurese &lt;0,5 mL/kg/h por 6–12 h = 1; ≤3,5 ou diurese &lt;0,5 mL/kg/h por ≥12 h = 2; &gt;3,5 ou diurese &lt;0,3 mL/kg/h por ≥24 h ou anúria por ≥12 h = 3; terapia renal substitutiva ou critérios para ela = 4. Vale a maior pontuação entre os critérios.</p>
+            <p>• Hemostasia (plaquetas, ×10³/µL): &gt;150 = 0; ≤150 = 1; ≤100 = 2; ≤80 = 3; ≤50 = 4.</p>
+            <p>• Dados ausentes: no dia 1, pontuar 0; nos dias seguintes, carregar adiante a última observação (o app não guarda dados).</p>
+            <p>• O SOFA-2 não é usado para o critério de sepse do Sepsis-3, definido com o SOFA original.</p>
+            <p class="font-bold pt-1">Decisões e cuidados</p>
+            <p>• A ref. 4 é a fonte indicada pelo autor do app para a tabela do SOFA original. A ref. 6 (Vincent et al., 1996) foi acrescentada como fonte primária da tabela; seu resumo não está disponível no PubMed, e a tabela do app não foi conferida contra o texto original.</p>
+            <p>• O SOFA-2 foi implementado a partir do resumo fornecido pelo autor do app, não da tabela completa (ref. 2). As refs. 3 e 5 têm errata publicada.</p>
+            <p>• Validação pendente: testar os escores contra calculadoras estabelecidas (como o MDCalc) com casos conhecidos. Um app que apoia decisão clínica pode se enquadrar como software como dispositivo médico (SaMD) na ANVISA (RDC 657/2022); convém verificar a classificação antes do lançamento (nota do autor do app, não verificada).</p>
+            <p>• As refs. 1 a 5 foram conferidas no PubMed (título, autores, revista, ano e DOI); o conteúdo foi lido apenas nos resumos disponíveis.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Singer M, Deutschman CS, Seymour CW, Shankar-Hari M, Annane D, Bauer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-10. doi:10.1001/jama.2016.0287.</p>
+            <p>2. Ranzani OT, Singer M, Salluh JIF, Shankar-Hari M, Pilcher D, Berger-Estilita J, et al. Development and validation of the Sequential Organ Failure Assessment (SOFA)-2 score. JAMA. 2025;334(23):2090-103. doi:10.1001/jama.2025.20516.</p>
+            <p>3. Seymour CW, Liu VX, Iwashyna TJ, Brunkhorst FM, Rea TD, Scherag A, et al. Assessment of clinical criteria for sepsis: for the Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):762-74. doi:10.1001/jama.2016.0288. Errata: JAMA. 2016;315(20):2237.</p>
+            <p>4. Matics TJ, Sanchez-Pinto LN. Adaptation and validation of a pediatric Sequential Organ Failure Assessment score and evaluation of the Sepsis-3 definitions in critically ill children. JAMA Pediatr. 2017;171(10):e172352. doi:10.1001/jamapediatrics.2017.2352.</p>
+            <p>5. Moreno R, Rhodes A, Ranzani O, Salluh JIF, Berger-Estilita J, Coopersmith CM, et al. Rationale and methodological approach underlying the development of the Sequential Organ Failure Assessment (SOFA)-2 score: a consensus statement. JAMA Netw Open. 2025;8(10):e2545040. doi:10.1001/jamanetworkopen.2025.45040. Errata: JAMA Netw Open. 2026;9(1):e2560466 e 2026;9(3):e264615.</p>
+            <p>6. Vincent JL, Moreno R, Takala J, Willatts S, de Mendonça A, Bruining H, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. Intensive Care Med. 1996;22(7):707-10. doi:10.1007/BF01709751.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte X — APACHE II e SAPS 3</h3>
+            <p class="font-bold pt-1">Conferência das tabelas</p>
+            <p>• As tabelas de pontos foram conferidas linha a linha contra os arquivos enviados pelo autor do app: a tabela do APACHE II do Manual MSD (adaptada de Knaus 1985, ref. 1) e a ficha de pontuação do SAPS 3 do saps3.org (ref. 2). Não foram copiadas de memória.</p>
+            <p>• Não houve comparação com calculadoras estabelecidas (como o MDCalc); isso continua pendente.</p>
+            <p class="font-bold pt-1">APACHE II (0 a 71)</p>
+            <p>• Escore = fisiologia aguda (12 variáveis, 0 a 4 pontos) + idade + saúde crônica. Usar o pior valor das primeiras 24 horas. Glasgow = 15 − GCS.</p>
+            <p>• Idade: ≤44 = 0; 45–54 = 2; 55–64 = 3; 65–74 = 5; ≥75 = 6. A tabela do MSD traz "&lt;44" para zero ponto; o app usa 44 anos como 0, pois a idade é inteira e 44 não pertence a nenhuma outra faixa.</p>
+            <p>• Saúde crônica (insuficiência orgânica grave ou imunocomprometimento prévios à internação): 5 pontos se não cirúrgico ou pós-operatório de emergência; 2 pontos se pós-operatório eletivo.</p>
+            <p>• Creatinina: pontos dobrados na insuficiência renal aguda. Oxigenação: PaO2 se FiO2 &lt;50%; gradiente A-a se FiO2 ≥50%. O app não calcula o gradiente A-a porque a tabela usada não traz a fórmula; informe o valor.</p>
+            <p>• Bicarbonato venoso é opcional e só pontua se não houver pH arterial. Os intervalos da tabela têm lacunas entre decimais (por exemplo, creatinina 1,4 a 1,5); o app usa limites contínuos, e o valor de 1,45 é pontuado como 0.</p>
+            <p>• Faixas indicativas (&lt;16, 16–25, 26–30, &gt;30) vêm do texto fornecido pelo autor do app, de estudos posteriores, e não do artigo original. A mortalidade prevista exige o peso da categoria diagnóstica, que não consta da tabela; o app mostra só o escore.</p>
+            <p class="font-bold pt-1">SAPS 3 (20 variáveis, admissão na UTI, janela de ±1 hora)</p>
+            <p>• Escore = 16 pontos de base + caixas I, II e III da ficha (ref. 2). Conforme a ficha: distúrbio do ritmo (−5) e convulsões (−4) juntos pontuam só −4; os pares marcados com "pontos em dobro" na ficha (choque hipovolêmico hemorrágico e não hemorrágico; abdome agudo e outro motivo digestivo; câncer hematológico e IC; cirrose e AIDS) têm o mesmo valor em cada item e, portanto, somam normalmente.</p>
+            <p>• Decisão do app: choque séptico e choque anafilático, misto ou indefinido, ambos com 5 pontos, são contados uma só vez se ambos forem marcados, pois a ficha não traz regra para essa combinação.</p>
+            <p>• O local anatômico da cirurgia só é pedido se houve cirurgia. Bilirrubina em µmol/L é dividida por 17,1 e creatinina por 88,4, coerentes com os limites da ficha (34,2; 102,6; 106,1; 176,8; 309,4 µmol/L).</p>
+            <p>• Dados ausentes: a ficha usa o valor padrão (normal) quando o dado falta. O app não faz isso: listas e campos numéricos em branco deixam o escore marcado como parcial, com a lista do que falta, e a probabilidade não é calculada.</p>
+            <p>• Não foram misturadas tabelas do SAPS II com as do SAPS 3.</p>
+            <p class="font-bold pt-1">Mortalidade prevista no SAPS 3</p>
+            <p>• Fórmula: logit = C + A × ln(escore + B); probabilidade = e^logit / (1 + e^logit), com o escore incluindo os 16 pontos. Coeficientes (C; B; A), conferidos no texto completo da Parte 2 (ref. 3): geral −32,6659; 20,5958; 7,3068. América Central e do Sul −64,5990; 71,0599; 13,2322. Australásia −22,5717; 1; 5,3163. Europa Central e Ocidental −36,0877; 22,2655; 7,9867. Europa Oriental −60,1771; 51,4043; 12,6847. Europa Setentrional −26,9065; 5,5077; 6,2746. Europa Meridional e Mediterrâneo −23,8501; 5,5708; 5,5709. América do Norte −18,8839; 1; 4,3979.</p>
+            <p>• Desempenho no desenvolvimento: AUROC 0,848; Hosmer-Lemeshow H 10,56 (p = 0,39) e C 14,29 (p = 0,16) (ref. 3).</p>
+            <p>• A equação não é escolhida pelo app. Validações: revisão de 90 estudos (565.994 pacientes) com discriminação excelente e calibração global insatisfatória de baixa certeza (ref. 4); revisão de 28 estudos em que a calibração da equação geral foi insatisfatória com frequência e a customização local a melhorou (ref. 5); validação brasileira de 2017, com 48.816 pacientes, em que a equação geral ficou bem calibrada e a da América Central e do Sul superestimou a mortalidade (razão padronizada de mortalidade 0,75) (ref. 6); UTI tailandesa, com discriminação excelente e calibração ruim da equação geral (ref. 7); UTI sul-africana, com boa calibração (ref. 8).</p>
+            <p class="font-bold pt-1">Pendências</p>
+            <p>• A Parte 2 do SAPS 3 (ref. 3) tem correção publicada (Intensive Care Med 2006;32(5):796), que não foi lida.</p>
+            <p>• Referências do texto original enviado que não sustentam a afirmação a que foram associadas: Demir 2026 (razão lactato/albumina; não localizada no PubMed pelo DOI), Baltali e Firat 2023 (admissões obstétricas e ginecológicas na COVID-19; usa o APACHE II como variável, sem reproduzir a tabela) e Jahanshir 2023 (bochecho de cravo e pneumonia associada à ventilação; usa o APACHE II só para medir a gravidade). Por isso as três ficaram fora da lista de referências.</p>
+            <p>• A ref. 7 está classificada como ensaio clínico randomizado no PubMed, mas é um estudo de coorte prospectiva.</p>
+            <p>• Um app que apoia decisão clínica pode se enquadrar como software como dispositivo médico (SaMD) na ANVISA (RDC 657/2022); convém consultar o regulatório da instituição.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Knaus WA, Draper EA, Wagner DP, Zimmerman JE. APACHE II: a severity of disease classification system. Crit Care Med. 1985;13(10):818-29. PMID: 3928249.</p>
+            <p>2. SAPS 3 Admission Score: ficha de pontuação e algoritmo (SAPS-3-Admission-Score-Sheet-Score-Algorithm.pdf). saps3.org. Arquivo fornecido pelo autor do app.</p>
+            <p>3. Moreno RP, Metnitz PGH, Almeida E, Jordan B, Bauer P, Campos RA, et al. SAPS 3. From evaluation of the patient to evaluation of the intensive care unit. Part 2: Development of a prognostic model for hospital mortality at ICU admission. Intensive Care Med. 2005;31(10):1345-55. doi:10.1007/s00134-005-2763-5. Correção: Intensive Care Med. 2006;32(5):796.</p>
+            <p>4. Kokkinakis S, Samaritaki M, Morgia A, Xanthakis I, Lasithiotakis K, Kritsotakis EI. Prognostic performance of the Simplified Acute Physiology Score models II and 3 in critical care: a systematic review and meta-analysis of external validation studies. Anaesth Crit Care Pain Med. 2026:101959. doi:10.1016/j.accpm.2026.101959.</p>
+            <p>5. Nassar AP, Malbouisson LMS, Moreno R. Evaluation of Simplified Acute Physiology Score 3 performance: a systematic review of external validation studies. Crit Care. 2014;18(3):R117. doi:10.1186/cc13911.</p>
+            <p>6. Moralez GM, Rabello LSCF, Lisboa TC, Lima MFA, Hatum RM, De Marco FVC, et al. External validation of SAPS 3 and MPM0-III scores in 48,816 patients from 72 Brazilian ICUs. Ann Intensive Care. 2017;7(1):53. doi:10.1186/s13613-017-0276-3.</p>
+            <p>7. Khwannimit B, Bhurayanontachai R. The performance and customization of SAPS 3 admission score in a Thai medical intensive care unit. Intensive Care Med. 2010;36(2):342-6. doi:10.1007/s00134-009-1629-7.</p>
+            <p>8. van der Merwe E, Kapp J, Pazi S, Aylward R, Van Niekerk M, Mrara B, et al. The SAPS 3 score as a predictor of hospital mortality in a South African tertiary intensive care unit: a prospective cohort study. PLoS One. 2020;15(5):e0233317. doi:10.1371/journal.pone.0233317.</p>
+            <p>9. Metnitz PGH, Moreno RP, Almeida E, Jordan B, Bauer P, Campos RA, et al. SAPS 3. From evaluation of the patient to evaluation of the intensive care unit. Part 1: Objectives, methods and cohort description. Intensive Care Med. 2005;31(10):1336-44. doi:10.1007/s00134-005-2762-6.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XI — CAM-ICU (triagem de delirium)</h3>
+            <p class="font-bold pt-1">Lógica do instrumento</p>
+            <p>• Algoritmo em etapas, derivado do CAM e baseado nos critérios do DSM-IV, para pacientes de UTI, inclusive ventilados e não verbais (refs. 1 e 2). Quatro características: início agudo ou curso flutuante; inatenção; nível de consciência alterado; pensamento desorganizado.</p>
+            <p>• Etapa 0: RASS ≥ −3. Abaixo disso o resultado é "não avaliável", nunca "negativo", e a avaliação deve ser repetida depois.</p>
+            <p>• Característica 2: teste das letras (C-A-S-A-B-L-A-N-C-A, apertar a mão a cada "A"); mais de 2 erros indicam inatenção. Característica 3: RASS diferente de 0. Característica 4: mais de 1 erro no conjunto das 4 perguntas de sim/não e do comando.</p>
+            <p>• Resultado positivo: características 1 e 2 presentes, mais a 3 ou a 4. Falta de qualquer critério dá resultado negativo. O app não gera escore.</p>
+            <p>• Dados não informados: o app não os trata como "ausente". Se o resultado depende de um item não informado, mostra "incompleto". Se um item já informado torna o resultado impossível de ser positivo (por exemplo, característica 1 ausente), o resultado é negativo sem exigir os demais.</p>
+            <p class="font-bold pt-1">Decisão a conferir</p>
+            <p>• O texto fornecido descreve "4 perguntas somadas a 2 comandos". O app trata o comando como um único item de duas etapas (levantar dois dedos e repetir com a outra mão), somando 5 itens, em que mais de 1 erro é positivo. Esse formato é o do instrumento original, conforme o conhecimento do autor do app, e <strong>não foi conferido</strong> contra o manual de treinamento oficial do CAM-ICU, que não foi consultado. Confira antes de uso institucional.</p>
+            <p>• O texto também fala em "outra escala de nível de consciência adequado" como alternativa ao RASS; o app exige o RASS.</p>
+            <p class="font-bold pt-1">Evidência de acurácia (resumos no PubMed)</p>
+            <p>• Cochrane (ref. 4): 25 estudos, 2.817 participantes; sensibilidade 0,78 (IC 95% 0,72–0,83) e especificidade 0,95 (0,92–0,97). Estudos só com pacientes ventilados: sensibilidade 0,91 e especificidade 0,98, sem diferença significativa em relação aos demais. O teste é mais útil para excluir delirium e pode perder casos incidentes; repetir o teste ou combiná-lo com outra avaliação.</p>
+            <p>• Chen et al. (ref. 5): 29 estudos do CAM-ICU, sensibilidade 0,84 e especificidade 0,95; especificidade superior à do ICDSC (0,87). A porcentagem de delirium hipoativo moderou a acurácia.</p>
+            <p>• Gusmao-Flores 2012 (ref. 6): metanálise com sensibilidade 80,0%, especificidade 95,9% e AUC 0,97. Versão brasileira (ref. 3): sensibilidade 72,5% e especificidade 96,2%.</p>
+            <p>• Validação original (refs. 1 e 2): sensibilidades de 93% a 100% e especificidades de 98% a 100% em ventilados (JAMA); sensibilidade de 95% a 100% e especificidade de 89% a 93% (Crit Care Med); concordância interavaliadores alta (kappa 0,96 na JAMA).</p>
+            <p>• Em pacientes com déficit neurológico grave, o CAM-ICU tem acurácia reduzida (ref. 7).</p>
+            <p class="font-bold pt-1">Pendências e referências não incluídas</p>
+            <p>• A afirmação de que, fora de pesquisa, a sensibilidade cai para 47% e 64%, atribuída ao texto de Lawson 2026, não consta do resumo do PubMed; não foi incluída no app.</p>
+            <p>• A faixa de kappa de 0,81 a 0,94 atribuída a van Velthuijsen 2016 também não consta do resumo (revisão em idosos internados, não específica de UTI); não foi usada. Mulkey 2023 (aprendizado profundo com EEG) não trata da lógica do instrumento e ficou fora.</p>
+            <p>• O texto atribui a Gusmao-Flores 2012 a versão brasileira validada. A validação brasileira é Gusmao-Flores 2011 (ref. 3); o artigo de 2012 é a metanálise (ref. 6). Os resumos foram lidos, não os textos completos.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Ely EW, Inouye SK, Bernard GR, Gordon S, Francis J, May L, et al. Delirium in mechanically ventilated patients: validity and reliability of the confusion assessment method for the intensive care unit (CAM-ICU). JAMA. 2001;286(21):2703-10. doi:10.1001/jama.286.21.2703.</p>
+            <p>2. Ely EW, Margolin R, Francis J, May L, Truman B, Dittus R, et al. Evaluation of delirium in critically ill patients: validation of the Confusion Assessment Method for the Intensive Care Unit (CAM-ICU). Crit Care Med. 2001;29(7):1370-9. doi:10.1097/00003246-200107000-00012.</p>
+            <p>3. Gusmao-Flores D, Salluh JIF, Dal-Pizzol F, Ritter C, Tomasi CD, Lima MADS, et al. The validity and reliability of the Portuguese versions of three tools used to diagnose delirium in critically ill patients. Clinics (Sao Paulo). 2011;66(11):1917-22. doi:10.1590/s1807-59322011001100011.</p>
+            <p>4. Miranda F, Gonzalez F, Plana MN, Zamora J, Quinn TJ, Seron P. Confusion Assessment Method for the Intensive Care Unit (CAM-ICU) for the diagnosis of delirium in adults in critical care settings. Cochrane Database Syst Rev. 2023;11(11):CD013126. doi:10.1002/14651858.CD013126.pub2.</p>
+            <p>5. Chen TJ, Chung YW, Chang HR, Chen PY, Wu CR, Hsieh SH, et al. Diagnostic accuracy of the CAM-ICU and ICDSC in detecting intensive care unit delirium: a bivariate meta-analysis. Int J Nurs Stud. 2021;113:103782. doi:10.1016/j.ijnurstu.2020.103782.</p>
+            <p>6. Gusmao-Flores D, Salluh JIF, Chalhub RÁ, Quarantini LC. The confusion assessment method for the intensive care unit (CAM-ICU) and intensive care delirium screening checklist (ICDSC) for the diagnosis of delirium: a systematic review and meta-analysis of clinical studies. Crit Care. 2012;16(4):R115. doi:10.1186/cc11407.</p>
+            <p>7. Lawson T, Young BC, Reznik ME. Prevention and treatment of ICU delirium in brain injured patients. Curr Neurol Neurosci Rep. 2026;26(1). doi:10.1007/s11910-026-01489-z.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XII — CHA₂DS₂-VASc</h3>
+            <p class="font-bold pt-1">Pontuação (0 a 9)</p>
+            <p>• Insuficiência cardíaca 1; hipertensão 1; idade 65–74 anos 1; idade ≥75 anos 2; diabetes 1; AVC, AIT ou tromboembolismo prévio 2; doença vascular (infarto, doença arterial periférica, placa aórtica) 1; sexo feminino 1. Os pesos de insuficiência cardíaca, hipertensão, idade, AVC prévio, doença vascular e sexo conferem com o texto completo de Ko et al. 2025 (ref. 1); o diabetes (1 ponto) não aparece na frase do artigo lida, mas é o peso padrão do escore.</p>
+            <p>• A definição de "C" (FE &lt;40% ou insuficiência cardíaca descompensada recente, independentemente da FE), atribuída pelo texto fornecido a Lip e Lane 2015, não consta do resumo do PubMed desse artigo e não foi conferida no texto completo.</p>
+            <p>• A idade é um número inteiro (18 a 120 anos). Idade e sexo são obrigatórios; caixas sem marca contam como ausência do fator. Sem idade ou sexo, o resultado fica "parcial".</p>
+            <p>• FA valvular: o app mostra "não aplicável" quando marcada. A definição usada (estenose mitral moderada a grave ou prótese valvar mecânica) é a mesma que o texto de Ko et al. usa para restringir o uso de anticoagulantes diretos; o artigo original do escore trata de FA não valvar (refs. 2 e 3).</p>
+            <p class="font-bold pt-1">Faixas de decisão</p>
+            <p>• Ko et al. 2025 (ref. 1): em pacientes com risco estimado de AVC ou tromboembolismo ≥2% ao ano (por exemplo, CHA₂DS₂-VASc ≥2 em homens, ≥3 em mulheres), os benefícios dos anticoagulantes superam os riscos de sangramento maior.</p>
+            <p>• Lip e Lane 2015 (ref. 3): baixo risco é escore 0 em homens ou 1 em mulheres; os demais, com ao menos 1 fator de risco (exceto o sexo isolado), devem receber a oferta de anticoagulação oral. Há correção publicada desse artigo (JAMA 2015;314(8):837), que não foi lida.</p>
+            <p>• O app usa três faixas: baixo risco (homem 0; mulher 1), zona de decisão (homem 1; mulher 2) e risco elevado (homem ≥2; mulher ≥3). A zona de decisão reflete a legenda da figura do texto fornecido ("indicada com escore ≥2; pode ser considerada com escore 1"). A decisão final é clínica.</p>
+            <p>• A variante CHA₂DS₂-VA (sem o item sexo) é calculada só como informação. Seus limiares não foram verificados e o app não emite recomendação para ela.</p>
+            <p class="font-bold pt-1">Valores de risco por coorte (conferidos nos resumos)</p>
+            <p>• Olesen et al. 2011 (ref. 4), Dinamarca, FA não valvar sem antagonista de vitamina K, 1997–2006: tromboembolismo por 100 pessoas-ano em 1 ano de 0,78 (IC 95% 0,58–1,04) no escore 0 do CHA₂DS₂-VASc, contra 1,67 (1,47–1,89) no escore 0 do CHADS₂; escore 1: 2,01 (1,70–2,36). Estatística C em 10 anos: 0,888 contra 0,812.</p>
+            <p>• Olesen et al. 2012 (ref. 5), subgrupo com CHADS₂ 0–1: AVC/tromboembolismo por 100 pessoas-ano em 1 ano de 0,84; 1,79; 3,67; 5,75 e 8,18 para os escores 0 a 4. Para escores ≥5 não há taxa verificada nas referências, e o app não exibe valor. As taxas variam entre coortes.</p>
+            <p class="font-bold pt-1">Sexo e uso fora da FA</p>
+            <p>• Tomasdottir et al. 2019 (ref. 6), registros suecos, 231.077 pacientes com FA sem anticoagulante: o risco de AVC isquêmico foi 1,5 vez maior em mulheres, mas a associação parece decorrer de confundimento pela idade. Com um único fator não sexual, as taxas por 100 pessoas-ano foram de 1,22 nas mulheres e 1,02 nos homens. Nos escores baixos, o escore subestima o risco da idade de 65 a 74 anos e superestima o do sexo feminino.</p>
+            <p>• Uso fora da FA: em pacientes internados com AVC isquêmico agudo (Taiwan), o escore (≥2 contra &lt;2) predisse eventos cardiovasculares e cerebrovasculares e mortalidade em 1 ano, com ou sem FA; a evidência é limitada (ref. 7). O app não usa o escore para esse fim.</p>
+            <p class="font-bold pt-1">Pendências e referências do texto original não usadas</p>
+            <p>• Tomasdottir 2019: o texto fornecido afirma que, nos escores baixos (0–2), os homens tiveram taxas de AVC maiores que as mulheres. O resumo não diz isso: com um fator não sexual, as taxas foram maiores nas mulheres (1,22 contra 1,02), e o problema apontado é a superestimação do peso do sexo feminino. O app segue o resumo.</p>
+            <p>• Lip e Lane 2015: as taxas de 2,75% (homens com escore 1) e 2,55% (mulheres com escore 2) não constam do resumo; não foram incluídas.</p>
+            <p>• Kuznetsov 2016 (revisão sobre anticoagulantes orais não antagonistas da vitamina K) e Kapoor 2020 (descontinuação da anticoagulação em residentes de longa permanência) foram atribuídos à "faixa de risco anual de 0% a 15,2%" e ao máximo de 9 pontos, mas seus resumos não trazem esses dados; por isso o app não exibe a faixa de 0% a 15,2%. Michaud e Stevenson 2021 não tem resumo no PubMed e não foi usado.</p>
+            <p>• A derivação original do escore (coorte do Euro Heart Survey) é Lip et al. 2010 (ref. 2), acrescentada por mim: o texto fornecido a atribuía a Lip e Lane 2015, que é uma revisão sistemática. Só os resumos foram lidos, exceto Ko et al. 2025, lido em texto completo.</p>
+            <p>• Não houve comparação com calculadoras estabelecidas (como o MDCalc).</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Ko D, Chung MK, Evans PT, Benjamin EJ, Helm RH. Atrial fibrillation: a review. JAMA. 2025;333(4):329-42. doi:10.1001/jama.2024.22451.</p>
+            <p>2. Lip GYH, Nieuwlaat R, Pisters R, Lane DA, Crijns HJGM. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach: the Euro Heart Survey on atrial fibrillation. Chest. 2010;137(2):263-72. doi:10.1378/chest.09-1584.</p>
+            <p>3. Lip GYH, Lane DA. Stroke prevention in atrial fibrillation: a systematic review. JAMA. 2015;313(19):1950-62. doi:10.1001/jama.2015.4369. Correção: JAMA. 2015;314(8):837.</p>
+            <p>4. Olesen JB, Lip GYH, Hansen ML, Hansen PR, Tolstrup JS, Lindhardsen J, et al. Validation of risk stratification schemes for predicting stroke and thromboembolism in patients with atrial fibrillation: nationwide cohort study. BMJ. 2011;342:d124. doi:10.1136/bmj.d124.</p>
+            <p>5. Olesen JB, Torp-Pedersen C, Hansen ML, Lip GYH. The value of the CHA2DS2-VASc score for refining stroke risk stratification in patients with atrial fibrillation with a CHADS2 score 0-1: a nationwide cohort study. Thromb Haemost. 2012;107(6):1172-9. doi:10.1160/TH12-03-0175.</p>
+            <p>6. Tomasdottir M, Friberg L, Hijazi Z, Lindbäck J, Oldgren J. Risk of ischemic stroke and utility of CHA2DS2-VASc score in women and men with atrial fibrillation. Clin Cardiol. 2019;42(10):1003-9. doi:10.1002/clc.23257.</p>
+            <p>7. Su CH, Lo CH, Chen HH, Tsai CF, Yip HT, Hsu KC, et al. CHA2DS2-VASc score as an independent outcome predictor in patients hospitalized with acute ischemic stroke. PLoS One. 2022;17(7):e0270823. doi:10.1371/journal.pone.0270823.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XIII — Escore de Wells (EP e TVP)</h3>
+            <p class="font-bold pt-1">Dois escores separados</p>
+            <p>• O app calcula o Wells para EP e o Wells para TVP em abas distintas, com itens, pontos de corte e referências próprios. O resultado traz o nome do escore calculado para evitar confusão.</p>
+            <p>• Em ambos, o item de julgamento clínico ("EP mais provável ou tão provável quanto outro diagnóstico"; "diagnóstico alternativo tão ou mais provável que TVP") é obrigatório: sem resposta o resultado fica parcial, e o app não assume "não". Caixas sem marca contam como ausência do fator.</p>
+            <p class="font-bold pt-1">Wells para EP (0 a 12,5)</p>
+            <p>• Itens e pontos conferidos no resumo da derivação (ref. 1): sinais clínicos de TVP 3; ausência de diagnóstico alternativo (EP é o mais provável) 3; frequência cardíaca &gt;100 bpm 1,5; imobilização ou cirurgia nas 4 semanas anteriores 1,5; TVP ou EP prévia 1,5; hemoptise 1; neoplasia 1. Os detalhes de "imobilização ≥3 dias" e da definição de neoplasia seguem o texto fornecido, e não constam dos resumos.</p>
+            <p>• Pontos de corte da derivação (ref. 1): três níveis, baixa &lt;2, moderada 2 a 6, alta &gt;6; dois níveis, EP improvável ≤4 e provável &gt;4. Em EP improvável (≤4) com D-dímero (SimpliRED) negativo, a taxa de EP foi de 2,2% na derivação e 1,7% na validação.</p>
+            <p>• O texto fornecido atribui à revisão da JAMA (ref. 4) três níveis com "baixa ≤4,5; intermediária 5–6; alta &gt;6". O resumo dessa revisão traz apenas probabilidade &lt;15% e &gt;40%, e não esses pontos de corte; o esquema de 4,5 parece uma fusão do corte de dois níveis (≤4) com o de três. O app não o usa.</p>
+            <p>• Wells simplificado (ref. 6): 1 ponto por item (0 a 7). O resumo compara o original e o simplificado (estatística C 0,73 contra 0,72; taxa de falha com D-dímero ajustado à idade de 0,9% contra 0,8%), mas não informa o ponto de corte. O corte de ≤1 para "improvável" usado pelo app vem do conhecimento do autor do app e <strong>não foi conferido</strong>.</p>
+            <p>• Desempenho: AUC combinada de 0,778 (IC 95% 0,740–0,818) do Wells, contra 0,693 do Geneva revisado (ref. 7); discriminação pior em idosos, com queda de 11% na AUC em ≥75 anos e o melhor desempenho global do YEARS (ref. 8); prevalência de EP muito variável por categoria (ref. 5).</p>
+            <p class="font-bold pt-1">Wells para TVP (−2 a 9)</p>
+            <p>• Itens (1 ponto cada): câncer ativo; paralisia, paresia ou imobilização com gesso do membro inferior; acamado por mais de 3 dias ou cirurgia maior em 12 semanas; dor à palpação ao longo do sistema venoso profundo; perna inteira edemaciada; panturrilha &gt;3 cm maior que a contralateral; edema com cacifo; veias colaterais superficiais não varicosas. Diagnóstico alternativo tão ou mais provável: −2. Versão modificada: +1 por TVP prévia (ref. 10). A lista de itens vem do texto fornecido; os resumos consultados não a trazem (o da ref. 9 não está disponível) e ela <strong>não foi conferida</strong> contra os artigos.</p>
+            <p>• Três níveis: baixa ≤0, moderada 1–2, alta ≥3. Na validação prospectiva de 593 pacientes ambulatoriais (ref. 2), a TVP ocorreu em 3%, 17% e 75%. Dois níveis: improvável ≤1 (refs. 3 e 10). Sem TVP prévia, o máximo é 8; com a versão modificada, 9.</p>
+            <p>• Segurança: improvável (≤1) com D-dímero negativo teve probabilidade de TVP de 1,2%; em câncer, 2,2% (menos seguro); na suspeita de evento recorrente só a regra modificada é segura (ref. 10). D-dímero &lt;500 ng/mL com Wells ≤1 exclui TVP aguda; não pode ser usado sem avaliação pré-teste, e com probabilidade alta o valor preditivo negativo é de 92% (ref. 11). A diretriz do ACCP sugere que a probabilidade pré-teste guie o diagnóstico (ref. 13).</p>
+            <p>• Escopo: validado em ambulatório. Em internados, estudo bicêntrico (415 pacientes) teve AUC de 0,88 sem tromboprofilaxia e 0,72 com tromboprofilaxia por ≥72 h, com baixa concordância entre médicos (ref. 12).</p>
+            <p class="font-bold pt-1">Pendências e referências do texto original não usadas</p>
+            <p>• Westafer e Raja (capítulo de livro) não consta do PubMed e não foi verificado. Dunn e McGinn 2002 não tem resumo no PubMed; a validação de 593 pacientes citada para ele é, na verdade, Wells et al. 1997 (ref. 2), acrescentada por mim, assim como a derivação do Wells-EP (ref. 1) e o estudo de Wells 2003 (ref. 3).</p>
+            <p>• Chopard 2020 e Johnson 2016 foram citados para "escore −2 a 9, prevalência de ~5% mesmo com escore −2" e para "AUC 0,60 em 1.135 internados"; esses números não constam dos resumos, e o app não os usa. Roy 2021 (4PEPS), Etemadi 2025 e Klok 2008 (Geneva simplificado) aparecem só como legendas de figura no texto, não foram verificados e o app não implementa Geneva, YEARS nem 4PEPS.</p>
+            <p>• Para a ref. 4 (Freund 2022), apenas o resumo foi lido. Não houve comparação com calculadoras estabelecidas (como o MDCalc).</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Wells PS, et al. Derivation of a simple clinical model to categorize patients probability of pulmonary embolism: increasing the models utility with the SimpliRED D-dimer. Thromb Haemost. 2000;83(3):416-20. PMID: 10744147.</p>
+            <p>2. Wells PS, et al. Value of assessment of pretest probability of deep-vein thrombosis in clinical management. Lancet. 1997;350(9094):1795-8. doi:10.1016/S0140-6736(97)08140-3.</p>
+            <p>3. Wells PS, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227-35. doi:10.1056/NEJMoa023153.</p>
+            <p>4. Freund Y, Cohen-Aubart F, Bloom B. Acute pulmonary embolism: a review. JAMA. 2022;328(13):1336-45. doi:10.1001/jama.2022.16815.</p>
+            <p>5. Chunilal SD, Eikelboom JW, Attia J, et al. Does this patient have pulmonary embolism? JAMA. 2003;290(21):2849-58. doi:10.1001/jama.290.21.2849.</p>
+            <p>6. van Es N, Kraaijpoel N, Klok FA, et al. The original and simplified Wells rules and age-adjusted D-dimer testing to rule out pulmonary embolism: an individual patient data meta-analysis. J Thromb Haemost. 2017;15(4):678-84. doi:10.1111/jth.13630.</p>
+            <p>7. Shen JH, Chen HL, Chen JR, et al. Comparison of the Wells score with the revised Geneva score for assessing suspected pulmonary embolism: a systematic review and meta-analysis. J Thromb Thrombolysis. 2016;41(3):482-92. doi:10.1007/s11239-015-1250-2.</p>
+            <p>8. Nagel SN, Steffen IG, Schwartz S, Hamm B, Elgeti T. Age-dependent diagnostic accuracy of clinical scoring systems and D-dimer levels in the diagnosis of pulmonary embolism with computed tomography pulmonary angiography (CTPA). Eur Radiol. 2019;29(9):4563-71. doi:10.1007/s00330-019-06039-5.</p>
+            <p>9. Keeling DM, Mackie IJ, Moody A, Watson HG; Haemostasis and Thrombosis Task Force of the British Committee for Standards in Haematology. The diagnosis of deep vein thrombosis in symptomatic outpatients and the potential for clinical assessment and D-dimer assays to reduce the need for diagnostic imaging. Br J Haematol. 2004;124(1):15-25. doi:10.1046/j.1365-2141.2003.04723.x.</p>
+            <p>10. Geersing GJ, Zuithoff NP, Kearon C, et al. Exclusion of deep vein thrombosis using the Wells rule in clinically important subgroups: individual patient data meta-analysis. BMJ. 2014;348:g1340. doi:10.1136/bmj.g1340.</p>
+            <p>11. Chopard R, Albertsen IE, Piazza G. Diagnosis and treatment of lower extremity venous thromboembolism: a review. JAMA. 2020;324(17):1765-76. doi:10.1001/jama.2020.17272.</p>
+            <p>12. Trihan JE, Adam M, Jidal S, et al. Performance of the Wells score in predicting deep vein thrombosis in medical and surgical hospitalized patients with or without thromboprophylaxis: the R-WITT study. Vasc Med. 2021;26(3):288-96. doi:10.1177/1358863X21994672.</p>
+            <p>13. Bates SM, Jaeschke R, Stevens SM, et al. Diagnosis of DVT: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed: American College of Chest Physicians evidence-based clinical practice guidelines. Chest. 2012;141(2 Suppl):e351S-e418S. doi:10.1378/chest.11-2299.</p>
+            <p>14. Huisman MV, Barco S, Cannegieter SC, et al. Pulmonary embolism. Nat Rev Dis Primers. 2018;4:18028. doi:10.1038/nrdp.2018.28.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XIV — Peso predito (PBW) e volume corrente</h3>
+            <p class="font-bold pt-1">Equação e cálculo</p>
+            <p>• PBW (ARDS Network): homens, 50 + 0,91 × (altura em cm − 152,4); mulheres, 45,5 + 0,91 × (altura em cm − 152,4). Volume corrente (mL) = PBW × mL/kg desejado. Alturas em polegadas são convertidas por ×2,54 (a forma "2,3 por polegada acima de 60" do texto fornecido é equivalente, 0,91 × 2,54 = 2,31). As fórmulas vêm do texto fornecido e de fontes secundárias; os resumos do PubMed consultados não as reproduzem.</p>
+            <p>• Escolha da equação: comparando as equações usadas em ensaios (ARDSNet, atuarial e Stewart), as diferenças em sujeitos reais de ensaios chegaram a 15% em homens e 24% em mulheres, e os autores recomendam padronizar a do ARDS Network, por estar ligada ao ensaio que identificou 6 mL/kg como alvo (ref. 2).</p>
+            <p>• Alvo: o ensaio do ARDS Network comparou 6 mL/kg de PBW com platô ≤30 cmH₂O contra 12 mL/kg com platô ≤50; a mortalidade foi 31,0% contra 39,8% (861 pacientes), diferença de 8,8 pontos percentuais (ref. 1). O app mostra 4, 6 e 8 mL/kg, com 6 como alvo inicial, e aceita um alvo opcional entre 2 e 12 mL/kg, com aviso fora de 4 a 8.</p>
+            <p>• A faixa de 4 a 8 mL/kg de PBW, a pressão de platô &lt;30 cmH₂O, o alvo inicial de 6 mL/kg e a tolerância de até 8 mL/kg se houver dessincronia ou pH &lt;7,15 foram conferidos em uma cópia secundária do texto da OMS, e não no documento oficial (ref. 5).</p>
+            <p class="font-bold pt-1">Decisões do app</p>
+            <p>• Adulto e sexo são obrigatórios e não têm valor padrão; sem eles o resultado fica incompleto. Criança ou adolescente: não calculado. Altura aceita de 100 a 250 cm (39 a 99 polegadas).</p>
+            <p>• Altura abaixo de 152,4 cm gera aviso de faixa não validada. O texto fornecido (ref. 6) cita perda de validade abaixo de cerca de 124 cm e uso da equação do ARDS Network só acima de 152 cm; <strong>esses números não constam do resumo da ref. 6</strong>, que diz apenas que a equação é considerada válida só para adultos e que as fórmulas do ARDS Network costumam estimar pesos maiores que a mediana populacional. O app não aplica o limite de 124 cm.</p>
+            <p>• A equação unissex "PBWuf + MBW" da ref. 6 (a fórmula feminina aplicada aos dois sexos, com ajuste para estaturas menores) não foi implementada: é uma proposta, não o padrão dos ensaios.</p>
+            <p>• O PBW é imperfeito na SDRA; limitação de driving pressure, strain e pressão transpulmonar pode individualizar o volume (refs. 3 e 4). O app só lembra disso e não calcula esses parâmetros.</p>
+            <p class="font-bold pt-1">Pendências</p>
+            <p>• Para a ref. 7 (Friesen), o resumo traz fórmulas de peso ideal e peso magro normalizado, não confirma que a fórmula é "a mesma de Devine"; o app só usa a ideia de que PBW e peso para dosagem são usos distintos.</p>
+            <p>• Calfee e McAuley 2026 (ref. 8): o resumo fala em evitar lesão pulmonar induzida pela ventilação, mas não menciona volume corrente baixo nem platô ≤30; esse conteúdo do texto fornecido não foi conferido. Em Pelosi 2021 (ref. 4), o resumo cita driving pressure, pressão transpulmonar e capacidade inspiratória, e não o "padrão de 4 a 6 mL/kg" nem o volume pulmonar expiratório final.</p>
+            <p>• As metas pediátricas da OMS (platô &lt;28; 3 a 6 mL/kg com complacência baixa e 5 a 8 mL/kg com preservada) não foram conferidas e não estão no app. Apenas os resumos do PubMed foram lidos; não houve comparação com calculadoras prontas (MDCalc).</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Acute Respiratory Distress Syndrome Network; Brower RG, Matthay MA, Morris A, Schoenfeld D, Thompson BT, Wheeler A. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. N Engl J Med. 2000;342(18):1301-8. doi:10.1056/NEJM200005043421801.</p>
+            <p>2. Linares-Perdomo O, East TD, Brower R, Morris AH. Standardizing predicted body weight equations for mechanical ventilation tidal volume settings. Chest. 2015;148(1):73-8. doi:10.1378/chest.14-2843.</p>
+            <p>3. Sahetya SK, Mancebo J, Brower RG. Fifty years of research in ARDS: Vt selection in acute respiratory distress syndrome. Am J Respir Crit Care Med. 2017;196(12):1519-25. doi:10.1164/rccm.201708-1629CI.</p>
+            <p>4. Pelosi P, Ball L, Barbas CSV, et al. Personalized mechanical ventilation in acute respiratory distress syndrome. Crit Care. 2021;25(1):250. doi:10.1186/s13054-021-03686-3.</p>
+            <p>5. World Health Organization. Clinical management of COVID-19: living guideline, June 2025. Geneva: WHO; 2025. https://www.who.int/publications/i/item/B09467.</p>
+            <p>6. Martin DC, Richards GN. Predicted body weight relationships for protective ventilation: unisex proposals from pre-term through to adult. BMC Pulm Med. 2017;17(1):85. doi:10.1186/s12890-017-0427-1.</p>
+            <p>7. Friesen JHP. Practical estimation of ideal body weight and normalized lean weight. Obes Surg. 2020;30(6):2437-8. doi:10.1007/s11695-019-04380-8.</p>
+            <p>8. Calfee CS, McAuley DF. Acute respiratory distress syndrome. N Engl J Med. 2026;395(20):2027-42. doi:10.1056/NEJMra2601172.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -927,6 +1379,12 @@
       { id: 'corticoid', route: 'corticoid', title: 'Equivalência de corticoides', tag: 'Glicocorticoides • VO/IV', desc: 'Conversão de dose entre hidrocortisona, prednisona, metilprednisolona, dexametasona e outros, ancorada em prednisona 5 mg = hidrocortisona 20 mg.' },
       { id: 'drip', route: 'drip', title: 'Gotejamento de soro', tag: 'Macrogotas • Microgotas', desc: 'Gotas por minuto (macro e micro) e mL/h a partir do volume e do tempo de infusão.' },
       { id: 'consciousness', route: 'consciousness', title: 'Nível de consciência', tag: 'GCS • GCS-P • RASS', desc: 'Glasgow com subescores e opção NT, GCS-Pupilas e RASS com descrição de cada nível e orientação sobre o CAM-ICU.' },
+      { id: 'severity', route: 'severity', title: 'Gravidade e prognóstico', tag: 'qSOFA • SOFA • SOFA-2 • Sepsis-3', desc: 'qSOFA, SOFA original com delta e critérios de sepse e choque séptico (Sepsis-3), e SOFA-2 (2025) como módulo separado.' },
+      { id: 'prognosis', route: 'prognosis', title: 'APACHE II e SAPS 3', tag: 'Gravidade • Mortalidade prevista', desc: 'APACHE II (escore de 0 a 71) e SAPS 3 (escore e mortalidade hospitalar prevista, com escolha da equação regional).' },
+      { id: 'camicu', route: 'camicu', title: 'CAM-ICU', tag: 'Delirium • Triagem', desc: 'Triagem de delirium em pacientes de UTI, inclusive ventilados: etapa 0 pelo RASS e as quatro características, com resultado positivo, negativo ou não avaliável.' },
+      { id: 'chadsvasc', route: 'chadsvasc', title: 'CHA₂DS₂-VASc', tag: 'Fibrilação atrial • Risco de AVC', desc: 'Escore de risco de AVC e tromboembolismo em fibrilação atrial não valvar (0 a 9), com a faixa de decisão sobre anticoagulação conforme o sexo.' },
+      { id: 'wells', route: 'wells', title: 'Escore de Wells (EP e TVP)', tag: 'Tromboembolismo • Probabilidade pré-teste', desc: 'Dois escores separados: Wells para embolia pulmonar e Wells para trombose venosa profunda, com pontos de corte de dois e de três níveis.' },
+      { id: 'pbw', route: 'pbw', title: 'Peso predito (PBW) e volume corrente', tag: 'Ventilação • SDRA', desc: 'Peso predito pela altura e sexo (ARDS Network) e volumes correntes a 4, 6 e 8 mL/kg, com lembrete de pressão de platô.' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
       { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
     ];
@@ -1144,6 +1602,24 @@
         state.sedLastSource = 'dose';
         renderSedDrugUI();
       }
+      if (route === 'severity') {
+        svClear();
+      }
+      if (route === 'prognosis') {
+        psClear();
+      }
+      if (route === 'camicu') {
+        cmClear();
+      }
+      if (route === 'chadsvasc') {
+        cvClear();
+      }
+      if (route === 'wells') {
+        wlClear();
+      }
+      if (route === 'pbw') {
+        wpClear();
+      }
       if (route === 'consciousness') {
         ['ncE', 'ncV', 'ncM', 'ncPupils', 'ncRass'].forEach(id => { document.getElementById(id).value = ''; });
         ncSetTab('gcs');
@@ -1209,6 +1685,12 @@
       if (route === 'corticoid') { syncFavButtons(); ccCalculate(); }
       if (route === 'drip') { syncFavButtons(); drCalculate(); }
       if (route === 'consciousness') { syncFavButtons(); ncGcsCalculate(); ncRassCalculate(); }
+      if (route === 'severity') { syncFavButtons(); svAll(); }
+      if (route === 'prognosis') { syncFavButtons(); psAll(); }
+      if (route === 'camicu') { syncFavButtons(); cmCalculate(); }
+      if (route === 'chadsvasc') { syncFavButtons(); cvCalculate(); }
+      if (route === 'wells') { syncFavButtons(); wlAll(); }
+      if (route === 'pbw') { syncFavButtons(); wpCalculate(); }
     }
 
     function initTheme() {
@@ -1244,8 +1726,14 @@
         const matchCc = m.id === 'corticoid' && /cortic|esteroid|prednis|dexameta|hidrocort|metilpred|betameta|deflaz|triamc|cortison|glicocort/.test(q);
         const matchDr = m.id === 'drip' && /gotej|gota|macrogot|microgot|soro|equipo|infus|ml\/h|vaz[aã]o/.test(q);
         const matchNc = m.id === 'consciousness' && /glasgow|gcs|rass|consci|coma|seda[cç]|agita|pupila|four|cam-icu|delirium|delírio|richmond/.test(q);
+        const matchSv = m.id === 'severity' && /sofa|qsofa|sepse|sepsis|choque|gravidade|progn[oó]stico|disfun[cç][aã]o|lactato/.test(q);
         const matchPht = m.id === 'phenytoin' && /fenito|phenyto|hidantal|hidantoina|sheiner|winter|tozer|albumina/.test(q);
-        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc;
+        const matchPs = m.id === 'prognosis' && /apache|saps|gravidade|progn[oó]stico|mortalidade|escore|score/.test(q);
+        const matchCm = m.id === 'camicu' && /cam|delirium|del[ií]rio|confus/.test(q);
+        const matchCv = m.id === 'chadsvasc' && /cha|vasc|fibrila|avc|anticoag|tromboembol/.test(q);
+        const matchWl = m.id === 'wells' && /wells|embolia|\bep\b|tvp|trombose|tromboembol|\btev\b/.test(q);
+        const matchWp = m.id === 'pbw' && /pbw|peso predito|volume corrente|tidal|ventila|sdra|\bards\b|devine|protetora|\bvt\b/.test(q);
+        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc || matchSv || matchPs || matchCm || matchCv || matchWl || matchWp;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -1286,7 +1774,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness'], ['svFavBtn', 'severity'], ['psFavBtn', 'prognosis'], ['cmFavBtn', 'camicu'], ['cvFavBtn', 'chadsvasc'], ['wlFavBtn', 'wells'], ['wpFavBtn', 'pbw']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -2264,6 +2752,760 @@
       ncRassCalculate();
     }
 
+
+    // =========================================================================
+    // GRAVIDADE E PROGNÓSTICO (qSOFA, SOFA, SOFA-2)
+    // =========================================================================
+    function svBox(tone, html) {
+      const t = { rose: 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200',
+                  amber: 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200',
+                  emerald: 'border-emerald-300 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200',
+                  slate: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300' }[tone];
+      return `<div class="rounded-xl border ${t} p-3.5 text-xs font-medium">${html}</div>`;
+    }
+    // Lê um campo numérico: empty | ok | err
+    function svRead(id, label, min, max, opts = {}) {
+      const raw = document.getElementById(id).value.trim();
+      if (raw === '') return { st: 'empty', label };
+      const v = PtBr.parse(raw);
+      if (v === null) return { st: 'err', label, msg: `${label}: valor inválido.` };
+      if (opts.int && !Number.isInteger(v)) return { st: 'err', label, msg: `${label}: use número inteiro.` };
+      if (v < min || v > max) return { st: 'err', label, msg: `${label}: fora do intervalo plausível (${PtBr.fmt(min, 0)} a ${PtBr.fmt(max, 0)}).` };
+      return { st: 'ok', label, v };
+    }
+    function svBili(id, uid) { // bilirrubina em mg/dL
+      const r = svRead(id, 'Bilirrubina', 0, document.getElementById(uid).value === 'umol' ? 855 : 50);
+      if (r.st === 'ok' && document.getElementById(uid).value === 'umol') r.v = r.v / 17.104;
+      return r;
+    }
+    function svCreat(id, uid) { // creatinina em mg/dL
+      const r = svRead(id, 'Creatinina', 0, document.getElementById(uid).value === 'umol' ? 1768 : 20);
+      if (r.st === 'ok' && document.getElementById(uid).value === 'umol') r.v = r.v / 88.4;
+      return r;
+    }
+    function svFio2(id) { return svRead(id, 'FiO2 (%)', 21, 100); }
+    function svF(v, d = 1) { return PtBr.fmt(v, d); }
+    function svSetTab(tab) {
+      [['q', 'svPanelQ', 'svTabQ'], ['s', 'svPanelS', 'svTabS'], ['s2', 'svPanelS2', 'svTabS2']].forEach(([k, panel, btn]) => {
+        document.getElementById(panel).classList.toggle('hidden', k !== tab);
+        document.getElementById(btn).classList.toggle('active', k === tab);
+      });
+    }
+    function svErrors(list) {
+      const errs = list.filter(r => r && r.st === 'err');
+      return errs.length ? svBox('rose', errs.map(e => e.msg).join('<br>')) : null;
+    }
+    function svTotalCard(title, total, sub, tone) {
+      return `<div class="rounded-2xl border ${tone || 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60'} p-4 space-y-1">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">${title}</div>
+        <div class="text-2xl font-extrabold">${total}</div>
+        <div class="text-[11px] text-slate-600 dark:text-slate-400">${sub}</div></div>`;
+    }
+    function svTable(rows) {
+      return `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Sistema</th><th class="py-1.5 pr-3">Valor usado</th><th class="py-1.5 text-right">Pontos</th></tr></thead><tbody>` +
+        rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${r.name}</td><td class="py-1.5 pr-3">${r.detail}</td><td class="py-1.5 text-right font-extrabold">${r.pts === null ? '0 (ausente)' : r.pts}</td></tr>`).join('') + '</tbody></table></div>';
+    }
+
+    // ---------- qSOFA ----------
+    function svQCalculate() {
+      const out = document.getElementById('svQResults');
+      const g = svRead('svQGcs', 'Glasgow', 3, 15, { int: true }), p = svRead('svQPas', 'PAS', 30, 300), r = svRead('svQRr', 'FR', 2, 80);
+      const err = svErrors([g, p, r]);
+      if (err) { out.innerHTML = err; return; }
+      if (g.st !== 'ok' || p.st !== 'ok' || r.st !== 'ok') { out.innerHTML = svBox('slate', 'Informe o Glasgow, a PAS e a FR para calcular o qSOFA.'); return; }
+      const c = [g.v < 15, p.v <= 100, r.v >= 22];
+      const score = c.filter(Boolean).length;
+      const pos = score >= 2;
+      const tone = pos ? 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30' : 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30';
+      const w = [];
+      w.push(svBox(pos ? 'rose' : 'slate', pos
+        ? '<strong>qSOFA ≥2:</strong> em paciente com infecção suspeita, identifica maior risco de desfecho ruim típico de sepse. Considere avaliar disfunção orgânica (SOFA) e iniciar o manejo adequado.'
+        : '<strong>qSOFA &lt;2:</strong> não exclui sepse. Se houver infecção suspeita e outros sinais de gravidade, avalie disfunção orgânica (SOFA).'));
+      w.push(svBox('slate', 'Uso: triagem fora da UTI. Dentro da UTI, o SOFA tem validade preditiva superior (AUROC 0,74 contra 0,66). O qSOFA não diagnostica sepse e não deve ser o único gatilho para tratamento.'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('qSOFA', `${score} / 3`, pos ? 'Positivo (≥2)' : 'Negativo (<2)', tone)}
+        ${svTotalCard('Critérios', `${c.filter(Boolean).length} de 3`, `Mentação alterada (Glasgow ${g.v}): ${c[0] ? 'sim' : 'não'} • PAS ${svF(p.v, 0)} mmHg (≤100): ${c[1] ? 'sim' : 'não'} • FR ${svF(r.v, 0)}/min (≥22): ${c[2] ? 'sim' : 'não'}`)}</div>` + w.join('');
+    }
+
+    // ---------- SOFA original ----------
+    function svSofaCalculate() {
+      const out = document.getElementById('svSResults');
+      const pao2 = svRead('svPao2', 'PaO2', 20, 700), fio2 = svFio2('svFio2'), plt = svRead('svPlt', 'Plaquetas', 0, 2000);
+      const bili = svBili('svBili', 'svBiliU'), cr = svCreat('svCr', 'svCrU'), gcs = svRead('svGcs', 'Glasgow', 3, 15, { int: true });
+      const base = svRead('svBase', 'SOFA basal', 0, 24, { int: true }), lact = svRead('svLact', 'Lactato', 0, 40);
+      const err = svErrors([pao2, fio2, plt, bili, cr, gcs, base, lact]);
+      if (err) { out.innerHTML = err; return; }
+      const vent = document.getElementById('svVent').value;
+      const cv = document.getElementById('svCv').value;
+      const rows = [], notes = [];
+      // Respiratório
+      if (pao2.st === 'ok' && fio2.st === 'ok') {
+        const pf = pao2.v / (fio2.v / 100);
+        let pts;
+        if (pf > 400) pts = 0; else if (pf >= 300) pts = 1; else if (pf >= 200) pts = 2;
+        else if (vent === 'sim') pts = pf >= 100 ? 3 : 4;
+        else { pts = 2; notes.push(vent === 'nao'
+          ? 'PaO2/FiO2 &lt;200 sem ventilação foi pontuado como 2 (convenção de calculadoras; a fonte primária deve ser conferida).'
+          : 'PaO2/FiO2 &lt;200 com ventilação não informada: pontuado como 2. Informe a ventilação mecânica para pontuar 3 ou 4.'); }
+        rows.push({ name: 'Respiratório', detail: `PaO2/FiO2 ${svF(pf, 0)} mmHg${pf < 200 ? (vent === 'sim' ? ' (ventilado)' : vent === 'nao' ? ' (sem ventilação)' : '') : ''}`, pts });
+      } else rows.push({ name: 'Respiratório', detail: 'PaO2 e FiO2 não informadas', pts: null });
+      // Coagulação
+      rows.push(plt.st === 'ok' ? { name: 'Coagulação', detail: `${svF(plt.v, 0)} ×10³/µL`, pts: plt.v > 150 ? 0 : plt.v >= 100 ? 1 : plt.v >= 50 ? 2 : plt.v >= 20 ? 3 : 4 } : { name: 'Coagulação', detail: 'não informada', pts: null });
+      // Hepático
+      rows.push(bili.st === 'ok' ? { name: 'Hepático', detail: `${svF(bili.v, 1)} mg/dL`, pts: bili.v < 1.2 ? 0 : bili.v < 2 ? 1 : bili.v < 6 ? 2 : bili.v < 12 ? 3 : 4 } : { name: 'Hepático', detail: 'não informada', pts: null });
+      // Cardiovascular
+      const cvTxt = { 0: 'Sem hipotensão', 1: 'PAM <70 mmHg', 2: 'Dopamina ≤5 ou dobutamina', 3: 'Dopamina >5, adrenalina ≤0,1 ou noradrenalina ≤0,1', 4: 'Dopamina >15, adrenalina >0,1 ou noradrenalina >0,1' };
+      rows.push(cv !== '' ? { name: 'Cardiovascular', detail: cvTxt[cv], pts: Number(cv) } : { name: 'Cardiovascular', detail: 'não informado', pts: null });
+      // Neurológico
+      rows.push(gcs.st === 'ok' ? { name: 'Neurológico', detail: `Glasgow ${gcs.v}`, pts: gcs.v === 15 ? 0 : gcs.v >= 13 ? 1 : gcs.v >= 10 ? 2 : gcs.v >= 6 ? 3 : 4 } : { name: 'Neurológico', detail: 'não informado', pts: null });
+      // Renal
+      rows.push(cr.st === 'ok' ? { name: 'Renal', detail: `${svF(cr.v, 2)} mg/dL`, pts: cr.v < 1.2 ? 0 : cr.v < 2 ? 1 : cr.v < 3.5 ? 2 : cr.v < 5 ? 3 : 4 } : { name: 'Renal', detail: 'não informada', pts: null });
+      const missing = rows.filter(r => r.pts === null).map(r => r.name);
+      if (missing.length === rows.length) { out.innerHTML = svBox('slate', 'Preencha as variáveis do SOFA (pior valor em 24 horas) para calcular.'); return; }
+      const total = rows.reduce((a, r) => a + (r.pts || 0), 0);
+      const w = [];
+      if (missing.length) w.push(svBox('amber', `<strong>Variáveis ausentes (pontuadas como 0):</strong> ${missing.join(', ')}. O total é um valor mínimo.`));
+      notes.forEach(n => w.push(svBox('slate', n)));
+      // Sepsis-3
+      const inf = document.getElementById('svInf').value, vaso = document.getElementById('svVaso').value, fl = document.getElementById('svFluid').value;
+      const b = base.st === 'ok' ? base.v : 0;
+      const delta = total - b;
+      let sepsis = false, sTxt;
+      if (delta >= 2) {
+        if (inf === 'sim') { sepsis = true; sTxt = `<strong>Critério de sepse (Sepsis-3) presente:</strong> infecção suspeita ou confirmada com aumento de ${delta} pontos no SOFA (≥2). Um SOFA ≥2 corresponde a mortalidade hospitalar de cerca de 10%.`; }
+        else if (inf === 'nao') sTxt = `Aumento de ${delta} pontos no SOFA (≥2), mas sem infecção suspeita: o critério de sepse não se aplica.`;
+        else sTxt = `Aumento de ${delta} pontos no SOFA (≥2). Informe se há infecção suspeita ou confirmada para aplicar o critério de sepse.`;
+      } else sTxt = `Aumento de ${delta} ponto(s) no SOFA (&lt;2): o critério de disfunção orgânica do Sepsis-3 não é preenchido.`;
+      w.push(svBox(sepsis ? 'rose' : 'slate', sTxt + (base.st === 'ok' ? '' : ' SOFA basal assumido como 0 (sem disfunção orgânica prévia conhecida).')));
+      let shockCard = '';
+      if (sepsis) {
+        if (vaso === '' || lact.st !== 'ok' || fl === '') {
+          w.push(svBox('slate', 'Choque séptico: informe vasopressor, lactato e ressuscitação volêmica (seção Sepsis-3) para avaliar.'));
+        } else if (vaso === 'sim' && lact.v > 2 && fl === 'sim') {
+          shockCard = 'shock';
+          w.push(svBox('rose', '<strong>Critérios de choque séptico presentes:</strong> sepse com vasopressor para manter PAM ≥65 mmHg e lactato &gt;2 mmol/L após ressuscitação volêmica adequada. A mortalidade hospitalar é &gt;40%.'));
+        } else {
+          const why = []; if (vaso !== 'sim') why.push('sem vasopressor'); if (!(lact.v > 2)) why.push(`lactato ${svF(lact.v, 1)} mmol/L (≤2)`); if (fl !== 'sim') why.push('ressuscitação volêmica não adequada');
+          w.push(svBox('slate', `Critérios de choque séptico não preenchidos (${why.join('; ')}).`));
+        }
+      }
+      const tone = total >= 10 ? 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30' : total >= 2 ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30' : '';
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${svTotalCard('SOFA total', `${total} / 24`, missing.length ? `Mínimo (${missing.length} ausente(s))` : 'Todas as variáveis informadas', tone)}
+          ${svTotalCard('Aumento sobre o basal', `${delta >= 0 ? '+' : ''}${delta}`, `Basal ${b}${base.st === 'ok' ? '' : ' (assumido)'} • critério: ≥2`)}
+          ${svTotalCard('Sepsis-3', shockCard ? 'Choque séptico' : sepsis ? 'Sepse' : '—', shockCard ? 'Critérios presentes' : sepsis ? 'Critérios presentes' : 'Critérios não preenchidos ou não avaliados')}
+        </div>` + svTable(rows) + w.join('');
+    }
+
+    // ---------- SOFA-2 ----------
+    function svS2Calculate() {
+      const out = document.getElementById('svS2Results');
+      const gcs = svRead('sv2Gcs', 'Glasgow', 3, 15, { int: true }), pao2 = svRead('sv2Pao2', 'PaO2', 20, 700), fio2 = svFio2('sv2Fio2');
+      const spo2 = svRead('sv2Spo2', 'SpO2', 50, 100), pam = svRead('sv2Pam', 'PAM', 20, 200);
+      const nor = svRead('sv2Nor', 'Noradrenalina', 0, 10), epi = svRead('sv2Epi', 'Adrenalina', 0, 10);
+      const bili = svBili('sv2Bili', 'sv2BiliU'), cr = svCreat('sv2Cr', 'sv2CrU'), plt = svRead('sv2Plt', 'Plaquetas', 0, 2000);
+      const err = svErrors([gcs, pao2, fio2, spo2, pam, nor, epi, bili, cr, plt]);
+      if (err) { out.innerHTML = err; return; }
+      const delir = document.getElementById('sv2Delir').value, supp = document.getElementById('sv2Supp').value;
+      const inf = document.getElementById('sv2Inf').value, uo = document.getElementById('sv2Uo').value, rrt = document.getElementById('sv2Rrt').value;
+      const rows = [], notes = [];
+      // Cérebro
+      if (gcs.st === 'ok' || delir !== '') {
+        let pts = 0; const det = [];
+        if (gcs.st === 'ok') { pts = gcs.v === 15 ? 0 : gcs.v >= 13 ? 1 : gcs.v >= 9 ? 2 : gcs.v >= 6 ? 3 : 4; det.push(`Glasgow ${gcs.v}`); }
+        if (delir === 'sim') { pts = Math.max(pts, 1); det.push('fármacos para delirium'); }
+        rows.push({ name: 'Cérebro', detail: det.join('; ') || 'sem fármacos para delirium', pts });
+      } else rows.push({ name: 'Cérebro', detail: 'não informado (sedado e GCS desconhecido: 0)', pts: null });
+      // Respiratório
+      {
+        let ratio = null, kind = '';
+        if (pao2.st === 'ok' && fio2.st === 'ok') { ratio = pao2.v / (fio2.v / 100); kind = 'PaO2/FiO2'; }
+        else if (spo2.st === 'ok' && fio2.st === 'ok') {
+          if (spo2.v < 98) { ratio = spo2.v / (fio2.v / 100); kind = 'SpO2/FiO2'; }
+          else notes.push('SpO2/FiO2 só é usada se a SpO2 for &lt;98%; informe a PaO2/FiO2.');
+        }
+        if (ratio === null) rows.push({ name: 'Respiratório', detail: 'não informado', pts: null });
+        else {
+          const pf = kind === 'PaO2/FiO2';
+          const c = pf ? { z: 300, a: 225, b: 150, c4: 75 } : { z: 300, a: 250, b: 200, c4: 120 };
+          const adv = supp === 'avancado' || supp === 'ecmo';
+          let pts;
+          if (ratio > c.z && pf) pts = 0; else if (!pf && ratio > c.z) pts = 0;
+          else if (ratio > c.a) pts = 1; else { pts = 2; if (ratio <= c.b && adv) pts = 3; if (ratio <= c.c4 && adv) pts = 4; }
+          if (ratio <= c.b && !adv) notes.push(supp === '' ? 'Suporte respiratório não informado: sem suporte avançado, a pontuação respiratória máxima é 2.' : 'Sem suporte ventilatório avançado, a pontuação respiratória máxima é 2.');
+          rows.push({ name: 'Respiratório', detail: `${kind} ${svF(ratio, 0)}${adv ? (supp === 'ecmo' ? ' (ECMO)' : ' (suporte avançado)') : ''}`, pts });
+        }
+      }
+      // Cardiovascular
+      {
+        let norBase = nor.st === 'ok' ? nor.v : 0; const salt = document.getElementById('sv2NorU').value === 'bit';
+        if (salt) norBase = norBase / 2;
+        const epiV = epi.st === 'ok' ? epi.v : 0, sum = norBase + epiV;
+        const hasVaso = sum > 0;
+        if (hasVaso && inf === 'sim') {
+          const pts = sum <= 0.2 ? 2 : sum <= 0.4 ? 3 : 4;
+          rows.push({ name: 'Cardiovascular', detail: `noradrenalina (base) ${svF(norBase, 3)} + adrenalina ${svF(epiV, 3)} = ${svF(sum, 3)} µg/kg/min`, pts });
+        } else if (hasVaso && inf === '') {
+          rows.push({ name: 'Cardiovascular', detail: 'vasopressor informado, mas sem confirmar infusão ≥1 h', pts: null });
+          notes.push('Vasopressor só conta se estiver em infusão contínua por pelo menos 1 hora: informe esse dado.');
+        } else if (pam.st === 'ok') {
+          rows.push({ name: 'Cardiovascular', detail: `PAM ${svF(pam.v, 0)} mmHg${hasVaso ? ' (vasopressor <1 h não conta)' : ' (sem vasopressor)'}`, pts: pam.v >= 70 ? 0 : 1 });
+        } else rows.push({ name: 'Cardiovascular', detail: 'não informado', pts: null });
+        if (salt && nor.st === 'ok') notes.push('Noradrenalina informada como bitartarato: convertida para base (1 mg de base = 2 mg de bitartarato monoidratado).');
+      }
+      // Fígado
+      rows.push(bili.st === 'ok' ? { name: 'Fígado', detail: `${svF(bili.v, 1)} mg/dL`, pts: bili.v <= 1.2 ? 0 : bili.v <= 3 ? 1 : bili.v <= 6 ? 2 : bili.v <= 12 ? 3 : 4 } : { name: 'Fígado', detail: 'não informada', pts: null });
+      // Rim
+      if (cr.st === 'ok' || uo !== '' || rrt !== '') {
+        let pts = 0; const det = [];
+        if (cr.st === 'ok') { pts = Math.max(pts, cr.v <= 1.2 ? 0 : cr.v <= 2 ? 1 : cr.v <= 3.5 ? 2 : 3); det.push(`${svF(cr.v, 2)} mg/dL`); }
+        if (uo === 'a') { pts = Math.max(pts, 1); det.push('diurese <0,5 mL/kg/h por 6–12 h'); }
+        if (uo === 'b') { pts = Math.max(pts, 2); det.push('diurese <0,5 mL/kg/h por ≥12 h'); }
+        if (uo === 'c') { pts = Math.max(pts, 3); det.push('diurese <0,3 mL/kg/h por ≥24 h'); }
+        if (uo === 'd') { pts = Math.max(pts, 3); det.push('anúria por ≥12 h'); }
+        if (rrt === 'sim') { pts = 4; det.push('TRS ou critérios'); }
+        rows.push({ name: 'Rim', detail: det.join('; ') || 'sem alteração informada', pts });
+      } else rows.push({ name: 'Rim', detail: 'não informado', pts: null });
+      // Hemostasia
+      rows.push(plt.st === 'ok' ? { name: 'Hemostasia', detail: `${svF(plt.v, 0)} ×10³/µL`, pts: plt.v > 150 ? 0 : plt.v > 100 ? 1 : plt.v > 80 ? 2 : plt.v > 50 ? 3 : 4 } : { name: 'Hemostasia', detail: 'não informada', pts: null });
+      const missing = rows.filter(r => r.pts === null).map(r => r.name);
+      if (missing.length === rows.length) { out.innerHTML = svBox('slate', 'Preencha as variáveis do SOFA-2 para calcular.'); return; }
+      const total = rows.reduce((a, r) => a + (r.pts || 0), 0);
+      const w = [];
+      if (missing.length) w.push(svBox('amber', `<strong>Variáveis ausentes (pontuadas como 0, regra do dia 1):</strong> ${missing.join(', ')}. Nos dias seguintes, use a última observação disponível. O total é um valor mínimo.`));
+      notes.forEach(n => w.push(svBox('slate', n)));
+      w.push(svBox('amber', '<strong>SOFA-2 ≠ SOFA original.</strong> Ainda precisa de validação externa e não substitui o SOFA original nas diretrizes atuais; o critério de sepse do Sepsis-3 usa o SOFA original. Dopamina, vasopressina e suporte circulatório mecânico não estão neste módulo.'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('SOFA-2 total', `${total} / 24`, missing.length ? `Mínimo (${missing.length} ausente(s))` : 'Todas as variáveis informadas')}
+        ${svTotalCard('Versão', 'SOFA-2 (2025)', 'Módulo separado do SOFA original')}</div>` + svTable(rows) + w.join('');
+    }
+
+    function svAll() { svQCalculate(); svSofaCalculate(); svS2Calculate(); }
+    function svClear() {
+      ['svQGcs', 'svQPas', 'svQRr', 'svPao2', 'svFio2', 'svPlt', 'svBili', 'svCr', 'svGcs', 'svBase', 'svLact',
+       'sv2Gcs', 'sv2Pao2', 'sv2Fio2', 'sv2Spo2', 'sv2Pam', 'sv2Nor', 'sv2Epi', 'sv2Bili', 'sv2Cr', 'sv2Plt'].forEach(id => { document.getElementById(id).value = ''; });
+      ['svVent', 'svCv', 'svInf', 'svVaso', 'svFluid', 'sv2Delir', 'sv2Supp', 'sv2Inf', 'sv2Uo', 'sv2Rrt'].forEach(id => { document.getElementById(id).value = ''; });
+      ['svBiliU', 'svCrU', 'sv2BiliU', 'sv2CrU'].forEach(id => { document.getElementById(id).value = 'mg'; });
+      document.getElementById('sv2NorU').value = 'base';
+      svSetTab('q');
+      svAll();
+    }
+    function initSeverity() {
+      const inputs = document.querySelectorAll('#route-severity input, #route-severity select');
+      inputs.forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', svAll));
+      document.getElementById('svTabQ').addEventListener('click', () => svSetTab('q'));
+      document.getElementById('svTabS').addEventListener('click', () => svSetTab('s'));
+      document.getElementById('svTabS2').addEventListener('click', () => svSetTab('s2'));
+      document.getElementById('svClearBtn').addEventListener('click', () => clearFields('severity'));
+      document.getElementById('svFavBtn').addEventListener('click', () => toggleFavModule('severity', 'de gravidade e prognóstico'));
+      svAll();
+    }
+
+
+    // ---------- APACHE II e SAPS 3 ----------
+    function psSetTab(tab) {
+      [['a', 'psPanelA', 'psTabA'], ['s', 'psPanelS', 'psTabS']].forEach(([k, panel, btn]) => {
+        document.getElementById(panel).classList.toggle('hidden', k !== tab);
+        document.getElementById(btn).classList.toggle('active', k === tab);
+      });
+    }
+    function psRead(id, label, min, max, dec, opts = {}) {
+      const raw = document.getElementById(id).value.trim();
+      if (raw === '') return { st: 'empty', label };
+      const v = PtBr.parse(raw);
+      if (v === null) return { st: 'err', label, msg: `${label}: valor inválido.` };
+      if (opts.int && !Number.isInteger(v)) return { st: 'err', label, msg: `${label}: use número inteiro.` };
+      if (v < min || v > max) return { st: 'err', label, msg: `${label}: fora do intervalo plausível (${PtBr.fmt(min, dec)} a ${PtBr.fmt(max, dec)}).` };
+      return { st: 'ok', label, v };
+    }
+    function psUnit(id, uid, label, maxMg, factor) { // devolve em mg/dL
+      const u = document.getElementById(uid).value === 'umol';
+      const r = psRead(id, label, 0, u ? Math.round(maxMg * factor) : maxMg, 0);
+      if (r.st === 'ok' && u) r.v = Math.round(r.v / factor * 1e6) / 1e6;
+      return r;
+    }
+    function psPick(arr, v) { for (const [lim, pts] of arr) if (v >= lim) return pts; return 0; }
+    function psSelv(id, label) { // lista: '' = ausente
+      const x = document.getElementById(id).value;
+      return x === '' ? { st: 'empty', label } : { st: 'ok', label, v: Number(x) };
+    }
+    function psChk(id) { return document.getElementById(id).checked; }
+    function psTable(rows) {
+      return `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Variável</th><th class="py-1.5 pr-3">Valor usado</th><th class="py-1.5 text-right">Pontos</th></tr></thead><tbody>` +
+        rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${r.name}</td><td class="py-1.5 pr-3">${r.detail}</td><td class="py-1.5 text-right font-extrabold">${r.pts === null ? '<span class="text-rose-700 dark:text-rose-300">falta</span>' : r.pts}</td></tr>`).join('') + '</tbody></table></div>';
+    }
+    const NEG = -Infinity;
+    const AP_T = {
+      temp: [[41, 4], [39, 3], [38.5, 1], [36, 0], [34, 1], [32, 2], [30, 3], [NEG, 4]],
+      map: [[160, 4], [130, 3], [110, 2], [70, 0], [50, 2], [NEG, 4]],
+      hr: [[180, 4], [140, 3], [110, 2], [70, 0], [55, 2], [40, 3], [NEG, 4]],
+      rr: [[50, 4], [35, 3], [25, 1], [12, 0], [10, 1], [6, 2], [NEG, 4]],
+      aado2: [[500, 4], [350, 3], [200, 2], [NEG, 0]],
+      ph: [[7.7, 4], [7.6, 3], [7.5, 1], [7.33, 0], [7.25, 2], [7.15, 3], [NEG, 4]],
+      hco3: [[52, 4], [41, 3], [32, 1], [22, 0], [18, 2], [15, 3], [NEG, 4]],
+      na: [[180, 4], [160, 3], [155, 2], [150, 1], [130, 0], [120, 2], [111, 3], [NEG, 4]],
+      k: [[7, 4], [6, 3], [5.5, 1], [3.5, 0], [3, 1], [2.5, 2], [NEG, 4]],
+      cr: [[3.5, 4], [2, 3], [1.5, 2], [0.6, 0], [NEG, 2]],
+      hct: [[60, 4], [50, 2], [46, 1], [30, 0], [20, 2], [NEG, 4]],
+      wbc: [[40, 4], [20, 2], [15, 1], [3, 0], [1, 2], [NEG, 4]]
+    };
+    function apPao2Pts(v) { return v > 70 ? 0 : v > 60 ? 1 : v >= 55 ? 3 : 4; }
+    function apAgePts(a) { return a <= 44 ? 0 : a <= 54 ? 2 : a <= 64 ? 3 : a <= 74 ? 5 : 6; }
+    function apCalculate() {
+      const out = document.getElementById('apResults');
+      const R = {
+        temp: psRead('apTemp', 'Temperatura', 25, 45, 0), map: psRead('apMap', 'PAM', 10, 300, 0),
+        hr: psRead('apHr', 'FC', 10, 300, 0), rr: psRead('apRr', 'FR', 2, 100, 0),
+        fio2: psRead('apFio2', 'FiO2 (%)', 21, 100, 0), pao2: psRead('apPao2', 'PaO2', 10, 700, 0),
+        aado2: psRead('apAado2', 'Gradiente A-a', 0, 700, 0),
+        ph: psRead('apPh', 'pH arterial', 6.5, 8, 1), hco3: psRead('apHco3', 'Bicarbonato', 2, 70, 0),
+        na: psRead('apNa', 'Sódio', 80, 200, 0), k: psRead('apK', 'Potássio', 1, 12, 0),
+        cr: psUnit('apCr', 'apCrU', 'Creatinina', 20, 88.4),
+        hct: psRead('apHct', 'Hematócrito', 5, 80, 0), wbc: psRead('apWbc', 'Leucócitos', 0, 500, 0),
+        age: psRead('apAge', 'Idade', 0, 120, 0, { int: true }),
+        gcs: psSelv('apGcs', 'Glasgow'), chr: psSelv('apChr', 'Saúde crônica')
+      };
+      const errs = Object.values(R).filter(r => r.st === 'err');
+      if (errs.length) { out.innerHTML = svBox('rose', errs.map(e => e.msg).join('<br>')); return; }
+      if (Object.values(R).every(r => r.st === 'empty') && !psChk('apArf')) {
+        out.innerHTML = svBox('slate', 'Informe as variáveis para calcular o APACHE II.'); return;
+      }
+      const rows = [], missing = [];
+      const add = (name, r, table, unit, dec) => {
+        if (r.st !== 'ok') { missing.push(name); rows.push({ name, detail: '—', pts: null }); return 0; }
+        const pts = psPick(table, r.v);
+        rows.push({ name, detail: `${PtBr.fmt(r.v, dec)} ${unit}`, pts }); return pts;
+      };
+      let aps = 0;
+      aps += add('Temperatura', R.temp, AP_T.temp, '°C', 1);
+      aps += add('Pressão arterial média', R.map, AP_T.map, 'mmHg', 0);
+      aps += add('Frequência cardíaca', R.hr, AP_T.hr, 'bpm', 0);
+      aps += add('Frequência respiratória', R.rr, AP_T.rr, 'irpm', 0);
+      // oxigenação
+      let oxName = 'Oxigenação';
+      if (R.fio2.st !== 'ok') { missing.push('FiO2 (define se a oxigenação usa PaO2 ou gradiente A-a)'); rows.push({ name: oxName, detail: '—', pts: null }); }
+      else if (R.fio2.v >= 50) {
+        if (R.aado2.st !== 'ok') { missing.push('Gradiente A-a (FiO2 ≥50%)'); rows.push({ name: 'Oxigenação (gradiente A-a)', detail: `FiO2 ${PtBr.fmt(R.fio2.v, 0)}%`, pts: null }); }
+        else { const p = psPick(AP_T.aado2, R.aado2.v); aps += p; rows.push({ name: 'Oxigenação (gradiente A-a)', detail: `FiO2 ${PtBr.fmt(R.fio2.v, 0)}%; A-a ${PtBr.fmt(R.aado2.v, 0)} mmHg`, pts: p }); }
+      } else {
+        if (R.pao2.st !== 'ok') { missing.push('PaO2 (FiO2 <50%)'); rows.push({ name: 'Oxigenação (PaO2)', detail: `FiO2 ${PtBr.fmt(R.fio2.v, 0)}%`, pts: null }); }
+        else { const p = apPao2Pts(R.pao2.v); aps += p; rows.push({ name: 'Oxigenação (PaO2)', detail: `FiO2 ${PtBr.fmt(R.fio2.v, 0)}%; PaO2 ${PtBr.fmt(R.pao2.v, 0)} mmHg`, pts: p }); }
+      }
+      // pH ou bicarbonato (opcional, só sem gasometria arterial)
+      if (R.ph.st === 'ok') aps += add('pH arterial', R.ph, AP_T.ph, '', 2);
+      else if (R.hco3.st === 'ok') aps += add('Bicarbonato venoso (sem gasometria arterial)', R.hco3, AP_T.hco3, 'mmol/L', 0);
+      else { missing.push('pH arterial (ou bicarbonato venoso, se não houver gasometria arterial)'); rows.push({ name: 'pH arterial', detail: '—', pts: null }); }
+      aps += add('Sódio', R.na, AP_T.na, 'mmol/L', 0);
+      aps += add('Potássio', R.k, AP_T.k, 'mmol/L', 1);
+      // creatinina (dobra na IRA)
+      const arf = psChk('apArf');
+      if (R.cr.st !== 'ok') { missing.push('Creatinina'); rows.push({ name: 'Creatinina', detail: '—', pts: null }); }
+      else { const base = psPick(AP_T.cr, R.cr.v), p = arf ? base * 2 : base; aps += p; rows.push({ name: 'Creatinina' + (arf ? ' (dobrada: IRA)' : ''), detail: `${PtBr.fmt(R.cr.v, 2)} mg/dL`, pts: p }); }
+      aps += add('Hematócrito', R.hct, AP_T.hct, '%', 1);
+      aps += add('Leucócitos', R.wbc, AP_T.wbc, '×10³/µL', 1);
+      if (R.gcs.st !== 'ok') { missing.push('Glasgow'); rows.push({ name: 'Glasgow (15 − GCS)', detail: '—', pts: null }); }
+      else { const p = 15 - R.gcs.v; aps += p; rows.push({ name: 'Glasgow (15 − GCS)', detail: `GCS ${R.gcs.v}`, pts: p }); }
+      let agePts = 0, chrPts = 0;
+      if (R.age.st !== 'ok') { missing.push('Idade'); rows.push({ name: 'Idade', detail: '—', pts: null }); }
+      else { agePts = apAgePts(R.age.v); rows.push({ name: 'Idade', detail: `${R.age.v} anos`, pts: agePts }); }
+      if (R.chr.st !== 'ok') { missing.push('Saúde crônica (insuficiência orgânica grave ou imunocomprometimento prévios)'); rows.push({ name: 'Saúde crônica', detail: '—', pts: null }); }
+      else { chrPts = R.chr.v; rows.push({ name: 'Saúde crônica', detail: chrPts === 0 ? 'sem' : chrPts === 2 ? 'pós-operatório eletivo' : 'não cirúrgico ou emergência', pts: chrPts }); }
+      const total = aps + agePts + chrPts;
+      const parts = `fisiologia aguda ${aps} + idade ${agePts} + saúde crônica ${chrPts}`;
+      const w = [];
+      if (missing.length) {
+        w.push(svBox('amber', `<strong>Escore parcial, incompleto.</strong> Faltam: ${missing.join('; ')}. O valor mostrado soma só o que foi informado e <strong>não equivale a variáveis normais</strong>; o valor final pode ser maior. A faixa de gravidade não é exibida.`));
+        out.innerHTML = svTotalCard('APACHE II (parcial)', `≥ ${total} (incompleto)`, parts, 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30') + w.join('') + psTable(rows);
+        return;
+      }
+      const band = total < 16 ? 'Gravidade baixa (<16)' : total <= 25 ? 'Gravidade moderada (16 a 25)' : total <= 30 ? 'Gravidade grave (26 a 30)' : 'Gravidade muito grave (>30)';
+      const tone = total < 16 ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30' : total <= 25 ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30' : 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30';
+      w.push(svBox('slate', 'As faixas de gravidade vêm de estudos posteriores, não do artigo original (Knaus 1985), que relaciona o aumento do escore ao aumento do risco de morte hospitalar. A mortalidade prevista exige o peso da categoria diagnóstica, que não consta da tabela usada: por isso o app mostra apenas o escore.'));
+      if (R.ph.st !== 'ok') w.push(svBox('amber', 'Bicarbonato venoso usado no lugar do pH arterial, por falta de gasometria arterial (variável opcional da tabela).'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('APACHE II', `${total} / 71`, parts, tone)}${svTotalCard('Faixa indicativa', band, 'Uso para estratificação, não para decisão individual')}</div>` + w.join('') + psTable(rows);
+    }
+
+    const S3_EQ = {
+      gen: { n: 'Geral', C: -32.6659, B: 20.5958, A: 7.3068 },
+      csa: { n: 'América Central e do Sul', C: -64.5990, B: 71.0599, A: 13.2322 },
+      aus: { n: 'Australásia', C: -22.5717, B: 1, A: 5.3163 },
+      cwe: { n: 'Europa Central e Ocidental', C: -36.0877, B: 22.2655, A: 7.9867 },
+      eeu: { n: 'Europa Oriental', C: -60.1771, B: 51.4043, A: 12.6847 },
+      neu: { n: 'Europa Setentrional', C: -26.9065, B: 5.5077, A: 6.2746 },
+      seu: { n: 'Europa Meridional e Mediterrâneo', C: -23.8501, B: 5.5708, A: 5.5709 },
+      nam: { n: 'América do Norte', C: -18.8839, B: 1, A: 4.3979 }
+    };
+    function s3Prob(score, key) {
+      const e = S3_EQ[key];
+      const logit = e.C + e.A * Math.log(score + e.B);
+      return 1 / (1 + Math.exp(-logit));
+    }
+    function s3Calculate() {
+      const out = document.getElementById('s3Results');
+      const R = {
+        age: psRead('s3Age', 'Idade', 0, 120, 0, { int: true }), los: psRead('s3Los', 'Dias antes da UTI', 0, 3650, 0),
+        loc: psSelv('s3Loc', 'Local antes da UTI'), plan: psSelv('s3Plan', 'Tipo de admissão'), surg: psSelv('s3Surg', 'Status cirúrgico'),
+        site: psSelv('s3Site', 'Local da cirurgia'), gcs: psSelv('s3Gcs', 'Glasgow'),
+        bili: psUnit('s3Bili', 's3BiliU', 'Bilirrubina', 50, 17.1), temp: psRead('s3Temp', 'Temperatura', 25, 45, 0),
+        cr: psUnit('s3Cr', 's3CrU', 'Creatinina', 20, 88.4), hr: psRead('s3Hr', 'FC', 10, 300, 0),
+        wbc: psRead('s3Wbc', 'Leucócitos', 0, 500, 0), ph: psRead('s3Ph', 'pH', 6.5, 8, 1), plt: psRead('s3Plt', 'Plaquetas', 0, 2000, 0),
+        sbp: psRead('s3Sbp', 'PAS', 10, 350, 0), mv: psSelv('s3Mv', 'Ventilação mecânica'),
+        pao2: psRead('s3Pao2', 'PaO2', 10, 700, 0), fio2: psRead('s3Fio2', 'FiO2 (%)', 21, 100, 0)
+      };
+      const errs = Object.values(R).filter(r => r.st === 'err');
+      if (errs.length) { out.innerHTML = svBox('rose', errs.map(e => e.msg).join('<br>')); return; }
+      const anyChk = ['s3Ctx','s3Ca','s3Haem','s3Hf','s3Cirr','s3Aids','s3Vaso','s3Rhythm','s3HypoH','s3HypoN','s3Septic','s3Anaph','s3Liver','s3Pancr','s3Abdo','s3DigO','s3Mass','s3Focal','s3Seiz','s3Coma','s3InfNos','s3InfResp'].some(psChk);
+      if (Object.values(R).every(r => r.st === 'empty') && !anyChk) { out.innerHTML = svBox('slate', 'Informe as variáveis para calcular o SAPS 3.'); return; }
+      const rows = [{ name: 'Admissão na UTI', detail: 'base', pts: 16 }], missing = [];
+      let total = 16;
+      const put = (name, r, fn, detail) => {
+        if (r.st !== 'ok') { missing.push(name); rows.push({ name, detail: '—', pts: null }); return; }
+        const p = fn(r.v); total += p; rows.push({ name, detail: detail(r.v), pts: p });
+      };
+      put('Idade', R.age, a => a >= 80 ? 18 : a >= 75 ? 15 : a >= 70 ? 13 : a >= 60 ? 9 : a >= 40 ? 5 : 0, v => `${v} anos`);
+      put('Dias no hospital antes da UTI', R.los, d => d >= 28 ? 7 : d >= 14 ? 6 : 0, v => `${PtBr.fmt(v, 1)} dias`);
+      put('Local antes da UTI', R.loc, v => v, v => ({ 0: 'centro cirúrgico', 5: 'pronto-socorro', 7: 'outra UTI, intermediária ou recuperação', 8: 'enfermaria ou outro' })[v]);
+      // comorbidades
+      const cm = [['s3Ctx', 'Terapia oncológica', 3], ['s3Ca', 'Câncer metastático', 11], ['s3Haem', 'Câncer hematológico', 6], ['s3Hf', 'IC crônica NYHA IV', 6], ['s3Cirr', 'Cirrose', 8], ['s3Aids', 'AIDS', 8], ['s3Vaso', 'Drogas vasoativas antes da UTI', 3]];
+      cm.forEach(([id, n, p]) => { if (psChk(id)) { total += p; rows.push({ name: n, detail: 'presente', pts: p }); } });
+      put('Tipo de admissão', R.plan, v => v, v => v === 3 ? 'não planejada' : 'planejada');
+      // motivos
+      const rhythm = psChk('s3Rhythm'), seiz = psChk('s3Seiz');
+      if (rhythm && seiz) { total += -4; rows.push({ name: 'Distúrbio do ritmo e convulsões juntos', detail: 'só o pior valor (−4) é pontuado', pts: -4 }); }
+      else { if (rhythm) { total -= 5; rows.push({ name: 'Distúrbio do ritmo', detail: 'motivo da admissão', pts: -5 }); } if (seiz) { total -= 4; rows.push({ name: 'Convulsões', detail: 'motivo da admissão', pts: -4 }); } }
+      [['s3HypoH', 'Choque hipovolêmico hemorrágico', 3], ['s3HypoN', 'Choque hipovolêmico não hemorrágico', 3]].forEach(([id, n, p]) => { if (psChk(id)) { total += p; rows.push({ name: n, detail: 'motivo da admissão', pts: p }); } });
+      if (psChk('s3Septic') || psChk('s3Anaph')) { total += 5; rows.push({ name: 'Choque séptico, anafilático, misto ou indefinido', detail: psChk('s3Septic') && psChk('s3Anaph') ? 'ambos marcados: contado uma vez' : 'motivo da admissão', pts: 5 }); }
+      [['s3Liver', 'Insuficiência hepática', 6], ['s3Pancr', 'Pancreatite grave', 9], ['s3Abdo', 'Abdome agudo', 3], ['s3DigO', 'Outro motivo digestivo', 3], ['s3Mass', 'Efeito de massa intracraniana', 10], ['s3Focal', 'Déficit neurológico focal', 7], ['s3Coma', 'Coma, estupor, agitação, confusão ou delirium', 4]].forEach(([id, n, p]) => { if (psChk(id)) { total += p; rows.push({ name: n, detail: 'motivo da admissão', pts: p }); } });
+      // cirurgia
+      put('Status cirúrgico', R.surg, v => v, v => v === 0 ? 'cirurgia eletiva' : v === 6 ? 'cirurgia de urgência' : 'sem cirurgia');
+      if (R.surg.st === 'ok' && R.surg.v !== 5) put('Local anatômico da cirurgia', R.site, v => v, v => ({ 0: 'outros', '-11': 'transplante', '-8': 'trauma', '-6': 'revascularização sem troca valvar', 5: 'neurocirurgia: AVC' })[v]);
+      [['s3InfNos', 'Infecção nosocomial', 4], ['s3InfResp', 'Infecção respiratória', 5]].forEach(([id, n, p]) => { if (psChk(id)) { total += p; rows.push({ name: n, detail: 'presente', pts: p }); } });
+      // caixa III
+      put('Glasgow estimado', R.gcs, g => g <= 4 ? 15 : g === 5 ? 10 : g === 6 ? 7 : g <= 12 ? 2 : 0, v => `GCS ${v}`);
+      put('Bilirrubina total', R.bili, b => b >= 6 ? 5 : b >= 2 ? 4 : 0, v => `${PtBr.fmt(v, 1)} mg/dL`);
+      put('Temperatura', R.temp, t => t < 35 ? 7 : 0, v => `${PtBr.fmt(v, 1)} °C`);
+      put('Creatinina', R.cr, c => c >= 3.5 ? 8 : c >= 2 ? 7 : c >= 1.2 ? 2 : 0, v => `${PtBr.fmt(v, 2)} mg/dL`);
+      put('Frequência cardíaca', R.hr, h => h >= 160 ? 7 : h >= 120 ? 5 : 0, v => `${PtBr.fmt(v, 0)} bpm`);
+      put('Leucócitos', R.wbc, l => l >= 15 ? 2 : 0, v => `${PtBr.fmt(v, 1)} ×10³/µL`);
+      put('pH', R.ph, p => p <= 7.25 ? 3 : 0, v => PtBr.fmt(v, 2));
+      put('Plaquetas', R.plt, p => p < 20 ? 13 : p < 50 ? 8 : p < 100 ? 5 : 0, v => `${PtBr.fmt(v, 0)} ×10³/µL`);
+      put('Pressão arterial sistólica', R.sbp, p => p < 40 ? 11 : p < 70 ? 8 : p < 120 ? 3 : 0, v => `${PtBr.fmt(v, 0)} mmHg`);
+      // oxigenação
+      if (R.mv.st !== 'ok') { missing.push('Ventilação mecânica'); rows.push({ name: 'Oxigenação', detail: '—', pts: null }); }
+      else if (R.mv.v === 1) {
+        if (R.pao2.st !== 'ok' || R.fio2.st !== 'ok') { missing.push('PaO2 e FiO2 (em ventilação mecânica)'); rows.push({ name: 'Oxigenação (PaO2/FiO2)', detail: '—', pts: null }); }
+        else { const pf = R.pao2.v / (R.fio2.v / 100), p = pf < 100 ? 11 : 7; total += p; rows.push({ name: 'Oxigenação (PaO2/FiO2, ventilação mecânica)', detail: `${PtBr.fmt(pf, 0)} mmHg`, pts: p }); }
+      } else {
+        if (R.pao2.st !== 'ok') { missing.push('PaO2'); rows.push({ name: 'Oxigenação (PaO2)', detail: '—', pts: null }); }
+        else { const p = R.pao2.v < 60 ? 5 : 0; total += p; rows.push({ name: 'Oxigenação (PaO2, sem ventilação mecânica)', detail: `${PtBr.fmt(R.pao2.v, 0)} mmHg`, pts: p }); }
+      }
+      const w = [];
+      const key = document.getElementById('s3Eq').value;
+      if (missing.length) {
+        w.push(svBox('amber', `<strong>Escore parcial, incompleto.</strong> Faltam: ${missing.join('; ')}. O valor mostrado soma só o que foi informado e <strong>não equivale a variáveis normais</strong>; a probabilidade de morte não é calculada.`));
+        out.innerHTML = svTotalCard('SAPS 3 (parcial)', `≥ ${total} (incompleto)`, 'inclui os 16 pontos de base', 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30') + w.join('') + psTable(rows);
+        return;
+      }
+      let probCard;
+      if (!key) probCard = svTotalCard('Mortalidade hospitalar prevista', 'Escolha a equação', 'Selecione a equação acima para calcular a probabilidade.');
+      else probCard = svTotalCard('Mortalidade hospitalar prevista', `${PtBr.fmt(s3Prob(total, key) * 100, 1)}%`, `Equação: ${S3_EQ[key].n}. Estimativa populacional, não individual.`);
+      w.push(svBox('slate', 'A probabilidade usa logit = C + A × ln(escore + B), com o escore já incluindo os 16 pontos de base. A calibração varia entre populações e serviços: revisões de estudos de validação encontraram calibração frequentemente insatisfatória, com boa discriminação (refs. 4 e 5). Em validação brasileira de 2017 (48.816 pacientes), a equação geral ficou bem calibrada e a da América Central e do Sul superestimou a mortalidade (ref. 6). A equação regional não é automaticamente a melhor para o seu serviço; sem recalibração local, use a probabilidade com cautela.'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('SAPS 3', `${total} pontos`, 'inclui os 16 pontos de base', 'border-slate-300 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-950/60')}${probCard}</div>` + w.join('') + psTable(rows);
+    }
+    function psAll() { apCalculate(); s3Calculate(); }
+    function psClear() {
+      document.querySelectorAll('#route-prognosis input[type="text"]').forEach(el => { el.value = ''; });
+      document.querySelectorAll('#route-prognosis input[type="checkbox"]').forEach(el => { el.checked = false; });
+      document.querySelectorAll('#route-prognosis select').forEach(el => { el.value = ''; });
+      ['apCrU', 's3BiliU', 's3CrU'].forEach(id => { document.getElementById(id).value = 'mg'; });
+      psSetTab('a');
+      psAll();
+    }
+    function initPrognosis() {
+      document.querySelectorAll('#route-prognosis input, #route-prognosis select').forEach(el => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', psAll));
+      document.getElementById('psTabA').addEventListener('click', () => psSetTab('a'));
+      document.getElementById('psTabS').addEventListener('click', () => psSetTab('s'));
+      document.getElementById('psClearBtn').addEventListener('click', () => clearFields('prognosis'));
+      document.getElementById('psFavBtn').addEventListener('click', () => toggleFavModule('prognosis', 'de APACHE II e SAPS 3'));
+      psAll();
+    }
+
+
+    // ---------- CAM-ICU ----------
+    // lógica trivalente: true, false ou null (não informado)
+    function cmAnd(...x) { if (x.includes(false)) return false; return x.includes(null) ? null : true; }
+    function cmOr(...x) { if (x.includes(true)) return true; return x.includes(null) ? null : false; }
+    function cmCalculate() {
+      const out = document.getElementById('cmResults');
+      const rassV = document.getElementById('cmRass').value;
+      const letRaw = psRead('cmLet', 'Erros no teste das letras', 0, 10, 0, { int: true });
+      if (letRaw.st === 'err') { out.innerHTML = svBox('rose', letRaw.msg); return; }
+      const f1v = document.getElementById('cmF1').value, qv = document.getElementById('cmQ').value, cv = document.getElementById('cmCmd').value;
+      if (rassV === '' && f1v === '' && letRaw.st === 'empty' && qv === '' && cv === '') {
+        out.innerHTML = svBox('slate', 'Informe o RASS (etapa 0) e as características para obter o resultado do CAM-ICU.'); return;
+      }
+      if (rassV === '') { out.innerHTML = svBox('amber', 'Informe o RASS: ele define se o paciente é avaliável (etapa 0) e fornece a característica 3.'); return; }
+      const rass = Number(rassV);
+      const rassLbl = (rass > 0 ? '+' : rass < 0 ? '−' : '') + Math.abs(rass);
+      if (rass < -3) {
+        out.innerHTML = svTotalCard('CAM-ICU', 'Não avaliável', `RASS ${rassLbl}: sedação profunda ou não despertável. Não é resultado negativo. Repita a avaliação quando o RASS for ≥ −3.`, 'border-slate-400 bg-slate-100 dark:border-slate-600 dark:bg-slate-800/60') +
+          svBox('slate', 'A etapa 0 exige RASS ≥ −3. Abaixo disso o paciente está sedado demais para a avaliação.'); return;
+      }
+      const f1 = f1v === '' ? null : f1v === '1';
+      const f2 = letRaw.st !== 'ok' ? null : letRaw.v > 2;
+      const f3 = rass !== 0;
+      const q = qv === '' ? null : Number(qv), c = cv === '' ? null : Number(cv);
+      let f4 = null;
+      if (q !== null && q >= 2) f4 = true;
+      else if (q !== null && c !== null) f4 = (q + c) > 1;
+      const res = cmAnd(f1, f2, cmOr(f3, f4));
+      const fmt = v => v === null ? '<span class="text-rose-700 dark:text-rose-300">não informado</span>' : v ? 'presente' : 'ausente';
+      const rows = [
+        ['1. Início agudo ou curso flutuante', fmt(f1)],
+        ['2. Inatenção', f2 === null ? fmt(null) : `${fmt(f2)} (${letRaw.v} erro${letRaw.v === 1 ? '' : 's'} nas letras; limite: mais de 2)`],
+        ['3. Nível de consciência alterado', `${fmt(f3)} (RASS ${rassLbl})`],
+        ['4. Pensamento desorganizado', f4 === null ? fmt(null) : `${fmt(f4)} (${q !== null && c !== null ? (q + c) + ' erros entre 5 itens' : q + ' erros nas perguntas'}; limite: mais de 1)`]
+      ];
+      const tbl = `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Característica</th><th class="py-1.5">Resultado</th></tr></thead><tbody>` +
+        rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${r[0]}</td><td class="py-1.5">${r[1]}</td></tr>`).join('') + '</tbody></table></div>';
+      let card, notes = [];
+      if (res === true) {
+        card = svTotalCard('CAM-ICU', 'POSITIVO', 'Características 1 e 2 presentes, mais a 3 ou a 4. Triagem positiva para delirium.', 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30');
+        notes.push(svBox('slate', 'É uma triagem, não um diagnóstico isolado: correlacione com a avaliação clínica. Em pacientes com déficit neurológico grave a acurácia é menor (ref. 7).'));
+      } else if (res === false) {
+        card = svTotalCard('CAM-ICU', 'NEGATIVO', 'Falta ao menos um critério necessário (1, 2, ou 3 e 4 juntos).', 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30');
+        notes.push(svBox('amber', '<strong>Um resultado negativo não exclui delirium.</strong> O teste é mais útil para excluir do que para detectar, pode perder casos incidentes e o subtipo hipoativo é o mais subdiagnosticado. Repita a triagem, idealmente a cada turno (refs. 4 e 5).'));
+      } else {
+        const need = [];
+        if (f1 === null) need.push('característica 1');
+        if (f2 === null) need.push('característica 2 (letras)');
+        if (!f3 && f4 === null) need.push('característica 4 (perguntas e comando)');
+        card = svTotalCard('CAM-ICU', 'Incompleto', `Ainda falta informar: ${need.join('; ')}. O app não assume ausência de característica não informada.`, 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30');
+      }
+      out.innerHTML = card + notes.join('') + tbl;
+    }
+    function cmClear() {
+      ['cmRass', 'cmF1', 'cmQ', 'cmCmd'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('cmLet').value = '';
+      cmCalculate();
+    }
+    function initCamIcu() {
+      document.getElementById('cmRass').innerHTML = '<option value="">Selecione…</option>' +
+        NC_RASS.map(([v, d]) => `<option value="${v}">${v > 0 ? '+' + v : (v < 0 ? '−' + Math.abs(v) : '0')} · ${d}</option>`).join('');
+      document.querySelectorAll('#route-camicu input, #route-camicu select').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', cmCalculate));
+      document.getElementById('cmClearBtn').addEventListener('click', () => clearFields('camicu'));
+      document.getElementById('cmFavBtn').addEventListener('click', () => toggleFavModule('camicu', 'CAM-ICU'));
+      cmCalculate();
+    }
+
+
+    // ---------- CHA2DS2-VASc ----------
+    const CV_OLESEN11 = { 0: '0,78', 1: '2,01' };            // Olesen 2011 (BMJ), TE/100 pessoas-ano, 1 ano
+    const CV_OLESEN12 = { 0: '0,84', 1: '1,79', 2: '3,67', 3: '5,75', 4: '8,18' }; // Olesen 2012, subgrupo CHADS2 0-1
+    function cvCalculate() {
+      const out = document.getElementById('cvResults');
+      const age = psRead('cvAge', 'Idade', 18, 120, 0, { int: true });
+      if (age.st === 'err') { out.innerHTML = svBox('rose', age.msg); return; }
+      const sex = document.getElementById('cvSex').value;
+      const ids = ['cvChf', 'cvHtn', 'cvDm', 'cvStroke', 'cvVasc', 'cvValv'];
+      if (age.st === 'empty' && sex === '' && !ids.some(psChk)) { out.innerHTML = svBox('slate', 'Informe a idade, o sexo e os fatores presentes para calcular o CHA₂DS₂-VASc.'); return; }
+      if (psChk('cvValv')) {
+        out.innerHTML = svTotalCard('CHA₂DS₂-VASc', 'Não aplicável', 'FA valvular (estenose mitral moderada a grave ou prótese valvar mecânica): o escore foi desenvolvido para FA não valvar. A indicação de anticoagulação segue outra abordagem.', 'border-slate-400 bg-slate-100 dark:border-slate-600 dark:bg-slate-800/60'); return;
+      }
+      const rows = []; const missing = [];
+      let nonSex = 0;
+      const add = (name, on, pts) => { if (on) { nonSex += pts; rows.push({ name, detail: 'presente', pts }); } };
+      add('Insuficiência cardíaca', psChk('cvChf'), 1);
+      add('Hipertensão', psChk('cvHtn'), 1);
+      add('Diabetes mellitus', psChk('cvDm'), 1);
+      add('AVC, AIT ou tromboembolismo prévio', psChk('cvStroke'), 2);
+      add('Doença vascular', psChk('cvVasc'), 1);
+      if (age.st !== 'ok') { missing.push('idade'); rows.push({ name: 'Idade', detail: '—', pts: null }); }
+      else { const p = age.v >= 75 ? 2 : age.v >= 65 ? 1 : 0; nonSex += p; rows.push({ name: 'Idade', detail: `${age.v} anos`, pts: p }); }
+      let sexPts = 0;
+      if (sex === '') { missing.push('sexo'); rows.push({ name: 'Sexo', detail: '—', pts: null }); }
+      else { sexPts = sex === 'f' ? 1 : 0; rows.push({ name: 'Sexo feminino', detail: sex === 'f' ? 'feminino' : 'masculino', pts: sexPts }); }
+      const total = nonSex + sexPts;
+      if (missing.length) {
+        out.innerHTML = svTotalCard('CHA₂DS₂-VASc (parcial)', `≥ ${total} (incompleto)`, `Faltam: ${missing.join(' e ')}. O valor mostrado soma só o que foi informado.`, 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30') + psTable(rows); return;
+      }
+      const female = sex === 'f';
+      const lowCut = female ? 1 : 0, decCut = female ? 2 : 1;
+      let band, tone;
+      if (total <= lowCut) { band = 'Baixo risco'; tone = 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30'; }
+      else if (total <= decCut) { band = 'Zona de decisão'; tone = 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30'; }
+      else { band = 'Risco elevado'; tone = 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30'; }
+      const w = [];
+      const txt = band === 'Baixo risco'
+        ? `${female ? 'Mulher com 1 ponto apenas pelo sexo' : 'Homem com escore 0'}: sem fator de risco de AVC além do sexo. Os critérios de Lip e Lane (ref. 3) não indicam tratamento antitrombótico nesse grupo.`
+        : band === 'Zona de decisão'
+          ? `${female ? 'Mulher com escore 2 (1 fator além do sexo)' : 'Homem com escore 1'}: o risco anual fica próximo do limiar de 2%. A anticoagulação pode ser considerada (ref. 1); Lip e Lane oferecem anticoagulação a quem tem ao menos 1 fator além do sexo (ref. 3). Pese o risco de sangramento.`
+          : `${female ? 'Mulher com escore ≥3' : 'Homem com escore ≥2'}: risco estimado de AVC ou tromboembolismo de cerca de 2% ao ano ou mais, faixa em que os benefícios da anticoagulação superam o risco de sangramento maior (ref. 1).`;
+      w.push(svBox(band === 'Risco elevado' ? 'rose' : band === 'Baixo risco' ? 'emerald' : 'amber', `<strong>${band}.</strong> ${txt}`));
+      w.push(svBox('slate', 'A decisão sobre anticoagulação é clínica: avalie também o risco de sangramento (por exemplo, HAS-BLED) e os fatores modificáveis. O escore foi desenvolvido para FA não valvar.'));
+      const vaTot = total - sexPts;
+      const cards = [svTotalCard('CHA₂DS₂-VASc', `${total} / 9`, `${band}${female ? ' (sexo feminino)' : ' (sexo masculino)'}`, tone),
+        svTotalCard('Variante CHA₂DS₂-VA (sem o item sexo)', `${vaTot}`, 'Informativo. Os limiares dessa variante não foram verificados neste app.')];
+      const r11 = CV_OLESEN11[total], r12 = CV_OLESEN12[total];
+      let risk;
+      if (r11 === undefined && r12 === undefined) risk = svBox('slate', `Não há, nas referências verificadas, taxa de AVC/TE por 100 pessoas-ano para o escore ${total}. As taxas variam entre coortes e não são risco individual.`);
+      else risk = svBox('slate', `<strong>Taxas observadas em coortes dinamarquesas (AVC/tromboembolismo por 100 pessoas-ano, 1 ano, pacientes sem antagonista de vitamina K), para o escore ${total}:</strong> ` +
+        [r11 !== undefined ? `${r11} (Olesen 2011, FA não valvar internada; ref. 4)` : '', r12 !== undefined ? `${r12} (Olesen 2012, subgrupo com CHADS₂ 0–1; ref. 5)` : ''].filter(Boolean).join('; ') +
+        '. As taxas variam entre coortes; não são risco individual.');
+      w.push(risk);
+      if (female && total === 1) w.push(svBox('slate', 'O sexo feminino isolado tem desempenho menos consistente nos escores baixos: em coorte sueca, o escore superestimou o risco atribuído ao sexo feminino e subestimou o da idade de 65 a 74 anos (ref. 6).'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cards.join('')}</div>` + w.join('') + psTable(rows);
+    }
+    function cvClear() {
+      document.getElementById('cvAge').value = '';
+      document.getElementById('cvSex').value = '';
+      ['cvChf', 'cvHtn', 'cvDm', 'cvStroke', 'cvVasc', 'cvValv'].forEach(id => { document.getElementById(id).checked = false; });
+      cvCalculate();
+    }
+    function initChadsVasc() {
+      document.querySelectorAll('#route-chadsvasc input, #route-chadsvasc select').forEach(el => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', cvCalculate));
+      document.getElementById('cvClearBtn').addEventListener('click', () => clearFields('chadsvasc'));
+      document.getElementById('cvFavBtn').addEventListener('click', () => toggleFavModule('chadsvasc', 'CHA₂DS₂-VASc'));
+      cvCalculate();
+    }
+
+
+    // ---------- Escore de Wells (EP e TVP, calculados separadamente) ----------
+    function wlSetTab(tab) {
+      [['p', 'wlPanelP', 'wlTabP'], ['d', 'wlPanelD', 'wlTabD']].forEach(([k, panel, btn]) => {
+        document.getElementById(panel).classList.toggle('hidden', k !== tab);
+        document.getElementById(btn).classList.toggle('active', k === tab);
+      });
+    }
+    function wlF(v) { return Number.isInteger(v) ? String(v) : PtBr.fmt(v, 1); }
+    function wlPeCalculate() {
+      const out = document.getElementById('wlPResults');
+      const items = [['wlP1', 'Sinais clínicos de TVP', 3], ['wlP3', 'Frequência cardíaca >100 bpm', 1.5], ['wlP4', 'Imobilização ≥3 dias ou cirurgia em 4 semanas', 1.5],
+        ['wlP5', 'TVP ou EP prévia', 1.5], ['wlP6', 'Hemoptise', 1], ['wlP7', 'Neoplasia', 1]];
+      const alt = document.getElementById('wlPAlt').value;
+      if (alt === '' && !items.some(([id]) => psChk(id))) { out.innerHTML = svBox('slate', 'Marque os itens presentes e responda ao item de julgamento clínico para calcular o Wells para EP.'); return; }
+      const rows = []; let total = 0, n = 0;
+      items.forEach(([id, name, p]) => { if (psChk(id)) { total += p; n++; rows.push({ name, detail: 'presente', pts: wlF(p) }); } });
+      if (alt === '') rows.push({ name: 'EP mais provável ou tão provável quanto outro diagnóstico', detail: '—', pts: null });
+      else if (alt === '1') { total += 3; n++; rows.push({ name: 'EP mais provável ou tão provável quanto outro diagnóstico', detail: 'sim', pts: '3' }); }
+      else rows.push({ name: 'EP mais provável ou tão provável quanto outro diagnóstico', detail: 'não', pts: '0' });
+      const head = 'Wells para EP';
+      if (alt === '') {
+        out.innerHTML = svTotalCard(`${head} (parcial)`, `≥ ${wlF(total)} (incompleto)`, 'Falta responder ao item de julgamento clínico (EP mais provável ou tão provável quanto outro diagnóstico). O valor mostrado soma só o que foi informado e o item não é assumido como "não".', 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30') + psTable(rows); return;
+      }
+      const t3 = total < 2 ? 'Baixa probabilidade (<2)' : total <= 6 ? 'Probabilidade moderada (2 a 6)' : 'Alta probabilidade (>6)';
+      const likely = total > 4;
+      const tone = total < 2 ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30' : total <= 6 ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30' : 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30';
+      const simpl = n; // simplificado: 1 ponto por item presente
+      const w = [];
+      w.push(svBox('slate', `<strong>Pontos de corte (derivação original, ref. 1):</strong> três níveis, baixa &lt;2, moderada 2 a 6 e alta &gt;6; dois níveis, "EP improvável" ≤4 e "EP provável" &gt;4. O app mostra os dois esquemas; use o que o seu protocolo adota.`));
+      w.push(svBox('slate', `<strong>Wells simplificado (1 ponto por item): ${simpl} de 7.</strong> ${simpl <= 1 ? 'EP improvável' : 'EP provável'} pelo corte de ≤1 (ref. 6; o corte não consta do resumo consultado). Desempenho semelhante ao original (estatística C 0,72 contra 0,73) em ref. 6.`));
+      w.push(svBox('amber', 'A estimativa por regra tem variação ampla: nos estudos de regras clínicas, a prevalência de EP foi de 3% a 28% nos grupos de baixa, 16% a 46% nos de moderada e 38% a 98% nos de alta probabilidade (ref. 5). Em idosos, o escore discrimina pior (ref. 8).'));
+      w.push(svBox('slate', 'Segundo a revisão da JAMA (ref. 4): com probabilidade clínica baixa ou intermediária, D-dímero &lt;500 ng/mL tem probabilidade pós-teste de EP &lt;1,85% e permite excluir EP sem imagem; com alta probabilidade (&gt;40%), indica-se imagem sem D-dímero. Alternativas comparáveis: Geneva revisado, YEARS e 4PEPS (refs. 7, 8 e 14).'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard(head, `${wlF(total)} / 12,5`, 'Escore de embolia pulmonar (não confundir com o Wells de TVP)', tone)}${svTotalCard('Classificação', `${t3} • ${likely ? 'EP provável' : 'EP improvável'}`, 'Três níveis • dois níveis')}</div>` + w.join('') + psTable(rows);
+    }
+    function wlDvtCalculate() {
+      const out = document.getElementById('wlDResults');
+      const items = [['wlD1', 'Câncer ativo'], ['wlD2', 'Paralisia, paresia ou imobilização com gesso'], ['wlD3', 'Acamado >3 dias ou cirurgia maior em 12 semanas'],
+        ['wlD4', 'Dor à palpação do sistema venoso profundo'], ['wlD5', 'Perna inteira edemaciada'], ['wlD6', 'Panturrilha >3 cm maior que a contralateral'],
+        ['wlD7', 'Edema com cacifo na perna sintomática'], ['wlD8', 'Veias colaterais superficiais (não varicosas)'], ['wlD9', 'TVP prévia documentada (versão modificada)']];
+      const alt = document.getElementById('wlDAlt').value;
+      if (alt === '' && !items.some(([id]) => psChk(id))) { out.innerHTML = svBox('slate', 'Marque os itens presentes e responda ao item de julgamento clínico para calcular o Wells para TVP.'); return; }
+      const rows = []; let total = 0;
+      items.forEach(([id, name]) => { if (psChk(id)) { total += 1; rows.push({ name, detail: 'presente', pts: '1' }); } });
+      const modified = psChk('wlD9');
+      const head = modified ? 'Wells para TVP (modificado)' : 'Wells para TVP';
+      if (alt === '') rows.push({ name: 'Diagnóstico alternativo tão ou mais provável', detail: '—', pts: null });
+      else if (alt === '1') { total -= 2; rows.push({ name: 'Diagnóstico alternativo tão ou mais provável', detail: 'sim', pts: '−2' }); }
+      else rows.push({ name: 'Diagnóstico alternativo tão ou mais provável', detail: 'não', pts: '0' });
+      if (alt === '') {
+        out.innerHTML = svTotalCard(`${head} (parcial)`, `≥ ${total} (incompleto)`, 'Falta responder ao item de julgamento clínico (diagnóstico alternativo tão ou mais provável). O valor mostrado soma só o que foi informado e o item não é assumido como "não".', 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30') + psTable(rows); return;
+      }
+      const t3 = total <= 0 ? 'Baixa probabilidade (≤0)' : total <= 2 ? 'Probabilidade moderada (1 a 2)' : 'Alta probabilidade (≥3)';
+      const unlikely = total <= 1;
+      const tone = total <= 0 ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30' : total <= 2 ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30' : 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30';
+      const prev = total <= 0 ? '3%' : total <= 2 ? '17%' : '75%';
+      const w = [];
+      w.push(svBox('slate', `<strong>Três níveis:</strong> baixa ≤0, moderada 1 a 2, alta ≥3. <strong>Dois níveis:</strong> TVP improvável ≤1 e provável ≥2 (refs. 3 e 10). ` + (modified ? 'Com a versão modificada (1 ponto por TVP prévia), as prevalências da validação original não se aplicam diretamente.' : `Na validação prospectiva original (593 pacientes ambulatoriais), a TVP ocorreu em 3%, 17% e 75% dos pacientes de baixa, moderada e alta probabilidade; para a sua faixa, ${prev} (ref. 2).`)));
+      w.push(svBox('amber', '<strong>Validado em ambulatório.</strong> Em pacientes internados o desempenho é inferior: AUC 0,88 sem tromboprofilaxia e 0,72 com tromboprofilaxia por ≥72 h (ref. 12). Não use o escore isolado nesse contexto.'));
+      if (psChk('wlD1')) w.push(svBox('amber', 'Com câncer, a combinação "improvável + D-dímero negativo" não é segura: probabilidade de TVP de 2,2%, contra 1,2% na população geral (ref. 10).'));
+      if (!modified) w.push(svBox('slate', 'Na suspeita de TVP recorrente, só a regra modificada (1 ponto adicional pelo evento prévio) permite exclusão segura com D-dímero negativo (ref. 10). Marque "TVP prévia documentada" se for o caso.'));
+      w.push(svBox('slate', 'Escore improvável (≤1) com D-dímero negativo: probabilidade de TVP de 1,2% (ref. 10). D-dímero &lt;500 ng/mL exclui TVP aguda quando combinado a baixa probabilidade pré-teste, e não pode ser usado sem essa avaliação (ref. 11).'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard(head, `${total} / 9`, 'Escore de trombose venosa profunda (não confundir com o Wells de EP)', tone)}${svTotalCard('Classificação', `${t3} • ${unlikely ? 'TVP improvável' : 'TVP provável'}`, 'Três níveis • dois níveis')}</div>` + w.join('') + psTable(rows);
+    }
+    function wlAll() { wlPeCalculate(); wlDvtCalculate(); }
+    function wlClear() {
+      document.querySelectorAll('#route-wells input[type="checkbox"]').forEach(el => { el.checked = false; });
+      ['wlPAlt', 'wlDAlt'].forEach(id => { document.getElementById(id).value = ''; });
+      wlSetTab('p');
+      wlAll();
+    }
+    function initWells() {
+      document.querySelectorAll('#route-wells input, #route-wells select').forEach(el => el.addEventListener('change', wlAll));
+      document.getElementById('wlTabP').addEventListener('click', () => wlSetTab('p'));
+      document.getElementById('wlTabD').addEventListener('click', () => wlSetTab('d'));
+      document.getElementById('wlClearBtn').addEventListener('click', () => clearFields('wells'));
+      document.getElementById('wlFavBtn').addEventListener('click', () => toggleFavModule('wells', 'de Wells (EP e TVP)'));
+      wlAll();
+    }
+
+
+    // ---------- Peso predito (PBW, ARDS Network) e volume corrente ----------
+    function wpCalculate() {
+      const out = document.getElementById('wpResults');
+      const age = document.getElementById('wpAge').value;
+      const sex = document.getElementById('wpSex').value;
+      const inch = document.getElementById('wpHU').value === 'in';
+      const hRaw = document.getElementById('wpH').value.trim();
+      const kRaw = document.getElementById('wpK').value.trim();
+      if (age === 'child') {
+        out.innerHTML = svBox('amber', '<strong>Não calculado.</strong> A equação do ARDS Network vale para adultos. Em crianças e adolescentes, as metas de volume corrente e de pressão de platô são diferentes e esta calculadora não as implementa.');
+        return;
+      }
+      if (age === '' && sex === '' && hRaw === '') { out.innerHTML = svBox('slate', 'Informe paciente, sexo e altura medida para calcular o peso predito.'); return; }
+      const h = psRead('wpH', 'Altura', inch ? 39 : 100, inch ? 99 : 250, 0);
+      const miss = [];
+      if (age === '') miss.push('paciente (adulto ou não)');
+      if (sex === '') miss.push('sexo');
+      if (h.st === 'empty') miss.push('altura');
+      if (h.st === 'err') { out.innerHTML = svBox('rose', h.msg); return; }
+      if (miss.length) { out.innerHTML = svBox('amber', `<strong>Incompleto.</strong> Falta informar: ${miss.join(', ')}. O app não assume valores.`); return; }
+      let kk = null;
+      if (kRaw !== '') {
+        const kr = psRead('wpK', 'Alvo', 2, 12, 1);
+        if (kr.st === 'err') { out.innerHTML = svBox('rose', kr.msg); return; }
+        kk = kr.v;
+      }
+      const cm = inch ? Math.round(h.v * 2.54 * 1e6) / 1e6 : h.v;
+      const pbw = (sex === 'm' ? 50 : 45.5) + 0.91 * (cm - 152.4);
+      const low = cm < 152.4;
+      const vt = k => Math.round(pbw * k);
+      const rows = [4, 6, 8].map(k => ({ k, main: k === 6 }));
+      if (kk !== null && ![4, 6, 8].includes(kk)) rows.push({ k: kk, custom: true });
+      rows.sort((x, y) => x.k - y.k);
+      const tbl = `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Alvo</th><th class="py-1.5 pr-3 text-right">Volume corrente</th><th class="py-1.5">Observação</th></tr></thead><tbody>` +
+        rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${PtBr.fmt(r.k, Number.isInteger(r.k) ? 0 : 1)} mL/kg</td><td class="py-1.5 pr-3 text-right font-extrabold">${vt(r.k)} mL</td><td class="py-1.5 text-slate-600 dark:text-slate-400">${r.main ? 'alvo inicial' : r.k === 4 ? 'limite inferior da faixa' : r.k === 8 ? 'limite superior da faixa' : r.k < 4 ? 'abaixo da faixa de 4 a 8' : r.k > 8 ? 'acima da faixa de 4 a 8' : 'alvo informado'}</td></tr>`).join('') + '</tbody></table></div>';
+      const w = [];
+      if (low) w.push(svBox('amber', `<strong>Altura abaixo de 152,4 cm: fora da faixa validada.</strong> A equação foi definida para adultos nessa faixa de estatura; abaixo dela o PBW pode superestimar o peso magro (ref. 6). Interprete o resultado com cautela.`));
+      if (kk !== null && kk > 8) w.push(svBox('amber', 'O alvo informado está acima de 8 mL/kg, fora da faixa de 4 a 8 mL/kg das diretrizes citadas.'));
+      if (kk !== null && kk < 4) w.push(svBox('amber', 'O alvo informado está abaixo de 4 mL/kg; os limites inferiores de volume não estão estabelecidos e a acidose respiratória é mais provável (ref. 3).'));
+      w.push(svBox('slate', '<strong>Pressão de platô ≤30 cmH₂O.</strong> No ensaio do ARDS Network, 6 mL/kg de PBW com platô ≤30 cmH₂O reduziu a mortalidade (31,0% contra 39,8%) em comparação com 12 mL/kg (ref. 1). Se o platô passar de 30, reduza o volume corrente.'));
+      w.push(svBox('slate', 'Volumes baixos podem causar acidose respiratória. Entre as medidas citadas: reduzir o espaço morto do circuito, aumentar a frequência respiratória, PEEP mais alta em quem recruta e posição prona (ref. 3). A diretriz da OMS permite até 8 mL/kg se houver dessincronia ou pH &lt;7,15 (ref. 5).'));
+      w.push(svBox('slate', 'O PBW é imperfeito na SDRA, porque o volume de pulmão aerado varia. Driving pressure, strain e pressão transpulmonar podem ajudar a individualizar o volume (refs. 3 e 4). Este app não calcula esses parâmetros.'));
+      w.push(svBox('slate', 'PBW não é peso ideal para dosar fármacos nem peso ajustado: são usos distintos (ref. 7).'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('Peso predito (PBW)', `${PtBr.fmt(pbw, 1)} kg`, `${sex === 'm' ? 'Masculino' : 'Feminino'} • ${PtBr.fmt(cm, 1)} cm (equação do ARDS Network)`, low ? 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30' : 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30')}${svTotalCard('Volume corrente a 6 mL/kg', `${vt(6)} mL`, 'Alvo inicial; faixa de 4 a 8 mL/kg: ' + vt(4) + ' a ' + vt(8) + ' mL')}</div>` + tbl + w.join('');
+    }
+    function wpClear() {
+      ['wpAge', 'wpSex', 'wpH', 'wpK'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('wpHU').value = 'cm';
+      wpCalculate();
+    }
+    function initPbw() {
+      document.querySelectorAll('#route-pbw input').forEach(el => el.addEventListener('input', wpCalculate));
+      document.querySelectorAll('#route-pbw select').forEach(el => el.addEventListener('change', wpCalculate));
+      document.getElementById('wpClearBtn').addEventListener('click', () => clearFields('pbw'));
+      document.getElementById('wpFavBtn').addEventListener('click', () => toggleFavModule('pbw', 'de PBW e volume corrente'));
+      wpCalculate();
+    }
+
     function initCorticoid() {
       ccFillSelects();
       document.getElementById('ccFrom').addEventListener('change', e => {
@@ -2293,6 +3535,12 @@
       initCorticoid();
       initDrip();
       initConsciousness();
+      initSeverity();
+      initPrognosis();
+      initCamIcu();
+      initChadsVasc();
+      initWells();
+      initPbw();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
