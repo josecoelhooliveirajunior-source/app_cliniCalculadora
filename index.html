@@ -1146,6 +1146,128 @@
       </div>
     </section>
 
+    <!-- ROTA: QUEIMADOS -->
+    <section id="route-burns" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">Queimados: superfície queimada e reposição volêmica</h2>
+            <button type="button" id="qmFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/50 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="qmClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Não inclua queimaduras de 1º grau</strong> na superfície corporal queimada (SCQ). Conte só as de 2º e 3º grau. A regra dos 9 é uma estimativa grosseira e a fórmula de reposição define apenas a taxa inicial: <strong>titule pela diurese</strong>.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><label for="qmAge" class="block text-xs font-bold mb-1">Faixa etária</label>
+            <select id="qmAge" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="adulto">Adulto</option><option value="crianca">Criança</option><option value="lactente">Lactente</option></select></div>
+          <div><label for="qmWeight" class="block text-xs font-bold mb-1">Peso (kg)</label>
+            <input id="qmWeight" type="text" inputmode="decimal" placeholder="ex.: 70" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          <div><label for="qmSrc" class="block text-xs font-bold mb-1">Como informar a SCQ</label>
+            <select id="qmSrc" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="rule9">Regra dos 9 (Wallace)</option><option value="direct">Informar o % direto (outro método)</option></select></div>
+        </div>
+        <div id="qmDirectBox" class="hidden">
+          <label for="qmDirect" class="block text-xs font-bold mb-1">SCQ (%), já estimada por outro método (por exemplo, Lund-Browder)</label>
+          <input id="qmDirect" type="text" inputmode="decimal" placeholder="ex.: 35" class="w-full sm:w-64 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" />
+        </div>
+        <div id="qmRuleBox" class="space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Regiões queimadas: toque nas regiões do desenho</div>
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_17rem] gap-4 items-start">
+            <div class="space-y-3">
+              <div id="qmFigure"></div>
+              <details class="rounded-xl border border-slate-200 dark:border-slate-800 p-3"><summary class="cursor-pointer text-xs font-bold">Marcar por lista (alternativa ao desenho)</summary>
+                <div id="qmRegions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3"></div></details>
+            </div>
+            <div id="qmLive" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1 lg:sticky lg:top-4"></div>
+          </div>
+          <div><label for="qmPalms" class="block text-xs font-bold mb-1">Áreas esparsas: número de palmas do paciente, com os dedos juntos (≈ 1% cada) — não conte de novo o que já marcou acima</label>
+            <input id="qmPalms" type="text" inputmode="decimal" placeholder="opcional" class="w-full sm:w-64 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div><label for="qmFormula" class="block text-xs font-bold mb-1">Fórmula de reposição</label>
+            <select id="qmFormula" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="parkland">Parkland (4 mL/kg/%SCQ)</option><option value="modpark">Parkland modificada (3 mL/kg/%SCQ)</option><option value="brooke">Brooke modificada (2 mL/kg/%SCQ)</option><option value="simple">Simplificada (100 mL × kg, sem SCQ)</option></select></div>
+          <div><label for="qmHours" class="block text-xs font-bold mb-1">Horas desde a queimadura (opcional)</label>
+            <input id="qmHours" type="text" inputmode="decimal" placeholder="ex.: 2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          <div><label for="qmGiven" class="block text-xs font-bold mb-1">Cristaloide já infundido, mL (opcional)</label>
+            <input id="qmGiven" type="text" inputmode="decimal" placeholder="ex.: 500" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+        </div>
+        <div id="qmResults" class="space-y-3"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>As proporções da regra dos 9 vêm de poucos indivíduos de há cerca de um século e não refletem a variação de biotipo da população atual; para a maioria das regiões, as estimativas ficaram fora das faixas medidas em 3.047 adultos (ref. 4).</p>
+          <p>Este app não calcula Lund-Browder (usado pela maioria dos centros de queimados e indicado em crianças pequenas): se usar esse método, informe o % direto. O ABRUPT incluiu só adultos com 20% ou mais de SCQ (ref. 3).</p>
+          <p>As fórmulas, as decisões do app, as discrepâncias entre as fontes e as referências (refs. 1 a 5) estão em Metodologia e Referências, Parte XIX. O app não guarda dados de pacientes.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
+          <p>1. World Health Organization. Standards and recommendations for burns care in mass casualty incidents. Geneva: WHO; 2024.</p>
+          <p>2. Greenhalgh DG. Management of burns. N Engl J Med. 2019;380(24):2349-59. doi:10.1056/NEJMra1807442.</p>
+          <p>3. Greenhalgh DG, Cartotto R, Taylor SL, et al. Burn resuscitation practices in North America: results of the Acute Burn ResUscitation Multicenter Prospective Trial (ABRUPT). Ann Surg. 2023;277(3):512-9. doi:10.1097/SLA.0000000000005166.</p>
+          <p class="text-slate-500">Numeração conforme Metodologia e Referências, Parte XIX, onde estão as demais referências e a conferência de cada uma.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTA: HEART SCORE -->
+    <section id="route-heart" class="route-section hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 class="text-xl font-extrabold">HEART Score (dor torácica)</h2>
+            <button type="button" id="htFavBtn" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">☆ Favoritar calculadora</button>
+            <button type="button" data-back-home class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/50 transition">🏠 Início</button>
+          </div>
+          <button type="button" id="htClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
+        </div>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <strong>Não use o HEART</strong> em pacientes com supradesnivelamento de ST ou instabilidade hemodinâmica. O score estratifica adultos com dor torácica sem supra de ST; <strong>a conduta final depende do julgamento clínico e da troponina seriada</strong>.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="htExclSt" type="checkbox" class="w-4 h-4 mt-0.5 accent-rose-600" /><span>ECG com supradesnivelamento de ST<span class="block font-medium text-slate-500">(o HEART não se aplica)</span></span></label>
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-3"><input id="htExclHemo" type="checkbox" class="w-4 h-4 mt-0.5 accent-rose-600" /><span>Instabilidade hemodinâmica<span class="block font-medium text-slate-500">(o HEART não se aplica)</span></span></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="htHist" class="block text-xs font-bold mb-1">H — História</label>
+            <select id="htHist" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Pouco suspeita (só características atípicas)</option><option value="1">Moderadamente suspeita (típicas e atípicas)</option><option value="2">Muito suspeita (só características típicas)</option></select></div>
+          <div><label for="htEcg" class="block text-xs font-bold mb-1">E — ECG</label>
+            <select id="htEcg" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Normal</option><option value="1">Alteração inespecífica da repolarização</option><option value="2">Depressão significativa do segmento ST</option></select></div>
+          <div><label for="htAge" class="block text-xs font-bold mb-1">A — Idade (anos)</label>
+            <input id="htAge" type="text" inputmode="numeric" placeholder="ex.: 58" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div>
+          <div><label for="htTrop" class="block text-xs font-bold mb-1">T — Troponina (ensaio local)</label>
+            <select id="htTrop" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold"><option value="">Selecione…</option><option value="0">Até o limite superior de referência (99º percentil)</option><option value="1">De 1 a 3 vezes o limite superior</option><option value="2">Mais de 3 vezes o limite superior</option><option value="pend">Ainda não disponível (ver só HEAR)</option></select></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold">R — Fatores de risco <span class="font-medium text-slate-500">(marque os presentes ou "Nenhum")</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5"><input id="htRfHas" type="checkbox" class="w-4 h-4 accent-sky-600" />Hipertensão arterial</label>
+            <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5"><input id="htRfChol" type="checkbox" class="w-4 h-4 accent-sky-600" />Hipercolesterolemia</label>
+            <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5"><input id="htRfDm" type="checkbox" class="w-4 h-4 accent-sky-600" />Diabetes mellitus</label>
+            <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5"><input id="htRfObes" type="checkbox" class="w-4 h-4 accent-sky-600" />Obesidade (IMC &gt; 30 kg/m²)</label>
+            <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5"><input id="htRfSmk" type="checkbox" class="w-4 h-4 accent-sky-600" />Tabagismo atual ou recente</label>
+            <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5"><input id="htRfFam" type="checkbox" class="w-4 h-4 accent-sky-600" />História familiar positiva (doença cardiovascular precoce)</label>
+          </div>
+          <label class="flex items-start gap-2 cursor-pointer rounded-xl border border-rose-200 dark:border-rose-900 p-2.5 text-sm"><input id="htAthero" type="checkbox" class="w-4 h-4 mt-0.5 accent-rose-600" /><span>Doença aterosclerótica conhecida<span class="block text-xs font-medium text-slate-500">doença coronariana, AVC, doença arterial periférica ou estenose carotídea sintomática (vale 2 pontos)</span></span></label>
+          <label class="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 p-2.5 text-sm"><input id="htRfNone" type="checkbox" class="w-4 h-4 accent-emerald-600" /><strong>Nenhum fator de risco</strong></label>
+        </div>
+        <div id="htResults" class="space-y-3"></div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações</p>
+          <p>O risco absoluto por faixa vem de coortes específicas. Em uma coorte turca, o risco absoluto previsto pela coorte de referência foi superestimado, e os autores sugerem recalibração local antes de usar probabilidades absolutas (ref. 2).</p>
+          <p>A pontuação original usa ensaios convencionais de troponina; com troponina de alta sensibilidade, o desempenho exige cautela. Entre pacientes com troponina quantificável abaixo do percentil 99, o risco de MACE em 30 dias passou de 1% mesmo com escores baixos do HEAR (ref. 11). Este app usa os pontos de corte originais (0, 1 a 3 vezes, mais de 3 vezes o limite): não calcula o HEART recalibrado (refs. 8 e 9) nem protocolos de 0/1 hora (ref. 10).</p>
+          <p>As definições dos itens, as faixas, as discrepâncias entre as fontes e as referências (refs. 1 a 19) estão em Metodologia e Referências, Parte XX. O app não guarda dados de pacientes. Registre o ensaio de troponina usado e o limite superior de referência do seu laboratório.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
+          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
+          <p>4. Backus BE, Six AJ, Kelder JC, et al. A prospective validation of the HEART score for chest pain patients at the emergency department. Int J Cardiol. 2013;168(3):2153-8. doi:10.1016/j.ijcard.2013.01.255.</p>
+          <p>5. Fernando SM, Tran A, Cheng W, et al. Prognostic accuracy of the HEART score for prediction of major adverse cardiac events in patients presenting with chest pain: a systematic review and meta-analysis. Acad Emerg Med. 2019;26(2):140-51. doi:10.1111/acem.13649.</p>
+          <p>6. Poldervaart JM, Reitsma JB, Backus BE, et al. Effect of using the HEART score in patients with chest pain in the emergency department: a stepped-wedge, cluster randomized trial. Ann Intern Med. 2017;166(10):689-97. doi:10.7326/M16-1600.</p>
+          <p class="text-slate-500">Numeração conforme Metodologia e Referências, Parte XX, onde estão as demais referências e a conferência de cada uma.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROTA: METODOLOGIA & REFERÊNCIAS -->
     <section id="route-methodology" class="route-section hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
@@ -1650,6 +1772,74 @@
             <p>• Cetamina: o manual descreve a dextrocetamina; o app agora avisa para confirmar o produto disponível.</p>
             <p>• Limites do piloto: o conteúdo pode estar desatualizado (manual de 2021, referências consultadas em 2020). Não substitui a bula vigente. Os 33 demais fármacos do manual não foram incluídos.</p>
           </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XIX — Queimados: superfície queimada e reposição volêmica</h3>
+            <p class="font-bold pt-1">Fórmulas</p>
+            <p>• SCQ pela regra dos 9 de Wallace, soma de (% da região × fração queimada). Adulto: cabeça e pescoço 9; cada membro superior 9; tórax anterior 9; abdome anterior 9; dorso superior 9; dorso inferior 9; cada membro inferior 18; períneo 1. Criança: cabeça e pescoço 18 e cada membro inferior 13,5, o resto como no adulto. Lactente: cabeça e pescoço 21; cada membro superior 10; tronco anterior 13; dorso 13; cada membro inferior 13,5; nádegas 5; períneo 1. Cada tabela soma 100% (ref. 1, Anexo 2). Palma do paciente, com os dedos juntos, ≈ 1% (ref. 1).</p>
+            <p>• Volume em 24 h = 4 mL × kg × %SCQ (Parkland), metade nas primeiras 8 h contadas a partir da queimadura e metade nas 16 h seguintes. Variantes da OMS (Tabela 15): Parkland modificada 3 mL, com a mesma divisão; Brooke modificada 2 mL, em 24 h, sem divisão; simplificada 100 mL × kg em 24 h, sem SCQ (refs. 1 e 2). Exemplo da OMS, 70 kg e 50% de SCQ: 14.000, 10.500, 7.000 e 7.000 mL, respectivamente (usado nos testes do app).</p>
+            <p>• Diurese-alvo: 0,5 mL/kg/h, ou 1 mL/kg/h com menos de 30 kg (texto fornecido, atribuído à ref. 2). O ABRUPT cita a meta de 0,5 a 1,0 mL/kg/h (ref. 3).</p>
+            <p class="font-bold pt-1">Conferência das referências</p>
+            <p>• Ref. 3 (ABRUPT), conferida no PubMed e no texto completo (PMC): estudo observacional em 21 centros, adultos com 20% ou mais de SCQ; volume em 24 h de 4,6 ± 2,2 mL/kg/%SCQ na coorte toda, 3,7 ± 1,7 só com cristaloide e 5,2 ± 2,3 com albumina; a conclusão do texto diz que, nas queimaduras acima de 20%, a meta de 4 mL/kg/%SCQ é adequada; o excesso de volume ("fluid creep") é ligado à falta de titulação pela diurese de 0,5 a 1,0 mL/kg/h. O estudo não incluiu crianças. O resumo cita só 5,2 e 3,7; o 4,6 e a afirmação sobre a meta de 4 mL estão no corpo do texto.</p>
+            <p>• Ref. 1 (OMS 2024), conferida em cópia do documento (capítulo 6.4 e Anexos 2 e 3): fórmulas da Tabela 15, regras de Wallace para adultos, crianças e lactentes e regra da palma. A OMS recomenda a regra de Wallace em adultos e dá versão modificada para crianças, sem definir idades. A Tabela 15 e o Anexo 3 divergem: a Parkland modificada tem 3 mL na tabela e 2 mL no anexo, e a Brooke do anexo é outra (1,5 mL de cristaloide + 0,5 mL de coloide + 2 L de água livre). A OMS sugere a fórmula simplificada acima de 40% de SCQ e não recomenda um momento ótimo para iniciar o cálculo. Sobre diurese, só cita mais de 0,5 mL/kg/h (Tabela 16).</p>
+            <p>• Ref. 4 (Choi 2022), conferida no PubMed: o resumo confirma que os modelos (Lund-Browder e regra dos 9) vêm de uma fórmula linear e de poucos indivíduos de cerca de um século atrás, e que as estimativas ficaram fora das faixas interquartis medidas em 3.047 adultos para a maioria das regiões. O texto completo não estava disponível no PMC. Não foram confirmados, e o app não afirma: baixa concordância entre avaliadores, tendência a superestimar a área sobretudo na obesidade, ressuscitação excessiva e encaminhamentos inadequados por causa disso. O resumo mostra que a parcela do tronco anterior cresce com o biotipo (abdome).</p>
+            <p>• Ref. 2 (Greenhalgh, NEJM 2019): sem resumo no PubMed e sem acesso ao texto; não foram conferidos a baixa acurácia da regra dos 9, o uso do Lund-Browder pela maioria dos centros e em menores de 10 anos, a diurese de 0,5 e 1 mL/kg/h com menos de 30 kg e o exemplo de 100 kg com 80% de SCQ (32.000 mL, início a 2.000 mL/h). A conta do exemplo é aritmeticamente correta.</p>
+            <p>• Ref. 5 (OMS 2008, relatório sobre lesões em crianças): não consultada. A regra da palma foi conferida na ref. 1.</p>
+            <p class="font-bold pt-1">Decisões do app</p>
+            <p>• O app não calcula Lund-Browder: o documento da OMS consultado só traz os valores do adulto e, para crianças, apenas os títulos das idades. Quem usa esse método informa o % direto.</p>
+            <p>• O desenho do corpo é esquemático, sem escala: cada toque avança a fração da região inteira e frente e costas compartilham a mesma região (por exemplo, a perna marcada na frente aparece igual nas costas). Faixas etárias (adulto, criança, lactente) sem limites de idade, porque os documentos consultados não os definem. Fração de cada região em quartos. Se as horas desde a queimadura forem informadas, a taxa da 1ª metade é recalculada para o tempo que resta das 8 h, descontando o volume já infundido (conta derivada de "metade nas 8 h contadas a partir da queimadura").</p>
+            <p>• As sugestões de segurança (excluir 1º grau; ajuste em crianças, queimadura elétrica e lesão inalatória; mostrar a diurese-alvo e titular) vêm do texto fornecido, sem fonte específica conferida. Não foi implementada a "regra dos 10" do Anexo 3 da OMS (aumentar 100 mL/h a cada 10 kg acima de 80 kg).</p>
+            <p>• O texto fornecido não define o limiar de SCQ para iniciar a fórmula de reposição; o app calcula para qualquer SCQ informada.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. World Health Organization. Standards and recommendations for burns care in mass casualty incidents. Geneva: WHO; 2024. ISBN 978-92-4-010023-7. Disponível em: https://iris.who.int/handle/10665/379543.</p>
+            <p>2. Greenhalgh DG. Management of burns. N Engl J Med. 2019;380(24):2349-59. doi:10.1056/NEJMra1807442.</p>
+            <p>3. Greenhalgh DG, Cartotto R, Taylor SL, Fine JR, Lewis GM, Smith DJ, et al. Burn resuscitation practices in North America: results of the Acute Burn ResUscitation Multicenter Prospective Trial (ABRUPT). Ann Surg. 2023;277(3):512-9. doi:10.1097/SLA.0000000000005166.</p>
+            <p>4. Choi J, Patil A, Vendrow E, Touponse G, Aboukhater L, Forrester JD, et al. Practical computer vision application to compute total body surface area burn: reappraising a fundamental burn injury formula in the modern era. JAMA Surg. 2022;157(2):129-35. doi:10.1001/jamasurg.2021.5848.</p>
+            <p>5. World Health Organization. World report on child injury prevention. Geneva: WHO; 2008. Disponível em: https://iris.who.int/handle/10665/43851.</p>
+          </div>
+          <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <h3 class="font-extrabold">Parte XX — HEART Score (dor torácica)</h3>
+            <p class="font-bold pt-1">Itens e pontuação</p>
+            <p>• Cinco itens, de 0 a 2 pontos cada, somando 0 a 10 (ref. 19, resumo). O texto enviado pelo usuário não traz as definições dos itens; elas foram conferidas em artigos com texto completo e estão abaixo.</p>
+            <p>• História: pouco suspeita 0, moderadamente suspeita 1, muito suspeita 2. Na coorte da ref. 16, só características atípicas = pouco suspeita; típicas e atípicas = moderada; só típicas = muito suspeita.</p>
+            <p>• ECG: normal 0; alteração inespecífica da repolarização 1; depressão significativa de ST 2 (refs. 15 e 17).</p>
+            <p>• Idade: menos de 45 anos 0; 45 a 64 anos 1; 65 anos ou mais 2. A ref. 17 escreve "45–65" e "≥65"; o app usa 45 a 64 para o ponto 1, de modo que 65 anos recebe 2 pontos.</p>
+            <p>• Fatores de risco: nenhum 0; 1 ou 2 fatores 1; 3 ou mais fatores ou doença aterosclerótica conhecida 2. Lista de fatores conferida na ref. 14 (protocolo eCARE): hipercolesterolemia, hipertensão, diabetes, tabagismo, história familiar positiva e obesidade. Doença aterosclerótica: doença coronariana, AVC, doença arterial periférica e estenose carotídea sintomática. O IMC acima de 30 vem da ref. 16 (item "obesidade") e a regra de 3 ou mais fatores da ref. 17. A definição de "história familiar" varia entre estudos (ref. 1: início antes de 55 anos em homens e 65 em mulheres); o app deixa a decisão com o clínico.</p>
+            <p>• Troponina: até o limite superior do ensaio local 0; de 1 a 3 vezes 1; mais de 3 vezes 2 (refs. 16 e 17). Os cortes absolutos variam com o ensaio; o app pede a classificação pelo ensaio do seu laboratório.</p>
+            <p class="font-bold pt-1">Faixas e risco</p>
+            <p>• Faixas 0 a 3, 4 a 6 e 7 a 10. Backus 2013 (ref. 4, n = 2.440, 10 hospitais): 36,4% dos pacientes em 0 a 3, com MACE de 1,7%; 16,6% em 4 a 6; 50,1% em 7 a 10; estatística c de 0,83, contra 0,75 do TIMI e 0,70 do GRACE (conferido no resumo).</p>
+            <p>• Derivação (ref. 19, 122 pacientes): 2,5%, 20,3% e 72,7% nas três faixas. Esses valores são mostrados como contexto; são de amostra pequena.</p>
+            <p>• Fernando 2019 (ref. 5, 30 estudos, n = 44.202): HEART ≥ 4, sensibilidade 95,9% e especificidade 44,6%; HEART ≥ 7, sensibilidade 39,5% e especificidade 95,0% (conferido no resumo).</p>
+            <p>• Impacto clínico: Poldervaart 2017 (ref. 6, 3.648 pacientes) encontrou MACE de 2,0% (IC 95% 1,2 a 3,3%) nos de baixo risco, com efeito limitado sobre o uso de recursos por baixa adesão. Mahler 2018 (ref. 7, 8.474 pacientes): 30,7% de baixo risco, morte ou IAM em 30 dias de 0,4% e internação 6 pontos percentuais menor com o protocolo HEART Pathway. O artigo da ref. 6 tem nota de correção no PubMed (Ann Intern Med 2017;167(2):144, doi:10.7326/L17-0301), que não foi lida.</p>
+            <p class="font-bold pt-1">Limitações e decisões do app</p>
+            <p>• Não se aplica a supradesnivelamento de ST nem a instabilidade hemodinâmica (texto do usuário): o app oferece duas caixas de exclusão e, se marcadas, não calcula.</p>
+            <p>• Faltando qualquer item o app mostra "incompleto" e lista o que falta, nunca assume normal. Com troponina ainda indisponível ele mostra o HEAR parcial e a faixa possível do total, com aviso de que o HEAR sem troponina é hipótese em avaliação (refs. 13 e 14).</p>
+            <p>• Troponina de alta sensibilidade: o HEART foi criado com ensaio convencional. A ref. 8 (Khand 2023) propõe recalibração e a ref. 9 (Suh 2024) a validou externamente com VPN de 99,3%; a ref. 10 (Snavely 2023) validou um HEART Pathway com troponina T de alta sensibilidade com 0 e 1 hora. O app não implementa esses algoritmos. A ref. 11 (Ola 2023) encontrou risco de MACE de 3,4% com troponina de alta sensibilidade quantificável abaixo do percentil 99, o que pede cautela no ponto de corte "até o limite".</p>
+            <p>• Calibração: a ref. 2 (Kurt 2026) relatou superestimação do risco absoluto em relação às probabilidades da ref. 4 e recomenda recalibração local; por isso o app apresenta o MACE das coortes como contexto, não como risco individual.</p>
+            <p>• Idade: na ref. 12 (Ashburn 2022, HEART Pathway) a proporção de baixo risco foi 7,4% (65 anos ou mais), 32,0% (46 a 64) e 51,4% (21 a 45), com sensibilidade de 98,8% nos idosos; o app mostra o aviso de que idosos raramente ficam em baixo risco.</p>
+            <p>• Divergência de faixas: a ref. 3 (Löfmark 2023, HET) usou faixas 0 a 2, 3 a 5 e 6 a 10 (MACE de 0,5%, 7,3% e 35,7%). Isso não é o HEART com faixas 0 a 3 e 4 a 6; o trecho "0 a 2, 0,5%" do texto enviado pertence a esse estudo e não foi usado.</p>
+            <p>• Não verificados por falta de texto completo: itens e limiares das refs. 3, 8, 9, 10 e 11; o item ECG detalhado (a ref. 15 descreve alterações de ST e T com critérios próprios). Em Ataş 2026 (ref. 18) e Kurt 2026 (ref. 2) só foram lidos os resumos.</p>
+            <p>• Fontes: PubMed, com os DOIs abaixo. Os resumos conferem com o texto do usuário nos pontos citados.</p>
+            <p class="font-bold pt-1">Referências (Vancouver)</p>
+            <p>1. Arispe INSR, Sol J, Gil AC, Trujillano J, Bravo MO, Torres OY. Comparison of heart, grace and TIMI scores to predict major adverse cardiac events from chest pain in a Spanish health care region. Sci Rep. 2023;13(1):17280. doi:10.1038/s41598-023-44214-3.</p>
+            <p>2. Kurt ŞZE, Durmuş U, Kurt E, Bahadırlı S. Time-stratified HEART score discrimination and calibration in emergency chest pain: a retrospective cohort study. BMC Emerg Med. 2026;26(1). doi:10.1186/s12873-026-01652-2.</p>
+            <p>3. Löfmark H, Muhrbeck J, Eggers KM, Linder R, Ljung L, Martinsson A, et al. HEART-score can be simplified without loss of discriminatory power in patients with chest pain - Introducing the HET-score. Am J Emerg Med. 2023;74:104-11. doi:10.1016/j.ajem.2023.09.037.</p>
+            <p>4. Backus BE, Six AJ, Kelder JC, Bosschaert MA, Mast EG, Mosterd A, et al. A prospective validation of the HEART score for chest pain patients at the emergency department. Int J Cardiol. 2013;168(3):2153-8. doi:10.1016/j.ijcard.2013.01.255.</p>
+            <p>5. Fernando SM, Tran A, Cheng W, Rochwerg B, Taljaard M, Thiruganasambandamoorthy V, et al. Prognostic accuracy of the HEART score for prediction of major adverse cardiac events in patients presenting with chest pain: a systematic review and meta-analysis. Acad Emerg Med. 2019;26(2):140-51. doi:10.1111/acem.13649.</p>
+            <p>6. Poldervaart JM, Reitsma JB, Backus BE, Koffijberg H, Veldkamp RF, Ten Haaf ME, et al. Effect of using the HEART score in patients with chest pain in the emergency department: a stepped-wedge, cluster randomized trial. Ann Intern Med. 2017;166(10):689-97. doi:10.7326/M16-1600.</p>
+            <p>7. Mahler SA, Lenoir KM, Wells BJ, Burke GL, Duncan PW, Case LD, et al. Safely identifying emergency department patients with acute chest pain for early discharge. Circulation. 2018;138(22):2456-68. doi:10.1161/CIRCULATIONAHA.118.036528.</p>
+            <p>8. Khand AU, Backus B, Campbell M, Frost F, Mullen L, Fisher M, et al. HEART score recalibration using higher sensitivity troponin T. Ann Emerg Med. 2023;82(4):449-62. doi:10.1016/j.annemergmed.2023.04.024.</p>
+            <p>9. Suh EH, Mumma BE, Einstein AJ, Chang BC, Huynh PA, Rabbani LE, et al. External validation of the recalibrated HEART score for evaluation of possible acute coronary syndrome. Am J Cardiol. 2024;229:13-21. doi:10.1016/j.amjcard.2024.08.005.</p>
+            <p>10. Snavely AC, Paradee BE, Ashburn NP, Allen BR, Christenson R, O'Neill JC, et al. Derivation and validation of a high sensitivity troponin-T HEART pathway. Am Heart J. 2023;256:148-57. doi:10.1016/j.ahj.2022.11.012.</p>
+            <p>11. Ola O, Akula A, De Michieli L, Knott JD, Lobo R, Mehta RA, et al. Use of the HEAR score for 30-day risk-stratification in emergency department patients. Am J Med. 2023;136(9):918-26.e5. doi:10.1016/j.amjmed.2023.04.041.</p>
+            <p>12. Ashburn NP, Snavely AC, Paradee BE, O'Neill JC, Stopyra JP, Mahler SA. Age differences in the safety and effectiveness of the HEART Pathway accelerated diagnostic protocol for acute chest pain. J Am Geriatr Soc. 2022;70(8):2246-57. doi:10.1111/jgs.17777.</p>
+            <p>13. Pommier T, Portella E, Guilleminot P, Goldstein A, Laurent G, Guenancia C, et al. Chest pain in the emergency room: value of the new HEAR score identifying patients with low risk of acute coronary syndrome without troponin testing. Clinics (Sao Paulo). 2026;81:101214. doi:10.1016/j.clinsp.2026.101214.</p>
+            <p>14. Moumneh T, Penaloza A, Charpentier S, Douillet D, Prunier F, Riou J, et al. Efficacy of HEAR and HEART score to rule out major adverse cardiac events in patients presenting to the emergency department with chest pain: study protocol of the eCARE stepped-wedge randomised control trial. BMJ Open. 2022;12(12):e066953. doi:10.1136/bmjopen-2022-066953.</p>
+            <p>15. Nasr Isfahani M, Mohseni H, Nasri Nasrabadi E, Sarrafzadegan N. Improving chest pain risk assessment: validation of HEART, TIMI, GRACE, EDACS-ADP, and HET for MACE prediction in the emergency department. BMC Emerg Med. 2025;25(1):165. doi:10.1186/s12873-025-01327-4.</p>
+            <p>16. Khalil MH, Sekma A, Yaakoubi H, Bel Haj Ali K, Msolli MA, Beltaief K, et al. 30 day predicted outcome in undifferentiated chest pain: multicenter validation of the HEART score in Tunisian population. BMC Cardiovasc Disord. 2021;21(1):555. doi:10.1186/s12872-021-02381-z.</p>
+            <p>17. Leite L, Baptista R, Leitão J, Cochicho J, Breda F, Elvas L, et al. Chest pain in the emergency department: risk stratification with Manchester triage system and HEART score. BMC Cardiovasc Disord. 2015;15:48. doi:10.1186/s12872-015-0049-6.</p>
+            <p>18. Ataş İ, Yazıcı MM, Bilir Ö, Arıkan C, Şahin AS, Yavaşi Ö, et al. Comparative prognostic performance of HEART, HET, SVEAT, SCARE, EDACS, and INTERCHEST scores for predicting 30-day MACE in emergency department patients with chest pain without STEMI at initial assessment: a prospective multicenter study. BMC Emerg Med. 2026;26(1). doi:10.1186/s12873-026-01880-6.</p>
+            <p>19. Six AJ, Backus BE, Kelder JC. Chest pain in the emergency room: value of the HEART score. Neth Heart J. 2008;16(6):191-6. doi:10.1007/BF03086144.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1754,6 +1944,8 @@
       { id: 'calcium', route: 'calcium', title: 'Cálcio corrigido pela albumina', tag: 'Metabolismo • Eletrólitos', desc: 'Cálcio total ajustado pela albumina (fórmula usual de 0,8 e Payne original), em mg/dL ou mmol/L, com os limites de acurácia frente ao cálcio ionizado.' },
       { id: 'aniongap', route: 'aniongap', title: 'Ânion gap e ânion gap corrigido', tag: 'Ácido-base • Eletrólitos', desc: 'AG = Na − (Cl + HCO₃) e AG corrigido pela albumina (referências 4,4 e 4,0 g/dL), com a controvérsia sobre o benefício da correção.' },
       { id: 'bulario', route: 'bulario', title: 'Fichas de fármacos (piloto)', tag: 'Consulta • Preparo e administração', desc: 'Busca nas fichas de preparo e administração dos fármacos das calculadoras, transcritas do Manual InCor/HCFMUSP v3.0 (2021). Não é a bula.' },
+      { id: 'burns', route: 'burns', title: 'Queimados: superfície queimada e reposição volêmica', tag: 'Queimados • Reposição volêmica', desc: 'Superfície queimada pela regra dos 9 (adulto, criança, lactente) e volume de cristaloide pela Parkland e variantes da OMS, com a diurese-alvo para titular.' },
+      { id: 'heart', route: 'heart', title: 'HEART Score: dor torácica', tag: 'Cardiologia • Dor torácica', desc: 'Estratificação de risco de MACE em dor torácica sem supra de ST: história, ECG, idade, fatores de risco e troponina (0 a 10).' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
       { id: 'settings', route: 'settings', title: 'Aviso Legal & Configurações', tag: 'Preferências', desc: 'Persistência local e restauração de favoritos.' }
     ];
@@ -1999,6 +2191,12 @@
       if (route === 'aniongap') {
         agClear();
       }
+      if (route === 'burns') {
+        qmClear();
+      }
+      if (route === 'heart') {
+        htClear();
+      }
       if (route === 'bulario') {
         document.getElementById('blSearch').value = '';
         state.blFrom = null;
@@ -2080,6 +2278,8 @@
       if (route === 'calcium') { syncFavButtons(); caCalculate(); }
       if (route === 'aniongap') { syncFavButtons(); agCalculate(); }
       if (route === 'bulario') { syncFavButtons(); }
+      if (route === 'burns') { syncFavButtons(); qmCalculate(); }
+      if (route === 'heart') { syncFavButtons(); htCalculate(); }
     }
 
     function initTheme() {
@@ -2126,7 +2326,9 @@
         const matchCa = m.id === 'calcium' && /c[aá]lcio|calcio|albumina|payne|corrigid|hipocalc|hipercalc|ionizado/.test(q);
         const matchAg = m.id === 'aniongap' && /[aâ]nion|anion|\bag\b|acag|acidose|cetoacidose|bicarbonato|albumina|\bgap\b/.test(q);
         const matchBl = m.id === 'bulario' && /bul[aá]|ficha|f[aá]rmaco|medicamento|dilui[cç][aã]o|preparo|estabilidade|apresenta[cç][aã]o|incor|manual/.test(q);
-        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc || matchSv || matchPs || matchCm || matchCv || matchWl || matchWp || matchPx || matchCa || matchAg || matchBl;
+        const matchQm = m.id === 'burns' && /queima|burn|parkland|brooke|scq|tbsa|regra dos 9|regra dos nove|wallace|lund|palma|superf[ií]cie|ressuscita|fluid creep|abrupt/.test(q);
+        const matchHt = m.id === 'heart' && /heart|dor tor[aá]cica|chest pain|troponina|mace|s[ií]ndrome coronari|sca|infarto|iam|cardio/.test(q);
+        return matchMod || matchDva || matchSed || matchPht || matchOp || matchCc || matchDr || matchNc || matchSv || matchPs || matchCm || matchCv || matchWl || matchWp || matchPx || matchCa || matchAg || matchBl || matchQm || matchHt;
       });
 
       const grid = document.getElementById('homeCardsGrid');
@@ -2167,7 +2369,7 @@
     }
     // O favorito é a calculadora (módulo), não o medicamento
     function syncFavButtons() {
-      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness'], ['svFavBtn', 'severity'], ['psFavBtn', 'prognosis'], ['cmFavBtn', 'camicu'], ['cvFavBtn', 'chadsvasc'], ['wlFavBtn', 'wells'], ['wpFavBtn', 'pbw'], ['pxFavBtn', 'oxy'], ['caFavBtn', 'calcium'], ['agFavBtn', 'aniongap'], ['blFavBtn', 'bulario']].forEach(([btnId, mod]) => {
+      [['dvaFavBtn', 'dva'], ['sedFavBtn', 'sedation'], ['renalFavBtn', 'renal'], ['phtFavBtn', 'phenytoin'], ['opFavBtn', 'opioid'], ['ccFavBtn', 'corticoid'], ['drFavBtn', 'drip'], ['ncFavBtn', 'consciousness'], ['svFavBtn', 'severity'], ['psFavBtn', 'prognosis'], ['cmFavBtn', 'camicu'], ['cvFavBtn', 'chadsvasc'], ['wlFavBtn', 'wells'], ['wpFavBtn', 'pbw'], ['pxFavBtn', 'oxy'], ['caFavBtn', 'calcium'], ['agFavBtn', 'aniongap'], ['blFavBtn', 'bulario'], ['qmFavBtn', 'burns'], ['htFavBtn', 'heart']].forEach(([btnId, mod]) => {
         const btn = document.getElementById(btnId);
         if (btn) btn.textContent = state.favModules.has(mod) ? '★ Calculadora favorita' : '☆ Favoritar calculadora';
       });
@@ -4358,6 +4560,301 @@
       blRender();
     }
 
+    // =========================================================================
+    // QUEIMADOS: SCQ (regra dos 9) e reposição volêmica
+    // =========================================================================
+    const QM_REGIONS = {
+      adulto: [['cabeca', 'Cabeça e pescoço', 9], ['msd', 'Membro superior direito', 9], ['mse', 'Membro superior esquerdo', 9], ['torax', 'Tórax anterior', 9], ['abd', 'Abdome anterior (tronco inferior)', 9], ['dsup', 'Dorso superior', 9], ['dinf', 'Dorso inferior', 9], ['mid', 'Membro inferior direito', 18], ['mie', 'Membro inferior esquerdo', 18], ['per', 'Períneo', 1]],
+      crianca: [['cabeca', 'Cabeça e pescoço', 18], ['msd', 'Membro superior direito', 9], ['mse', 'Membro superior esquerdo', 9], ['torax', 'Tórax anterior', 9], ['abd', 'Abdome anterior (tronco inferior)', 9], ['dsup', 'Dorso superior', 9], ['dinf', 'Dorso inferior', 9], ['mid', 'Membro inferior direito', 13.5], ['mie', 'Membro inferior esquerdo', 13.5], ['per', 'Períneo', 1]],
+      lactente: [['cabeca', 'Cabeça e pescoço', 21], ['msd', 'Membro superior direito', 10], ['mse', 'Membro superior esquerdo', 10], ['tronco', 'Tronco anterior', 13], ['dorso', 'Dorso', 13], ['mid', 'Membro inferior direito', 13.5], ['mie', 'Membro inferior esquerdo', 13.5], ['nad', 'Nádegas', 5], ['per', 'Períneo', 1]]
+    };
+    const QM_FRAC = [['', 'Não queimada'], ['0.25', '¼ da região'], ['0.5', '½ da região'], ['0.75', '¾ da região'], ['1', 'Toda a região']];
+    const QM_FORMULAS = {
+      parkland: { k: 4, split: true, name: 'Parkland (4 mL × kg × %SCQ)' },
+      modpark: { k: 3, split: true, name: 'Parkland modificada (3 mL × kg × %SCQ)' },
+      brooke: { k: 2, split: false, name: 'Brooke modificada (2 mL × kg × %SCQ)' },
+      simple: { k: null, split: false, name: 'Simplificada (100 mL × kg)' }
+    };
+    // Desenho esquemático (sem escala): frente e costas. Frente e costas compartilham a mesma região.
+    const QM_COL = { '': 'rgba(148,163,184,0.18)', '0.25': '#fde68a', '0.5': '#fdba74', '0.75': '#f87171', '1': '#b91c1c' };
+    const QM_SYM = { '': '', '0.25': '¼', '0.5': '½', '0.75': '¾', '1': '100%' };
+    function qmGeom(age) {
+      const g = [];
+      const hd = age === 'adulto' ? { cy: 30, r: 20 } : age === 'crianca' ? { cy: 34, r: 26 } : { cy: 38, r: 30 };
+      [['front', 110], ['back', 330]].forEach(([view, ox]) => {
+        const front = view === 'front';
+        g.push({ key: 'cabeca', view, t: 'c', cx: ox, cy: hd.cy, r: hd.r, lbl: true });
+        g.push({ key: 'cabeca', view, t: 'r', x: ox - 8, y: 58, w: 16, h: 16 });
+        if (age === 'lactente') {
+          g.push({ key: front ? 'tronco' : 'dorso', view, t: 'r', x: ox - 32, y: 72, w: 64, h: 116, lbl: true });
+          if (!front) g.push({ key: 'nad', view, t: 'r', x: ox - 30, y: 188, w: 60, h: 20, lbl: true });
+        } else {
+          g.push({ key: front ? 'torax' : 'dsup', view, t: 'r', x: ox - 32, y: 72, w: 64, h: 60, lbl: true });
+          g.push({ key: front ? 'abd' : 'dinf', view, t: 'r', x: ox - 30, y: 132, w: 60, h: 56, lbl: true });
+        }
+        if (front) g.push({ key: 'per', view, t: 'r', x: ox - 9, y: 188, w: 18, h: 16, lbl: true });
+        const L = front ? ['msd', 'mid'] : ['mse', 'mie'], R = front ? ['mse', 'mie'] : ['msd', 'mid'];
+        g.push({ key: L[0], view, t: 'r', x: ox - 56, y: 76, w: 20, h: 120, lbl: true });
+        g.push({ key: R[0], view, t: 'r', x: ox + 36, y: 76, w: 20, h: 120, lbl: true });
+        g.push({ key: L[1], view, t: 'r', x: ox - 31, y: 208, w: 28, h: 210, lbl: true });
+        g.push({ key: R[1], view, t: 'r', x: ox + 3, y: 208, w: 28, h: 210, lbl: true });
+      });
+      return g;
+    }
+    function qmDrawFigure() {
+      const age = document.getElementById('qmAge').value;
+      const box = document.getElementById('qmFigure');
+      if (!age) { box.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400">Selecione a faixa etária para ver o desenho.</div>'; return; }
+      const names = {}; QM_REGIONS[age].forEach(([k, n, p]) => { names[k] = `${n} (${PtBr.fmt(p, p % 1 ? 1 : 0)}%)`; });
+      const els = qmGeom(age).map(s => {
+        const a = `class="qm-reg" data-key="${s.key}" role="button" tabindex="0" aria-label="${names[s.key]}" style="cursor:pointer" stroke="#64748b" stroke-width="1.5"`;
+        const shape = s.t === 'c' ? `<circle ${a} cx="${s.cx}" cy="${s.cy}" r="${s.r}"><title>${names[s.key]}</title></circle>` : `<rect ${a} x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="8"><title>${names[s.key]}</title></rect>`;
+        const tx = s.t === 'c' ? s.cx : s.x + s.w / 2, ty = s.t === 'c' ? s.cy + 4 : s.y + s.h / 2 + 4;
+        return shape + (s.lbl ? `<text class="qm-lbl" data-key="${s.key}" x="${tx}" y="${ty}" text-anchor="middle" font-size="11" font-weight="800" pointer-events="none"></text>` : '');
+      }).join('');
+      box.innerHTML = `<svg viewBox="0 -26 440 456" class="w-full max-w-md mx-auto" role="group" aria-label="Desenho do corpo, frente e costas">
+        <text x="110" y="-8" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Frente</text>
+        <text x="330" y="-8" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Costas</text>${els}</svg>
+        <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] mt-2">${Object.keys(QM_SYM).filter(k => k).map(k => `<span class="inline-flex items-center gap-1"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b;background:${QM_COL[k]}"></span>${QM_SYM[k]}</span>`).join('')}</div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center mt-1">Esquema sem escala. Cada toque avança a fração da região inteira (¼, ½, ¾, 100%) e depois zera. Frente e costas compartilham a mesma região.</p>`;
+    }
+    function qmSync() {
+      document.querySelectorAll('#qmFigure .qm-reg').forEach(el => {
+        const s = document.getElementById('qmR_' + el.dataset.key);
+        el.setAttribute('fill', QM_COL[s ? s.value : '']);
+      });
+      document.querySelectorAll('#qmFigure .qm-lbl').forEach(el => {
+        const s = document.getElementById('qmR_' + el.dataset.key);
+        const v = s ? s.value : '';
+        el.textContent = QM_SYM[v];
+        el.setAttribute('fill', v === '1' || v === '0.75' ? '#ffffff' : '#111827');
+      });
+    }
+    function qmCycle(key) {
+      const s = document.getElementById('qmR_' + key);
+      if (!s) return;
+      const order = QM_FRAC.map(f => f[0]);
+      s.value = order[(order.indexOf(s.value) + 1) % order.length];
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function qmLive(scq, rows) {
+      const el = document.getElementById('qmLive');
+      const age = document.getElementById('qmAge').value;
+      if (!age) { el.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400">O resultado aparece aqui conforme você marca as regiões.</div>'; return; }
+      el.innerHTML = `<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Superfície queimada</div>
+        <div class="text-3xl font-extrabold">${scq ? PtBr.fmt(scq, 1) + '%' : '0%'}</div>` +
+        (rows.length ? '<ul class="text-xs space-y-1 pt-1">' + rows.map(r => `<li class="flex justify-between gap-2"><span>${r.name}<span class="block text-slate-500 dark:text-slate-400">${r.detail}</span></span><strong>${PtBr.fmt(r.val, 1)}%</strong></li>`).join('') + '</ul>'
+          : '<div class="text-xs text-slate-500 dark:text-slate-400 pt-1">Nenhuma região marcada. Toque no desenho.</div>') +
+        '<button type="button" id="qmZeroBtn" class="mt-2 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Zerar desenho</button>';
+    }
+    function qmBuildRegions() {
+      const age = document.getElementById('qmAge').value;
+      const box = document.getElementById('qmRegions');
+      const old = {};
+      box.querySelectorAll('select').forEach(s => { old[s.dataset.key] = s.value; });
+      if (!age) { box.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400 sm:col-span-2">Selecione a faixa etária para ver as regiões.</div>'; qmDrawFigure(); return; }
+      box.innerHTML = QM_REGIONS[age].map(([k, n, p]) => `<div><label class="block text-xs font-bold mb-1">${n} (${PtBr.fmt(p, p % 1 ? 1 : 0)}%)</label>
+        <select data-key="${k}" id="qmR_${k}" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold">${QM_FRAC.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`).join('');
+      box.querySelectorAll('select').forEach(s => { if (old[s.dataset.key] !== undefined) s.value = old[s.dataset.key]; });
+      qmDrawFigure();
+    }
+    function qmCalculate() {
+      const out = document.getElementById('qmResults');
+      const age = document.getElementById('qmAge').value;
+      const mode = document.getElementById('qmSrc').value;
+      const fk = document.getElementById('qmFormula').value;
+      const F = QM_FORMULAS[fk];
+      document.getElementById('qmDirectBox').classList.toggle('hidden', mode !== 'direct');
+      document.getElementById('qmRuleBox').classList.toggle('hidden', mode !== 'rule9');
+      const wt = psRead('qmWeight', 'Peso', 2, 300, 1);
+      const dir = mode === 'direct' ? psRead('qmDirect', 'SCQ', 0, 100, 1) : { st: 'empty' };
+      const palm = mode === 'rule9' ? psRead('qmPalms', 'Palmas', 0, 100, 1) : { st: 'empty' };
+      const hrs = psRead('qmHours', 'Horas desde a queimadura', 0, 24, 1);
+      const giv = psRead('qmGiven', 'Volume já infundido', 0, 100000, 0);
+      const err = [wt, dir, palm, hrs, giv].find(x => x.st === 'err');
+      if (err) { out.innerHTML = svBox('rose', err.msg); return; }
+      // SCQ
+      let scq = null; const rows = [];
+      if (mode === 'direct') {
+        if (dir.st === 'ok') scq = dir.v;
+      } else if (age) {
+        let sum = 0;
+        QM_REGIONS[age].forEach(([k, n, p]) => {
+          const f = Number(document.getElementById('qmR_' + k).value || 0);
+          if (f > 0) { const c = p * f; sum += c; rows.push({ name: n, detail: `${PtBr.fmt(p, p % 1 ? 1 : 0)}% × ${PtBr.fmt(f * 100, 0)}%`, val: c }); }
+        });
+        if (palm.st === 'ok' && palm.v > 0) { sum += palm.v; rows.push({ name: 'Áreas esparsas (palmas)', detail: `${PtBr.fmt(palm.v, 1)} palma(s) × 1%`, val: palm.v }); }
+        if (sum > 0) scq = Math.round(sum * 10) / 10;
+      }
+      qmSync();
+      qmLive(scq, rows);
+      if (scq !== null && scq > 100) { out.innerHTML = svBox('rose', `A soma das áreas dá ${PtBr.fmt(scq, 1)}%, acima de 100%. Confira as regiões e as palmas (não conte a mesma área duas vezes).`); return; }
+      const nothing = !age && wt.st === 'empty' && scq === null && hrs.st === 'empty' && giv.st === 'empty';
+      if (nothing) { out.innerHTML = svBox('slate', 'Informe a faixa etária, o peso e a superfície queimada (regra dos 9 ou % direto). O app não assume valores.'); return; }
+      const miss = [];
+      if (!age) miss.push('faixa etária');
+      if (wt.st === 'empty') miss.push('peso');
+      if (fk !== 'simple' && (scq === null || scq === 0)) miss.push(mode === 'direct' ? 'SCQ (%)' : 'regiões queimadas');
+      const f0 = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'), f1 = v => PtBr.fmt(v, 1);
+      let cards = ''; const w = []; let tbl = '';
+      if (scq !== null && scq > 0) {
+        cards += svTotalCard('Superfície corporal queimada', `${f1(scq)}%`, mode === 'direct' ? 'informada diretamente' : 'soma das regiões marcadas (2º e 3º graus)', 'border-sky-300 bg-sky-50 dark:border-sky-800 dark:bg-sky-950/30');
+        if (rows.length) {
+          tbl = '<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Região</th><th class="py-1.5 pr-3">Cálculo</th><th class="py-1.5 text-right">SCQ</th></tr></thead><tbody>' +
+            rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${r.name}</td><td class="py-1.5 pr-3">${r.detail}</td><td class="py-1.5 text-right font-extrabold">${f1(r.val)}%</td></tr>`).join('') + '</tbody></table></div>';
+        }
+      }
+      if (wt.st === 'ok' && (fk === 'simple' || (scq !== null && scq > 0))) {
+        const total = Math.round(fk === 'simple' ? 100 * wt.v : F.k * wt.v * scq);
+        cards += svTotalCard('Volume de cristaloide em 24 h', `${f0(total)} mL`, fk === 'simple' ? `100 mL × ${f1(wt.v)} kg` : `${F.k} mL × ${f1(wt.v)} kg × ${f1(scq)}%`, 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30');
+        if (F.split) {
+          const half = total / 2;
+          cards += svTotalCard('1ª metade: 0 a 8 h após a queimadura', `${f0(half)} mL`, `taxa inicial ${f0(half / 8)} mL/h`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60');
+          cards += svTotalCard('2ª metade: 8 a 24 h', `${f0(half)} mL`, `${f0(half / 16)} mL/h`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60');
+          if (hrs.st === 'ok') {
+            const g = giv.st === 'ok' ? giv.v : 0;
+            if (hrs.v < 8) {
+              const left = half - g;
+              if (left <= 0) w.push(svBox('amber', `O volume já infundido (${f0(g)} mL) alcança ou passa a 1ª metade (${f0(half)} mL). Reavalie pela diurese antes de manter a taxa.`));
+              else w.push(svBox('slate', `<strong>Taxa ajustada para a hora da queimadura:</strong> faltam ${f0(left)} mL da 1ª metade para as ${f1(8 - hrs.v)} h que restam das primeiras 8 h: <strong>${f0(left / (8 - hrs.v))} mL/h</strong>. As 8 h contam a partir da queimadura. Depois disso, a titulação é pela diurese.`));
+            } else {
+              w.push(svBox('amber', `Já se passaram ${f1(hrs.v)} h: a janela das primeiras 8 h terminou. A 1ª metade seria ${f0(half)} mL${giv.st === 'ok' ? `; foram infundidos ${f0(g)} mL` : ''}. Titule pela diurese.`));
+            }
+          } else if (giv.st === 'ok') {
+            w.push(svBox('slate', 'Informe as horas desde a queimadura para ajustar a taxa ao volume já infundido.'));
+          }
+        } else {
+          cards += svTotalCard('Taxa média em 24 h', `${f0(total / 24)} mL/h`, 'o documento da OMS não define a distribuição ao longo do tempo', 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60');
+        }
+        const uo = wt.v < 30 ? 1 : 0.5;
+        cards += svTotalCard('Diurese-alvo para titular', `${f1(uo)} mL/kg/h`, `${f0(uo * wt.v)} mL/h (${wt.v < 30 ? 'menos de 30 kg' : 'adultos e crianças com 30 kg ou mais'})`, 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30');
+        if (fk === 'simple' && scq !== null && scq > 0 && scq <= 40) w.push(svBox('amber', 'O documento da OMS sugere a fórmula simplificada para pacientes com SCQ acima de 40%.'));
+        if (fk === 'simple' && age !== 'adulto' && age) w.push(svBox('amber', 'Em crianças pequenas, a fórmula simplificada fornece muito menos volume nas primeiras 8 h, segundo o documento da OMS.'));
+        if (fk === 'modpark') w.push(svBox('slate', 'Parkland modificada: a Tabela 15 do documento da OMS traz 3 mL/kg/%SCQ, mas o Anexo 3 do mesmo documento traz 2 mL/kg/%SCQ. O app usa 3 mL.'));
+        if (fk === 'brooke') w.push(svBox('slate', 'No Anexo 3, a OMS descreve a Brooke de outra forma (1,5 mL/kg/%SCQ de cristaloide, 0,5 mL/kg/%SCQ de coloide e 2 L de água livre). O app usa a versão modificada da Tabela 15.'));
+      }
+      if (miss.length) w.unshift(svBox('amber', `<strong>Incompleto.</strong> Falta informar: ${miss.join(', ')}. O app não assume valores.`));
+      if (age && age !== 'adulto') w.push(svBox('amber', 'Crianças podem exigir ajuste do volume; as fórmulas e a diurese-alvo devem ser conferidas com o serviço de queimados.'));
+      w.push(svBox('amber', 'Queimaduras elétricas e lesão inalatória também podem exigir ajuste do volume. A fórmula define só a taxa inicial: ajuste a infusão pela diurese, não apenas pelo volume calculado.'));
+      w.push(svBox('slate', 'ABRUPT (adultos com 20% ou mais de SCQ): o volume em 24 h foi de 4,6 mL/kg/%SCQ na coorte toda (3,7 só com cristaloide e 5,2 com albumina, em pacientes mais graves). Os autores concluem que a meta de 4 mL/kg/%SCQ é adequada nessas queimaduras e ligam o excesso de volume ("fluid creep") à falta de titulação pela diurese (ref. 3).'));
+      out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cards}</div>` + tbl + w.join('');
+    }
+    function qmClear() {
+      ['qmWeight', 'qmDirect', 'qmPalms', 'qmHours', 'qmGiven'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('qmAge').value = '';
+      document.getElementById('qmSrc').value = 'rule9';
+      document.getElementById('qmFormula').value = 'parkland';
+      document.getElementById('qmRegions').innerHTML = '';
+      qmBuildRegions();
+      qmCalculate();
+    }
+    function initBurns() {
+      document.querySelectorAll('#route-burns input').forEach(el => el.addEventListener('input', qmCalculate));
+      document.getElementById('route-burns').addEventListener('change', e => {
+        if (e.target.id === 'qmAge') qmBuildRegions();
+        qmCalculate();
+      });
+      document.getElementById('qmClearBtn').addEventListener('click', () => clearFields('burns'));
+      const fig = document.getElementById('qmFigure');
+      fig.addEventListener('click', e => { const r = e.target.closest('.qm-reg'); if (r) qmCycle(r.dataset.key); });
+      fig.addEventListener('keydown', e => { const r = e.target.closest('.qm-reg'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); qmCycle(r.dataset.key); } });
+      document.getElementById('qmLive').addEventListener('click', e => {
+        if (e.target.id === 'qmZeroBtn') { document.querySelectorAll('#qmRegions select').forEach(sel => { sel.value = ''; }); qmCalculate(); }
+      });
+      document.getElementById('qmFavBtn').addEventListener('click', () => toggleFavModule('burns', 'de queimados'));
+      qmBuildRegions();
+      qmCalculate();
+    }
+
+    // =========================================================================
+    // HEART SCORE
+    // =========================================================================
+    const HT_RF = ['htRfHas', 'htRfChol', 'htRfDm', 'htRfObes', 'htRfSmk', 'htRfFam'];
+    function htCalculate() {
+      const out = document.getElementById('htResults');
+      const chk = id => document.getElementById(id).checked;
+      if (chk('htExclSt') || chk('htExclHemo')) {
+        const why = [chk('htExclSt') ? 'supradesnivelamento de ST' : null, chk('htExclHemo') ? 'instabilidade hemodinâmica' : null].filter(Boolean).join(' e ');
+        out.innerHTML = svBox('rose', `<strong>O HEART não se aplica:</strong> ${why}. O score não foi calculado. Siga o fluxo de síndrome coronariana aguda com supra de ST ou de instabilidade do seu serviço.`);
+        return;
+      }
+      const hist = psSelv('htHist', 'História');
+      const ecg = psSelv('htEcg', 'ECG');
+      const age = psRead('htAge', 'Idade', 18, 120, 0, { int: true });
+      const trRaw = document.getElementById('htTrop').value;
+      const nFac = HT_RF.filter(chk).length;
+      const athero = chk('htAthero'), none = chk('htRfNone');
+      const rfAnswered = none || athero || nFac > 0;
+      const empty = hist.st === 'empty' && ecg.st === 'empty' && age.st === 'empty' && trRaw === '' && !rfAnswered;
+      if (age.st === 'err') { out.innerHTML = svBox('rose', age.msg); return; }
+      if (empty) { out.innerHTML = svBox('slate', 'Preencha os cinco itens (história, ECG, idade, fatores de risco e troponina). O app não assume valores: o que faltar aparece como incompleto.'); return; }
+      const miss = [];
+      if (hist.st === 'empty') miss.push('história');
+      if (ecg.st === 'empty') miss.push('ECG');
+      if (age.st === 'empty') miss.push('idade');
+      if (!rfAnswered) miss.push('fatores de risco (marque os presentes ou "Nenhum")');
+      if (trRaw === '') miss.push('troponina');
+      const agePts = age.st === 'ok' ? (age.v >= 65 ? 2 : age.v >= 45 ? 1 : 0) : null;
+      const rfPts = !rfAnswered ? null : (athero || nFac >= 3) ? 2 : nFac >= 1 ? 1 : 0;
+      const trPts = (trRaw === '' || trRaw === 'pend') ? null : Number(trRaw);
+      const hp = hist.st === 'ok' ? hist.v : null, ep = ecg.st === 'ok' ? ecg.v : null;
+      const w = [];
+      const conflict = none && (athero || nFac > 0);
+      if (conflict) w.push(svBox('amber', 'Você marcou "Nenhum fator de risco" junto com outro fator. Desmarque um dos dois.'));
+      const rows = [
+        { n: 'História', d: hist.st === 'ok' ? ['Pouco suspeita', 'Moderadamente suspeita', 'Muito suspeita'][hp] : 'não informada', p: hp },
+        { n: 'ECG', d: ecg.st === 'ok' ? ['Normal', 'Alteração inespecífica da repolarização', 'Depressão significativa de ST'][ep] : 'não informado', p: ep },
+        { n: 'Idade', d: age.st === 'ok' ? `${age.v} anos (abaixo de 45: 0; 45 a 64: 1; 65 ou mais: 2)` : 'não informada', p: agePts },
+        { n: 'Fatores de risco', d: !rfAnswered ? 'não informados' : athero ? `doença aterosclerótica conhecida (${nFac} fator(es) marcado(s))` : `${nFac} fator(es) (nenhum: 0; 1 ou 2: 1; 3 ou mais: 2)`, p: rfPts },
+        { n: 'Troponina', d: trRaw === '' ? 'não informada' : trRaw === 'pend' ? 'ainda não disponível' : ['Até o limite superior', 'De 1 a 3 vezes o limite', 'Mais de 3 vezes o limite'][trPts], p: trPts }
+      ];
+      const tbl = `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-600 dark:text-slate-400"><th class="py-1.5 pr-3">Item</th><th class="py-1.5 pr-3">Valor usado</th><th class="py-1.5 text-right">Pontos</th></tr></thead><tbody>` +
+        rows.map(r => `<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-1.5 pr-3 font-bold">${r.n}</td><td class="py-1.5 pr-3">${r.d}</td><td class="py-1.5 text-right font-extrabold">${r.p === null ? '—' : r.p}</td></tr>`).join('') + '</tbody></table></div>';
+      const known = [hp, ep, agePts, rfPts].every(x => x !== null);
+      const sumKnown = [hp, ep, agePts, rfPts, trPts].filter(x => x !== null).reduce((a, b) => a + b, 0);
+      let cards = '';
+      const bandOf = s => s <= 3 ? 0 : s <= 6 ? 1 : 2;
+      const BANDS = [
+        { name: 'Faixa 0 a 3', tone: 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30', backus: '1,7%', six: '2,5%' },
+        { name: 'Faixa 4 a 6', tone: 'border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30', backus: '16,6%', six: '20,3%' },
+        { name: 'Faixa 7 a 10', tone: 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/30', backus: '50,1%', six: '72,7%' }
+      ];
+      if (known && trPts !== null && !conflict) {
+        const b = BANDS[bandOf(sumKnown)];
+        cards = svTotalCard('HEART Score', `${sumKnown} de 10`, `${b.name}`, b.tone);
+        cards += svTotalCard('MACE nas coortes publicadas', `${b.backus}`, `Backus 2013 (n = 2.440; MACE em 6 semanas). Derivação, Six 2008 (n = 122): ${b.six}. Não é a probabilidade individual do paciente.`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60');
+        w.push(svBox('slate', `Descrição dos autores originais (Six 2008): 0 a 3 respalda alta imediata; 4 a 6, internação para observação; 7 ou mais, estratégia invasiva precoce. Backus 2013: 0 a 3 exclui MACE de curto prazo com mais de 98% de certeza e permite considerar condutas reservadas; 7 a 10 pode indicar condutas mais agressivas. <strong>O app não define a conduta:</strong> ela depende do julgamento clínico e da troponina seriada.`));
+        if (sumKnown <= 3 && agePts === 2) w.push(svBox('amber', 'Idade de 65 anos ou mais: com a idade já valendo 2 pontos, poucos idosos ficam em baixo risco (7,4% no HEART Pathway, contra 32,0% aos 46 a 64 anos e 51,4% aos 21 a 45; ref. 12). Redobre a atenção à troponina seriada.'));
+        if (sumKnown <= 3) w.push(svBox('amber', 'No ensaio randomizado em cluster (Poldervaart 2017), o MACE em 6 semanas nos pacientes de baixo risco foi de 2,0% (IC 95% 1,2 a 3,3%), e os médicos hesitaram em dar alta aos pacientes classificados como baixo risco (ref. 6).'));
+      } else if (known && trRaw === 'pend' && !conflict) {
+        const lo = sumKnown, hi = sumKnown + 2;
+        const bl = bandOf(lo), bh = bandOf(hi);
+        cards = svTotalCard('HEAR (sem troponina)', `${lo} de 8`, `O total final do HEART fica entre ${lo} e ${hi}, ${bl === bh ? 'sempre na ' + BANDS[bl].name.toLowerCase() : 'nas faixas de ' + (bl === 0 ? '0 a 3' : '4 a 6') + ' a ' + (bh === 2 ? '7 a 10' : '4 a 6')}`, 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60');
+        w.push(svBox('amber', '<strong>Resultado parcial.</strong> Falta a troponina para o HEART completo. O uso do HEAR, sem troponina, é hipótese em avaliação (ensaio eCARE em andamento) e perdeu valor com troponina de alta sensibilidade (refs. 11, 13 e 14).'));
+      } else if (miss.length) {
+        w.push(svBox('amber', `<strong>Incompleto.</strong> Falta informar: ${miss.join(', ')}. O app não assume valores nem calcula o total com itens em branco.`));
+      }
+      if (miss.length && cards) w.push(svBox('amber', `Falta informar: ${miss.join(', ')}.`));
+      w.push(svBox('slate', `Desempenho em metanálise (Fernando 2019, 30 estudos, n = 44.202): HEART ≥ 4 teve sensibilidade de 95,9% e especificidade de 44,6% para MACE; HEART ≥ 7, sensibilidade de 39,5% e especificidade de 95,0% (ref. 5).`));
+      out.innerHTML = (cards ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cards}</div>` : '') + tbl + w.join('');
+    }
+    function htClear() {
+      ['htHist', 'htEcg', 'htTrop'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('htAge').value = '';
+      ['htExclSt', 'htExclHemo', 'htAthero', 'htRfNone', ...HT_RF].forEach(id => { document.getElementById(id).checked = false; });
+      htCalculate();
+    }
+    function initHeart() {
+      document.querySelectorAll('#route-heart input').forEach(el => el.addEventListener('input', htCalculate));
+      document.querySelectorAll('#route-heart select, #route-heart input[type=checkbox]').forEach(el => el.addEventListener('change', htCalculate));
+      // "Nenhum" é exclusivo
+      document.getElementById('htRfNone').addEventListener('change', e => { if (e.target.checked) ['htAthero', ...HT_RF].forEach(id => { document.getElementById(id).checked = false; }); htCalculate(); });
+      ['htAthero', ...HT_RF].forEach(id => document.getElementById(id).addEventListener('change', e => { if (e.target.checked) document.getElementById('htRfNone').checked = false; htCalculate(); }));
+      document.getElementById('htClearBtn').addEventListener('click', () => clearFields('heart'));
+      document.getElementById('htFavBtn').addEventListener('click', () => toggleFavModule('heart', 'de HEART Score'));
+      htCalculate();
+    }
+
     function initCorticoid() {
       ccFillSelects();
       document.getElementById('ccFrom').addEventListener('change', e => {
@@ -4397,6 +4894,8 @@
       initCalcium();
       initAnionGap();
       initBulario();
+      initBurns();
+      initHeart();
 
       document.querySelectorAll('[data-back-home]').forEach(btn => {
         btn.addEventListener('click', () => setRoute('home'));
