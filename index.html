@@ -2062,10 +2062,10 @@
       {
         id: 'norepinephrine', name: 'Norepinefrina (Hemitartarato) — Amp. 4 mL / 8 mg (2 mg/mL; 4 mg base)', shortName: 'Norepinefrina (Hemitartarato)', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min', dosePrefix: 'Dose /base',
         fixedWeight: false, isUnits: false, saltToBase: 2.0, mav: true, decimals: 2,
-        minDose: 0.02, maxDose: 1.0, usualText: '0,02 – 1,00 mcg/kg/min (base) ≈ 0,04 – 2,00 (sal)',
+        minDose: 0.025, maxDose: 1.0, usualText: '0,025 – 1,00 mcg/kg/min (base) ≈ 0,05 – 2,00 (sal)',
         subtitle: 'Vasopressor de 1ª linha no choque séptico; dose em base (sal = base × 2).',
-        diluents: 'SG 5% (bula). SF 0,9% não consta na bula e pode reduzir a potência.',
-        avp: 'O Guia Sírio-Libanês e a bula aceitam veia calibrosa (preferencialmente a cubital anterior). Periférico apenas temporário (< 24–48h), com conc. ≤ 64 mcg/mL base; observar o local continuamente.',
+        diluents: 'SG 5% e SF 0,9%.',
+        avp: 'Veia calibrosa (preferencialmente a cubital anterior) e apenas temporário (máximo de 48h), na concentração máxima de 64 mcg/mL (base). Observar o local continuamente.',
         cvc: 'Via preferencial para infusão contínua e doses crescentes.',
         dilutions: [
           { label: 'Padrão 1: 32 mg sal (16 mg base) / 250 mL — 64 mcg/mL base', conc: 64, custom: false },
@@ -2076,22 +2076,22 @@
       {
         id: 'vasopressin', name: 'Vasopressina — Amp. 1 mL / 20 UI', shortName: 'Vasopressina', unit: 'UI/min', unitLabel: 'UI/min',
         fixedWeight: true, isUnits: true, saltToBase: 1.0, mav: true, decimals: 2,
-        minDose: 0.01, maxDose: 0.04, maxConc: 1, usualText: '0,01 – 0,04 UI/min (fixo, sem peso; Sírio-Libanês: choque séptico por 24–96 h; concentração máx. 1 UI/mL; diluições da bula do Encrise®: 0,1 e 1 UI/mL)',
-        subtitle: 'Vasopressor adjuvante de dose fixa (habitual 0,03 UI/min).',
+        minDose: 0.01, maxDose: 0.04, maxConc: 1, usualText: '0,01 – 0,04 UI/min',
+        subtitle: 'Vasopressor adjuvante.',
         diluents: 'SG 5% ou SF 0,9%.',
-        avp: 'Evitar / não recomendado (alto risco de isquemia tecidual). Sírio-Libanês: preferir veia central ou periférica profunda.',
+        avp: 'Não recomendado devido a alto risco de isquemia tecidual. Em situações de urgência, utilizar via periférica profunda.',
         cvc: 'Obrigatório.',
         dilutions: [
-          { label: 'Padrão 1: 50 UI / 500 mL — 0,10 UI/mL (bula)', conc: 0.1, custom: false },
-          { label: 'Padrão 2: 100 UI / 100 mL — 1,00 UI/mL (bula; com restrição de líquidos)', conc: 1, custom: false },
+          { label: 'Padrão 1: 50 UI / 500 mL — 0,10 UI/mL', conc: 0.1, custom: false },
+          { label: 'Padrão 2: 100 UI / 100 mL — 1,00 UI/mL', conc: 1, custom: false },
           { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       },
       {
         id: 'dobutamine', name: 'Dobutamina — Amp. 20 mL / 250 mg (12,5 mg/mL)', shortName: 'Dobutamina', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min',
         fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, decimals: 1,
-        minDose: 2.0, maxDose: 20.0, maxConc: 5000, usualText: '2,0 – 20,0 mcg/kg/min (bula: 2,5 – 10 usual; Sírio-Libanês: 2,5 – 20, máx. 40; concentração máx. 5.000 mcg/mL)',
-        subtitle: 'Inotrópico β1/β2 para disfunção miocárdica e baixo débito.',
+        minDose: 2.0, maxDose: 20.0, maxConc: 5000, usualText: '2,5 – 10,0 mcg/kg/min',
+        subtitle: 'Inotrópico β1/β2',
         diluents: 'SG 5% ou SF 0,9%.',
         avp: 'Temporário em veia calibrosa proximal na diluição padrão.',
         cvc: 'Preferencial para infusão contínua.',
@@ -2104,8 +2104,8 @@
       {
         id: 'dopamine', name: 'Dopamina — Amp. 10 mL / 50 mg (5 mg/mL)', shortName: 'Dopamina', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min',
         fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, decimals: 1,
-        minDose: 2.0, maxDose: 20.0, maxConc: 3200, usualText: '2,0 – 20,0 mcg/kg/min (uso restrito; bula: habitual 5 – 10; Sírio-Libanês: até 20 costuma bastar, máx. 50; concentração máx. 3.200 mcg/mL)',
-        subtitle: 'Catecolamina de uso restrito (evitar "dose renal").',
+        minDose: 2.0, maxDose: 20.0, maxConc: 3200, usualText: '1,0 – 10,0 mcg/kg/min. Dose máxima: 50 mcg/kg/min',
+        subtitle: 'Catecolamina de uso restrito.',
         diluents: 'SG 5% ou SF 0,9%.',
         avp: 'Evitar; apenas emergência temporária em veia calibrosa.',
         cvc: 'Preferencial.',
@@ -2118,10 +2118,10 @@
       {
         id: 'nitroprussiate', name: 'Nitroprussiato de Sódio (Nipride®) — FA 2 mL / 50 mg (25 mg/mL)', shortName: 'Nitroprussiato de Sódio (Nipride®)', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min',
         fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, photo: true, decimals: 2,
-        minDose: 0.25, maxDose: 5.0, maxConc: 400, usualText: '0,25 – 5,00 mcg/kg/min (bula: máx. 8 em adultos, nunca > 10; Sírio-Libanês: máx. 10 ou 400 mcg/min; > 2 por tempo prolongado aumenta o risco de cianeto)',
-        subtitle: 'Vasodilatador de ação ultrarrápida; fotoproteção obrigatória.',
+        minDose: 0.25, maxDose: 5.0, maxConc: 400, usualText: '0,25 – 5,00 mcg/kg/min. Dose máxima adulto: 8 mcg/kg/min',
+        subtitle: 'Vasodilatador de ação ultrarrápida.',
         diluents: 'Exclusivamente SG 5%.',
-        avp: 'Temporário em veia calibrosa proximal.',
+        avp: 'Temporário em veia calibrosa.',
         cvc: 'Preferencial.',
         dilutions: [
           { label: 'Padrão 1: 50 mg / 250 mL — 200 mcg/mL', conc: 200, custom: false },
@@ -2132,10 +2132,10 @@
       {
         id: 'nitroglycerin', name: 'Nitroglicerina (Tridil®) — Amp. 10 mL / 50 mg (5 mg/mL)', shortName: 'Nitroglicerina (Tridil®)', unit: 'mcg/min', unitLabel: 'mcg/min',
         fixedWeight: true, isUnits: false, saltToBase: 1.0, mav: true, decimals: 1,
-        minDose: 5.0, maxDose: 200.0, maxConc: 400, usualText: '5 – 200 mcg/min (fixo, sem peso; Sírio-Libanês: máx. 400 mcg/min e 400 mcg/mL)',
-        subtitle: 'Vasodilatador coronariano; usar frasco Ecoflac/vidro e equipo sem PVC.',
+        minDose: 5.0, maxDose: 200.0, maxConc: 400, usualText: '5 – 200 mcg/min. Dose máxima: 400 mcg/min',
+        subtitle: 'Vasodilatador coronariano.',
         diluents: 'SG 5% ou SF 0,9%.',
-        avp: 'Temporário em veia calibrosa proximal.',
+        avp: 'Temporário em veia calibrosa.',
         cvc: 'Preferencial em infusão prolongada.',
         dilutions: [
           { label: 'Padrão 1: 50 mg / 250 mL — 200 mcg/mL', conc: 200, custom: false },
@@ -2187,7 +2187,7 @@
         fixedWeight: false, isMcgKgMin: false, prisAlert: false,
         minDose: 0.2, maxDose: 0.7, usualText: '0,2 – 0,7 mcg/kg/h (bula do Precedex®; o app não calcula a dose de ataque de 1 mcg/kg em 10 min)',
         subtitle: 'Agonista α2; sedação cooperativa com menor delirium.',
-        route: 'Somente SF 0,9% (bula) — CVC ou AVP.',
+        route: 'Somente SF 0,9% — CVC ou AVP.',
         alert: 'Monitorar bradicardia e hipotensão.',
         dilutions: [
           { label: 'Padrão: 200 mcg / 50 mL — 4 mcg/mL', conc: 4, custom: false },
@@ -4586,15 +4586,17 @@
       { id: 'norepinephrine', name: 'Norepinefrina (noradrenalina)', group: 'Drogas vasoativas', calc: 'dva',
         alias: 'noradrenalina norepinefrina hemitartarato vasopressor choque',
         bula: { brand: "Hemitartarato de norepinefrina 2 mg/mL", active: "", city: "Ribeirão das Neves", maker: "Hypofarma - Instituto de Hypodermia e Farmácia Ltda.", year: null, date: null },
+        extraRefs: ['Peberdy MA, Callaway CW, Neumar RW, et al; American Heart Association. Part 9: post-cardiac arrest care: 2010 American Heart Association guidelines for cardiopulmonary resuscitation and emergency cardiovascular care. Circulation. 2010;122(18 Suppl 3):S768-86.'],
         pres: ["Ampola de 4 mL com 2 mg/mL de hemitartarato (8 mg de sal, equivalentes a 4 mg de norepinefrina base); caixas com 10 ou 50 ampolas"],
-        dose: ["Hipotensão aguda: corrigir a volemia antes, quando possível, e ajustar a velocidade para manter pressão sistólica baixa, em geral de 80 a 100 mmHg", "Em hipertensos prévios, não elevar a pressão a mais de 40 mmHg abaixo da sistólica anterior", "Início citado: 2 a 3 mL/min da diluição de 4 mcg/mL de base; manutenção média: 0,5 a 1 mL/min (2 a 4 mcg/min de base)", "A necessidade varia muito entre pacientes. Doses diárias bem maiores (até 68 mg de base) podem ser necessárias, e então convém procurar hipovolemia oculta", "Parada cardíaca (adjuvante): mesma conduta, depois do retorno do pulso e da ventilação"],
-        dil: ["Diluir em SG 5% ou em SG 5% com NaCl. A glicose protege contra perda de potência por oxidação, e a bula não recomenda usar só solução salina", "Diluição média: 1 ampola (4 mL) em 1.000 mL de SG 5% = 8 mcg/mL de sal (4 mcg/mL de base)", "O grau de diluição depende da necessidade de líquidos: pode ser mais diluída que 4 mcg/mL ou mais concentrada se for preciso restringir volume", "Evitar contato com sais de ferro, álcalis e agentes oxidantes. Sangue e plasma devem correr por via separada (conexão em Y)"],
+        dose: ["Choque séptico ou hipotensão/choque: início de 0,05 a 0,15 mcg/kg/min, titulando pelo desfecho clínico (por exemplo, PAM e perfusão); faixa usual de 0,025 a 1 mcg/kg/min; no choque refratário, raramente de 1 a cerca de 3 mcg/kg/min", "Choque cardiogênico: início de 0,05 mcg/kg/min; faixa usual de 0,05 a 0,4 mcg/kg/min", "Pós-parada cardíaca: início de 0,05 a 0,15 mcg/kg/min; faixa usual de 0,01 a 1 mcg/kg/min; meta de PAM de 65 mmHg e sistólica de 80 a 100 mmHg"],
+        dil: ["Diluir em SG 5% e SF 0,9%", "Evitar contato com sais de ferro, álcalis e agentes oxidantes. Sangue e plasma devem correr por via separada (conexão em Y)"],
         inf: ["Somente infusão intravenosa, em veia de grosso calibre, com gotejador ou bomba para medir o fluxo", "Evitar cateter preso que cause êntase", "Reduzir de forma gradual ao suspender; sem retirada abrupta"],
         est: "24 horas em temperatura ambiente, com pequena perda de atividade, protegida da luz e do calor (equipo âmbar ou papel alumínio). Ampola: 15 a 30 °C, protegida da luz; validade de 24 meses.",
-        diff: ["A bula descreve a diluição de 4 mcg/mL de base. Os padrões da calculadora, 64 e 128 mcg/mL de base, são bem mais concentrados e não constam na bula; ela admite concentrações maiores quando é preciso restringir líquido.", "A bula orienta a dose em mL/min da solução, não em mcg/kg/min. A faixa de 0,02 a 1,0 mcg/kg/min da calculadora não consta na bula.", "A bula informa '2 a 6 mg' de base para 2 a 3 mL/min, o que não bate com a diluição de 4 mcg/mL (seriam cerca de 8 a 12 mcg). Confira a unidade na bula do seu produto."] },
+        diff: ["A bula descreve a diluição de 4 mcg/mL de base. Os padrões da calculadora, 64 e 128 mcg/mL de base, são bem mais concentrados e não constam na bula; ela admite concentrações maiores quando é preciso restringir líquido.", "A bula orienta a dose em mL/min da solução, não em mcg/kg/min. A faixa da calculadora (0,025 a 1,0 mcg/kg/min) vem do UpToDate e não consta na bula.", "A bula informa '2 a 6 mg' de base para 2 a 3 mL/min, o que não bate com a diluição de 4 mcg/mL (seriam cerca de 8 a 12 mcg). Confira a unidade na bula do seu produto."] },
       { id: 'vasopressin', name: 'Vasopressina', group: 'Drogas vasoativas', calc: 'dva',
         alias: 'vasopressina arginina ui choque septico vasoplegia encrise',
         bula: { brand: "Encrise®", active: "vasopressina", city: "Taboão da Serra", maker: "Biolab Sanus Farmacêutica Ltda.", year: null, date: null },
+        extraRefs: ['Peberdy MA, Callaway CW, Neumar RW, et al; American Heart Association. Part 9: post-cardiac arrest care: 2010 American Heart Association guidelines for cardiopulmonary resuscitation and emergency cardiovascular care. Circulation. 2010;122(18 Suppl 3):S768-86.'],
         pres: ["Ampola de 1 mL com 20 UI/mL; caixa com 10 ampolas"],
         dose: ["Choque séptico: 0,01 a 0,04 UI/min em infusão contínua, por 24 a 96 horas, com dose individualizada", "Outros usos da bula: hemorragia digestiva, 0,2 UI/min podendo chegar a 1 UI/min; parada cardíaca, 40 UI por via intravenosa em dose única"],
         dil: ["Diluir em SF 0,9% ou SG 5% até 1 UI/mL (100 UI em 100 mL, com restrição de líquidos) ou até 0,1 UI/mL (50 UI em 500 mL, sem restrição)", "Ampola de uso único: descartar o que sobrar"],
@@ -4745,7 +4747,7 @@
       if (d.bula) {
         const bu = d.bula;
         const dt = bu.date ? `aprovada pela Anvisa em ${bu.date}` : 'data de aprovação não localizada no arquivo';
-        body += `<p class="text-[11px] text-slate-500 dark:text-slate-400">Fonte: bula para profissionais de saúde de ${blEsc(bu.brand)} (${blEsc(bu.maker)}), ${dt}${bu.note ? ` (${blEsc(bu.note)})` : ''}. Texto reescrito e condensado; confirme na bula vigente (Bulário Eletrônico da Anvisa) e no protocolo local.</p>`;
+        body += `<p class="text-[11px] text-slate-500 dark:text-slate-400">Fonte: bula para profissionais de saúde de ${blEsc(bu.brand)} (${blEsc(bu.maker)}), ${dt}${bu.note ? ` (${blEsc(bu.note)})` : ''}. Texto reescrito e condensado; confirme na bula vigente (Bulário Eletrônico da Anvisa) e no protocolo local.${d.alsoSrc ? ' ' + blEsc(d.alsoSrc) : ''}</p>`;
         body += blBlock('Apresentação', d.pres) + blBlock('Dose adulto', d.dose) + blBlock('Diluição', d.dil) + blBlock('Administração e cateter', d.inf) + blBlock('Estabilidade e armazenamento', d.est ? [d.est] : []);
       }
       if (!d.bula && d.diff && d.diff.length) {
@@ -4769,7 +4771,7 @@
       document.getElementById('blList').innerHTML = list.length
         ? list.map(d => blEntryHtml(d, d.id === openId)).join('')
         : '<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 text-sm text-slate-600 dark:text-slate-400">Nenhum fármaco encontrado. O piloto cobre só os fármacos que já estão nas calculadoras do app.</div>';
-      document.getElementById('blMainRefs').innerHTML = list.filter(d => d.bula).map((d, n) => `<p>${n + 1}. ${blVanc(d.bula)}</p>`).join('') || '<p>Sem bula incluída para este fármaco.</p>';
+      document.getElementById('blMainRefs').innerHTML = list.filter(d => d.bula).flatMap(d => [blVanc(d.bula), ...(d.extraRefs || []).map(r => blEsc(r))]).map((t, n) => `<p>${n + 1}. ${t}</p>`).join('') || '<p>Sem bula incluída para este fármaco.</p>';
       document.getElementById('blBackBtn').classList.toggle('hidden', !state.blFrom);
       if (openId) {
         const el = document.getElementById(`bul-${openId}`);
