@@ -175,9 +175,6 @@
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
           <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
           <p>1. Brasil. Agência Nacional de Vigilância Sanitária (ANVISA). Bulário Eletrônico: bulas profissionais dos medicamentos. Confirmar a versão vigente no bulário.</p>
-          <p>2. Hospital Sírio-Libanês. Guia Farmacêutico. São Paulo: Hospital Sírio-Libanês; edição 2014/2015.</p>
-          <p>3. Instituto do Coração (InCor), Hospital das Clínicas da FMUSP. Manual para prescrição, preparo e administração de medicamentos: pacientes críticos. Versão 3.0. São Paulo: HCFMUSP; 2021.</p>
-          <p class="text-slate-500">Referências-base do app para doses e diluições; detalhes e conferência em Metodologia e Referências, Parte II.</p>
         </div>
       </div>
     </section>
@@ -286,9 +283,6 @@
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
           <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
           <p>1. Brasil. Agência Nacional de Vigilância Sanitária (ANVISA). Bulário Eletrônico: bulas profissionais dos medicamentos. Confirmar a versão vigente no bulário.</p>
-          <p>2. Hospital Sírio-Libanês. Guia Farmacêutico. São Paulo: Hospital Sírio-Libanês; edição 2014/2015.</p>
-          <p>3. Instituto do Coração (InCor), Hospital das Clínicas da FMUSP. Manual para prescrição, preparo e administração de medicamentos: pacientes críticos. Versão 3.0. São Paulo: HCFMUSP; 2021.</p>
-          <p class="text-slate-500">Referências-base do app para doses e diluições; detalhes e conferência em Metodologia e Referências, Parte II.</p>
         </div>
       </div>
     </section>
@@ -726,7 +720,7 @@
 
         <div id="svPanelS2" class="space-y-4 hidden">
           <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
-            <strong>SOFA-2 é um módulo separado.</strong> Foi desenvolvido e validado em adultos de UTI, ainda precisa de validação externa e não substitui o SOFA original nas diretrizes atuais (o Sepsis-3 usa o SOFA original). Não compare o total do SOFA-2 com o do SOFA original.
+            <strong>SOFA-2 é um módulo separado.</strong> Foi desenvolvido em 4 coortes e validado externamente em 6 coortes de adultos de UTI de 9 países (ref. 2), mas não substitui o SOFA original nas diretrizes atuais (o Sepsis-3 usa o SOFA original). Não compare o total do SOFA-2 com o do SOFA original.
           </div>
           <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Cérebro</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Gcs" class="block text-xs font-bold mb-1">Glasgow (3 a 15; sedado: último GCS antes da sedação)</label><input id="sv2Gcs" type="text" inputmode="decimal" placeholder="Ex.: 14" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Delir" class="block text-xs font-bold mb-1">Fármacos para delirium</label><select id="sv2Delir" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Respiratório</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Pao2" class="block text-xs font-bold mb-1">PaO2 (mmHg)</label><input id="sv2Pao2" type="text" inputmode="decimal" placeholder="Ex.: 80" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Fio2" class="block text-xs font-bold mb-1">FiO2 (%)</label><input id="sv2Fio2" type="text" inputmode="decimal" placeholder="Ex.: 40" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Spo2" class="block text-xs font-bold mb-1">SpO2 (%) — só se PaO2 indisponível</label><input id="sv2Spo2" type="text" inputmode="decimal" placeholder="Ex.: 94" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Supp" class="block text-xs font-bold mb-1">Suporte respiratório</label><select id="sv2Supp" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="nenhum">Sem suporte avançado</option><option value="avancado">Suporte ventilatório avançado</option><option value="ecmo">ECMO</option></select></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Cardiovascular (µg/kg/min)</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Pam" class="block text-xs font-bold mb-1">PAM (mmHg)</label><input id="sv2Pam" type="text" inputmode="decimal" placeholder="Ex.: 62" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Nor" class="block text-xs font-bold mb-1">Noradrenalina</label><div class="flex gap-2"><input id="sv2Nor" type="text" inputmode="decimal" placeholder="Ex.: 0,15" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="sv2NorU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="base">base</option><option value="bit">bitartarato</option></select></div></div><div><label for="sv2Epi" class="block text-xs font-bold mb-1">Adrenalina</label><input id="sv2Epi" type="text" inputmode="decimal" placeholder="Ex.: 0,05" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div><div><label for="sv2Inf" class="block text-xs font-bold mb-1">Vasopressor em infusão contínua por ≥1 h</label><select id="sv2Inf" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div></div><p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 pt-1">Fígado, rim e hemostasia</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="sv2Bili" class="block text-xs font-bold mb-1">Bilirrubina</label><div class="flex gap-2"><input id="sv2Bili" type="text" inputmode="decimal" placeholder="Ex.: 2,5" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="sv2BiliU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="sv2Cr" class="block text-xs font-bold mb-1">Creatinina</label><div class="flex gap-2"><input id="sv2Cr" type="text" inputmode="decimal" placeholder="Ex.: 1,8" class="min-w-0 flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /><select id="sv2CrU" class="w-28 shrink-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-2.5 text-sm font-semibold" aria-label="Unidade"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div><div><label for="sv2Uo" class="block text-xs font-bold mb-1">Diurese</label><select id="sv2Uo" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="ok">Sem critério de oligúria</option><option value="a">&lt;0,5 mL/kg/h por 6–12 h</option><option value="b">&lt;0,5 mL/kg/h por ≥12 h</option><option value="c">&lt;0,3 mL/kg/h por ≥24 h</option><option value="d">Anúria por ≥12 h</option></select></div><div><label for="sv2Rrt" class="block text-xs font-bold mb-1">Terapia renal substitutiva ou critérios para ela</label><select id="sv2Rrt" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold"><option value="">Selecione…</option><option value="sim">Sim</option><option value="nao">Não</option></select></div><div><label for="sv2Plt" class="block text-xs font-bold mb-1">Plaquetas (×10³/µL)</label><input id="sv2Plt" type="text" inputmode="decimal" placeholder="Ex.: 90" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold" /></div></div>
           <div id="svS2Results" class="space-y-3"></div>
@@ -1153,9 +1147,6 @@
           </div>
           <button type="button" id="blClearBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Limpar campos</button>
         </div>
-        <div class="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/35 dark:border-amber-800 p-3.5 text-xs text-amber-950 dark:text-amber-200 font-medium">
-          <strong>Isto não é a bula.</strong> As fichas reproduzem as tabelas de preparo e administração do Manual do InCor/HCFMUSP (versão 3.0, abril de 2021), sem alterar o texto. Podem estar desatualizadas e não substituem a bula vigente (Bulário Eletrônico da Anvisa) nem o protocolo da sua instituição.
-        </div>
         <div>
           <button type="button" id="blAllBtn" class="hidden px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Ver todos os fármacos</button>
         </div>
@@ -1165,10 +1156,6 @@
           <div id="blCount" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1"></div>
         </div>
         <div id="blList" class="space-y-3"></div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1">
-          <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Limitações do piloto</p>
-          <p>Cobre os fármacos que já estão nas calculadoras e constam no manual. Nitroprussiato e nitroglicerina não constam no manual. As referências "(ref. N)" dentro das fichas são as do próprio manual (lista abaixo). O app não guarda dados de pacientes.</p>
-        </div>
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 space-y-1" data-main-refs>
           <p class="font-bold text-xs text-slate-700 dark:text-slate-300">Referências</p>
           <div id="blMainRefs"></div>
@@ -1372,8 +1359,6 @@
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
             <h3 class="font-extrabold">Parte II — Referências</h3>
             <p>• Bulário Eletrônico ANVISA (bulas profissionais), consultado por reproduções das bulas; confirmar a versão vigente no bulário — <strong>conferido</strong></p>
-            <p>• Guia Farmacêutico do Hospital Sírio-Libanês, edição 2014/2015 (CCIH e Farmácia) — <strong>conferido</strong></p>
-            <p>• Manual para Prescrição, Preparo e Administração de Medicamentos — Pacientes Críticos (InCor/HCFMUSP, v3.0, 2021) — <strong>conferido</strong></p>
             <p>• Medicina Intensiva: Abordagem Prática, 6ª ed. (Editora Manole) — <strong>a conferir</strong></p>
             <p>• Micromedex®, UpToDate®/Lexicomp® (referências gerais; não consultadas nesta revisão)</p>
             <p>• Surviving Sepsis Campaign (SSC) &amp; PADIS (2018)</p>
@@ -1384,12 +1369,12 @@
           </div>
           <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
             <h3 class="font-extrabold">Parte III — Conferência das drogas vasoativas (dez/2026)</h3>
-            <p>• Norepinefrina: bula, InCor e Sírio-Libanês (hemitartarato 8 mg/4 mL = 1 mg/mL de base)</p>
-            <p>• Vasopressina: InCor e Sírio-Libanês (a bula brasileira para choque não foi obtida)</p>
-            <p>• Dobutamina: bula, InCor e Sírio-Libanês (concentração máxima 5.000 mcg/mL)</p>
-            <p>• Dopamina: bula, InCor e Sírio-Libanês (concentração máxima 3.200 mcg/mL)</p>
-            <p>• Nitroprussiato e nitroglicerina: bulas (Nipride/Nitroprus/Nitrop e Tridil) e Sírio-Libanês; não constam no manual do InCor</p>
-            <p class="font-bold">• Livro da Manole: ainda não consultado. O guia do Sírio-Libanês é de 2014/2015, mais antigo que o manual do InCor (2021). Conferir antes do uso clínico.</p>
+            <p>• Norepinefrina: bula e Sírio-Libanês (hemitartarato 8 mg/4 mL = 4 mg de base)</p>
+            <p>• Vasopressina: bula do Encrise® e Sírio-Libanês</p>
+            <p>• Dobutamina: bula e Sírio-Libanês (concentração máxima 5.000 mcg/mL)</p>
+            <p>• Dopamina: bula e Sírio-Libanês (concentração máxima de 3.200 mcg/mL, que vem do Sírio-Libanês e não consta na bula)</p>
+            <p>• Nitroprussiato e nitroglicerina: bulas (Nitroprus® e Tridil®)</p>
+            <p class="font-bold">• Livro da Manole: ainda não consultado. O guia do Sírio-Libanês é de 2014/2015. Conferir antes do uso clínico.</p>
           </div>
           <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
             <h3 class="font-extrabold">Parte IV — Fenitoína corrigida pela albumina (Sheiner-Tozer / Winter-Tozer)</h3>
@@ -1564,7 +1549,7 @@
             <p>• Dados ausentes: variáveis em branco são pontuadas como 0 e listadas no resultado, que passa a ser um valor mínimo. O app não guarda valores anteriores, então o carregamento da última observação deve ser feito por você.</p>
             <p>• Delta para sepse: aumento = SOFA atual − SOFA basal (basal em branco = 0, sem disfunção prévia conhecida). O choque séptico só é avaliado quando há sepse pelos critérios acima.</p>
             <p class="font-bold pt-1">SOFA-2 (2025)</p>
-            <p>• Desenvolvido e validado em adultos de UTI (AUROC 0,79 contra 0,77 do SOFA original), ainda precisa de validação externa e não substitui o SOFA original nas diretrizes atuais; por isso é um módulo separado e identificado (refs. 2 e 5).</p>
+            <p>• Desenvolvido com dados de 4 coortes (2.098.356 pacientes) e validado externamente em 6 coortes (1.241.114 pacientes) de UTIs adultas de 9 países (AUROC 0,79 contra 0,77 do SOFA original, resumo da ref. 2, PubMed). Não substitui o SOFA original nas diretrizes atuais; por isso é um módulo separado e identificado (refs. 2 e 5).</p>
             <p>• Cérebro: GCS 15 = 0; 13–14 ou fármacos para delirium = 1; 9–12 = 2; 6–8 = 3; 3–5 = 4. Em paciente sedado, usar o último GCS antes da sedação; se desconhecido, pontuar 0.</p>
             <p>• Respiratório: PaO2/FiO2 &gt;300 = 0; ≤300 = 1; ≤225 = 2; ≤150 com suporte ventilatório avançado = 3; ≤75 com suporte avançado ou ECMO = 4. A relação SpO2/FiO2 só é usada se a PaO2/FiO2 não estiver disponível e a SpO2 for &lt;98%, com cortes de &gt;300, ≤300, ≤250, ≤200 e ≤120 (o app interpreta esses cortes como os da SpO2/FiO2). Sem suporte avançado, a pontuação respiratória máxima é 2.</p>
             <p>• Cardiovascular: soma de noradrenalina + adrenalina (≤0,2 = 2; &gt;0,2 a ≤0,4 = 3; &gt;0,4 = 4), contando apenas vasopressor em infusão contínua por pelo menos 1 hora. Sem vasopressor, PAM ≥70 = 0 e PAM &lt;70 = 1. A noradrenalina deve ser expressa como base; 1 mg de base equivale a 2 mg de bitartarato monoidratado, e o app converte quando a unidade é bitartarato. Outros vasopressores (dopamina, vasopressina) e suporte circulatório mecânico não constam do texto usado e não foram incluídos (ref. 2).</p>
@@ -1857,16 +1842,14 @@
           <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
             <h3 class="font-extrabold">Parte XVIII — Fichas de fármacos (piloto)</h3>
             <p class="font-bold pt-1">Fonte e método</p>
-            <p>• Fonte única: Manual para prescrição, preparo e administração de medicamentos, pacientes críticos (cardiologia e pneumologia), InCor/HCFMUSP, versão 3.0, abril de 2021, 28 páginas, 47 fármacos. As fichas foram transcritas das tabelas das páginas 19 a 26 (bloqueadores neuromusculares, corticosteroides, drogas vasoativas, sedativos, analgesia e sedação), conferidas contra a imagem de cada página.</p>
-            <p>• O manual não é uma bula. Ele próprio cita a bula oficial (Bulário Eletrônico da Anvisa) como uma de suas fontes (ref. 5 do manual), junto com UpToDate, ClinicalKey, protocolo NUTI e outras. As referências "(ref. N)" nas fichas são as do manual.</p>
-            <p>• Cobertura: 16 fármacos que já estão nas calculadoras. Nitroprussiato e nitroglicerina não constam no manual; para eles a ficha só informa isso. Não foi feita nenhuma transcrição da bula da Anvisa.</p>
+            <p>• Fonte das fichas: bulas para profissionais de saúde em PDF, enviadas pelo usuário (15 fármacos; marca, fabricante e data de aprovação estão na lista de referências da tela). Cada ficha usa a bula de um único fabricante, reescrita e condensada. Foram lidas as seções de apresentação, posologia, preparo e armazenamento; as demais seções não foram revisadas.</p>
+            <p>• Regra aplicada: onde a bula traz o dado, a ficha usa o valor da bula. Dados que a bula não traz, como doses de infusão de fentanil em UTI, não aparecem na ficha.</p>
+            <p>• Cobertura: 15 fichas com bula. A morfina não tem bula anexada e ficou sem dados.</p>
             <p class="font-bold pt-1">Decisões e pontos a conferir</p>
-            <p>• O texto do manual não foi alterado. A pedido do usuário, as faixas de dose das calculadoras foram alinhadas ao manual, exceto a norepinefrina: propofol (0,3 a 12 mg/kg/h), fentanil (dose fixa de 25 a 200 mcg/h, sem peso), dexmedetomidina (máximo de 1,5, SG 5% como diluente), cetamina (0,04 a 2,5) e rocurônio (mínimo de 8). Por decisão do usuário, as soluções do manual não foram incluídas nas calculadoras: elas só têm as soluções padrão do app e a personalizada. As diferenças de concentração aparecem apenas nas fichas.</p>
-            <p>• Mantido o alerta de PRIS acima de 4 mg/kg/h no propofol (não vem do manual) e a vasopressina com máximo de 0,04 UI/min (o manual cita 0,1 UI/min na ref. 2 e 2,4 UI/h na ref. 8).</p>
-            <p>• Fentanil, diluição simples: o texto diz "1.000 mcg (20 mL) em 20 mL (10 mcg/mL)", mas 10 mcg/mL de 1.000 mcg corresponde a 100 mL finais. Transcrito como está e sinalizado na ficha.</p>
-            <p>• Norepinefrina: não alterada, por decisão do usuário. O manual descreve a ampola como 1 mg/mL (4 mg); a calculadora usa o hemitartarato (2 mg/mL, 8 mg de sal = 4 mg de base).</p>
-            <p>• Cetamina: o manual descreve a dextrocetamina; o app agora avisa para confirmar o produto disponível.</p>
-            <p>• Limites do piloto: o conteúdo pode estar desatualizado (manual de 2021, referências consultadas em 2020). Não substitui a bula vigente. Os 33 demais fármacos do manual não foram incluídos.</p>
+            <p>• Faixas das calculadoras alinhadas à bula, a pedido do usuário: propofol (0,3 a 4,0 mg/kg/h), dexmedetomidina (0,2 a 0,7 mcg/kg/h, só SF 0,9%), rocurônio (5 a 10 mcg/kg/min), escetamina (6 a 30 mg/h, dose fixa) e vasopressina (diluições de 0,1 e 1 UI/mL). A norepinefrina não foi alterada.</p>
+            <p>• Divergências que permanecem entre a bula e as calculadoras: fentanil (a bula não traz infusão contínua em UTI), midazolam (padrão de 1,5 mg/mL mais concentrado que o exemplo da bula), norepinefrina (padrões de 64 e 128 mcg/mL e dose em mcg/kg/min, não em mL/min como na bula) e nitroprussiato (faixa da calculadora e padrão de 400 mcg/mL).</p>
+            <p>• A bula da norepinefrina escreve "2 a 6 mg" de base para 2 a 3 mL/min, o que não bate com a diluição de 4 mcg/mL. As bulas de norepinefrina, escetamina, cisatracúrio, metilprednisolona e propofol não trazem data de aprovação legível no arquivo.</p>
+            <p>• Limites do piloto: o conteúdo pode estar desatualizado e não substitui a bula vigente. Não houve conferência por segundo revisor.</p>
           </div>
           <div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
             <h3 class="font-extrabold">Parte XIX — Queimados: superfície queimada e reposição volêmica</h3>
@@ -1882,7 +1865,7 @@
             <p>• Ref. 5 (OMS 2008, relatório sobre lesões em crianças): não consultada. A regra da palma foi conferida na ref. 1.</p>
             <p class="font-bold pt-1">Decisões do app</p>
             <p>• O app não calcula Lund-Browder: o documento da OMS consultado só traz os valores do adulto e, para crianças, apenas os títulos das idades. Quem usa esse método informa o % direto.</p>
-            <p>• O desenho do corpo é esquemático, sem escala: cada toque avança a fração da região inteira e frente e costas compartilham a mesma região (por exemplo, a perna marcada na frente aparece igual nas costas). Faixas etárias (adulto, criança, lactente) sem limites de idade, porque os documentos consultados não os definem. Fração de cada região em quartos. Se as horas desde a queimadura forem informadas, a taxa da 1ª metade é recalculada para o tempo que resta das 8 h, descontando o volume já infundido (conta derivada de "metade nas 8 h contadas a partir da queimadura").</p>
+            <p>• O desenho do corpo é esquemático, sem escala: cada toque avança a fração da região inteira e cabeça, braços e pernas são divididos em metade anterior e metade posterior, cada uma valendo metade do percentual da região (por exemplo, a perna de 18% vira 9% na frente e 9% nas costas; a divisão é do app, aplicada de forma igual, e as fontes consultadas não detalham a distribuição anterior e posterior de cada região). Faixas etárias (adulto, criança, lactente) sem limites de idade, porque os documentos consultados não os definem. Fração de cada região em quartos. Se as horas desde a queimadura forem informadas, a taxa da 1ª metade é recalculada para o tempo que resta das 8 h, descontando o volume já infundido (conta derivada de "metade nas 8 h contadas a partir da queimadura").</p>
             <p>• As sugestões de segurança (excluir 1º grau; ajuste em crianças, queimadura elétrica e lesão inalatória; mostrar a diurese-alvo e titular) vêm do texto fornecido, sem fonte específica conferida. Não foi implementada a "regra dos 10" do Anexo 3 da OMS (aumentar 100 mL/h a cada 10 kg acima de 80 kg).</p>
             <p>• O texto fornecido não define o limiar de SCQ para iniciar a fórmula de reposição; o app calcula para qualquer SCQ informada.</p>
             <p class="font-bold pt-1">Referências (Vancouver)</p>
@@ -2068,7 +2051,7 @@
       { id: 'oxy', route: 'oxy', title: 'Oxigenação: PaO₂/FiO₂ e índice ROX', tag: 'Ventilação • Insuficiência respiratória', desc: 'Relação PaO₂/FiO₂ com gravidade de Berlin e correção opcional por altitude; índice ROX (SpO₂/FiO₂ ÷ FR) para cânula nasal de alto fluxo, com registro seriado.' },
       { id: 'calcium', route: 'calcium', title: 'Cálcio corrigido pela albumina', tag: 'Metabolismo • Eletrólitos', desc: 'Cálcio total ajustado pela albumina (fórmula usual de 0,8 e Payne original), em mg/dL ou mmol/L, com os limites de acurácia frente ao cálcio ionizado.' },
       { id: 'aniongap', route: 'aniongap', title: 'Ânion gap e ânion gap corrigido', tag: 'Ácido-base • Eletrólitos', desc: 'AG = Na − (Cl + HCO₃) e AG corrigido pela albumina (referências 4,4 e 4,0 g/dL), com a controvérsia sobre o benefício da correção.' },
-      { id: 'bulario', route: 'bulario', title: 'Fichas de fármacos (piloto)', tag: 'Consulta • Preparo e administração', desc: 'Busca nas fichas de preparo e administração dos fármacos das calculadoras, transcritas do Manual InCor/HCFMUSP v3.0 (2021). Não é a bula.' },
+      { id: 'bulario', route: 'bulario', title: 'Fichas de fármacos (piloto)', tag: 'Consulta • Preparo e administração', desc: 'Busca nas fichas de preparo e administração dos fármacos das calculadoras, reescritas a partir das bulas dos fabricantes. Não é a bula.' },
       { id: 'burns', route: 'burns', title: 'Queimados: superfície queimada e reposição volêmica', tag: 'Queimados • Reposição volêmica', desc: 'Superfície queimada pela regra dos 9 (adulto, criança, lactente) e volume de cristaloide pela Parkland e variantes da OMS, com a diurese-alvo para titular.' },
       { id: 'heart', route: 'heart', title: 'HEART Score: dor torácica', tag: 'Cardiologia • Dor torácica', desc: 'Estratificação de risco de MACE em dor torácica sem supra de ST: história, ECG, idade, fatores de risco e troponina (0 a 10).' },
       { id: 'methodology', route: 'methodology', title: 'Metodologia & Referências', tag: 'Base Científica', desc: 'Fórmulas de cálculo e referências bibliográficas por área.' },
@@ -2079,10 +2062,10 @@
       {
         id: 'norepinephrine', name: 'Norepinefrina (Hemitartarato) — Amp. 4 mL / 8 mg (2 mg/mL; 4 mg base)', shortName: 'Norepinefrina (Hemitartarato)', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min', dosePrefix: 'Dose /base',
         fixedWeight: false, isUnits: false, saltToBase: 2.0, mav: true, decimals: 2,
-        minDose: 0.02, maxDose: 1.0, usualText: '0,02 – 1,00 mcg/kg/min (base) ≈ 0,04 – 2,00 (sal); InCor: início 0,05 (base), sem máximo estabelecido',
+        minDose: 0.02, maxDose: 1.0, usualText: '0,02 – 1,00 mcg/kg/min (base) ≈ 0,04 – 2,00 (sal)',
         subtitle: 'Vasopressor de 1ª linha no choque séptico; dose em base (sal = base × 2).',
-        diluents: 'SG 5% (bula e InCor). SF 0,9% não consta na bula e pode reduzir a potência (nota técnica InCor).',
-        avp: 'O InCor indica acesso central; o Guia Sírio-Libanês e a bula aceitam veia calibrosa (preferencialmente a cubital anterior). Periférico apenas temporário (< 24–48h), com conc. ≤ 64 mcg/mL base; observar o local continuamente.',
+        diluents: 'SG 5% (bula). SF 0,9% não consta na bula e pode reduzir a potência.',
+        avp: 'O Guia Sírio-Libanês e a bula aceitam veia calibrosa (preferencialmente a cubital anterior). Periférico apenas temporário (< 24–48h), com conc. ≤ 64 mcg/mL base; observar o local continuamente.',
         cvc: 'Via preferencial para infusão contínua e doses crescentes.',
         dilutions: [
           { label: 'Padrão 1: 32 mg sal (16 mg base) / 250 mL — 64 mcg/mL base', conc: 64, custom: false },
@@ -2093,14 +2076,14 @@
       {
         id: 'vasopressin', name: 'Vasopressina — Amp. 1 mL / 20 UI', shortName: 'Vasopressina', unit: 'UI/min', unitLabel: 'UI/min',
         fixedWeight: true, isUnits: true, saltToBase: 1.0, mav: true, decimals: 2,
-        minDose: 0.01, maxDose: 0.04, maxConc: 1, usualText: '0,01 – 0,04 UI/min (fixo, sem peso; Sírio-Libanês: choque séptico por 24–96 h; concentração máx. 1 UI/mL)',
+        minDose: 0.01, maxDose: 0.04, maxConc: 1, usualText: '0,01 – 0,04 UI/min (fixo, sem peso; Sírio-Libanês: choque séptico por 24–96 h; concentração máx. 1 UI/mL; diluições da bula do Encrise®: 0,1 e 1 UI/mL)',
         subtitle: 'Vasopressor adjuvante de dose fixa (habitual 0,03 UI/min).',
         diluents: 'SG 5% ou SF 0,9%.',
         avp: 'Evitar / não recomendado (alto risco de isquemia tecidual). Sírio-Libanês: preferir veia central ou periférica profunda.',
         cvc: 'Obrigatório.',
         dilutions: [
-          { label: 'Padrão 1: 40 UI / 200 mL — 0,20 UI/mL', conc: 0.2, custom: false },
-          { label: 'Padrão 2: 20 UI / 50 mL — 0,40 UI/mL', conc: 0.4, custom: false },
+          { label: 'Padrão 1: 50 UI / 500 mL — 0,10 UI/mL (bula)', conc: 0.1, custom: false },
+          { label: 'Padrão 2: 100 UI / 100 mL — 1,00 UI/mL (bula; com restrição de líquidos)', conc: 1, custom: false },
           { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       },
@@ -2134,7 +2117,7 @@
       },
       {
         id: 'nitroprussiate', name: 'Nitroprussiato de Sódio (Nipride®) — FA 2 mL / 50 mg (25 mg/mL)', shortName: 'Nitroprussiato de Sódio (Nipride®)', unit: 'mcg/kg/min', unitLabel: 'mcg/kg/min',
-        fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, decimals: 2,
+        fixedWeight: false, isUnits: false, saltToBase: 1.0, mav: true, photo: true, decimals: 2,
         minDose: 0.25, maxDose: 5.0, maxConc: 400, usualText: '0,25 – 5,00 mcg/kg/min (bula: máx. 8 em adultos, nunca > 10; Sírio-Libanês: máx. 10 ou 400 mcg/min; > 2 por tempo prolongado aumenta o risco de cianeto)',
         subtitle: 'Vasodilatador de ação ultrarrápida; fotoproteção obrigatória.',
         diluents: 'Exclusivamente SG 5%.',
@@ -2166,7 +2149,7 @@
       {
         id: 'propofol', name: 'Propofol 1% — 10 mg/mL', shortName: 'Propofol', unit: 'mg/kg/h',
         fixedWeight: false, isMcgKgMin: false, prisAlert: true, prisThreshold: 4.0,
-        minDose: 0.3, maxDose: 12.0, usualText: '0,3 – 12 mg/kg/h (Manual InCor: 5 – 200 mcg/kg/min; manutenção usual 5 – 50 mcg/kg/min = 0,3 – 3 mg/kg/h; alerta PRIS > 4,0)',
+        minDose: 0.3, maxDose: 4.0, usualText: '0,3 – 4,0 mg/kg/h (bula: sedação de adultos ventilados em UTI; não exceder 4 mg/kg/h, salvo se o benefício superar o risco; alerta PRIS > 4,0)',
         subtitle: 'Hipnótico lipofílico de início rápido; monitorar triglicerídeos e PRIS.',
         route: 'Preferencialmente puro. Se diluir, somente em SG 5% (concentração final ≥ 2 mg/mL); não diluir em SF 0,9%. Uso preferencial em CVC ou veia calibrosa exclusiva.',
         alert: 'Trocar equipo a cada 12h; risco de PRIS (acidose metabólica, rabdomiólise, bradicardia).',
@@ -2190,7 +2173,7 @@
       {
         id: 'fentanyl', name: 'Fentanil — 50 mcg/mL', shortName: 'Fentanil', unit: 'mcg/h',
         fixedWeight: true, isMcgKgMin: false, prisAlert: false,
-        minDose: 25, maxDose: 200, usualText: '25 – 200 mcg/h, dose fixa sem peso (Manual InCor: usual 50 – 100 mcg/h; início 25 – 50)',
+        minDose: 25, maxDose: 200, usualText: '25 – 200 mcg/h, dose fixa sem peso (a bula não traz dose de infusão contínua em UTI)',
         subtitle: 'Opioide sintético para analgesia contínua em VM.',
         route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
         alert: 'Risco de rigidez torácica em bolos rápidos e íleo paralítico.',
@@ -2202,9 +2185,9 @@
       {
         id: 'dexmedetomidine', name: 'Dexmedetomidina (Precedex®) — 100 mcg/mL', shortName: 'Dexmedetomidina', unit: 'mcg/kg/h',
         fixedWeight: false, isMcgKgMin: false, prisAlert: false,
-        minDose: 0.2, maxDose: 1.5, usualText: '0,2 – 1,5 mcg/kg/h (manutenção usual 0,2 – 0,7; o app não calcula dose de ataque, que no Manual InCor é 1 mcg/kg em 10 min)',
+        minDose: 0.2, maxDose: 0.7, usualText: '0,2 – 0,7 mcg/kg/h (bula do Precedex®; o app não calcula a dose de ataque de 1 mcg/kg em 10 min)',
         subtitle: 'Agonista α2; sedação cooperativa com menor delirium.',
-        route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
+        route: 'Somente SF 0,9% (bula) — CVC ou AVP.',
         alert: 'Monitorar bradicardia e hipotensão.',
         dilutions: [
           { label: 'Padrão: 200 mcg / 50 mL — 4 mcg/mL', conc: 4, custom: false },
@@ -2212,14 +2195,15 @@
         ]
       },
       {
-        id: 'ketamine', name: 'Cetamina — 50 mg/mL', shortName: 'Cetamina', unit: 'mg/kg/h',
-        fixedWeight: false, isMcgKgMin: false, prisAlert: false,
-        minDose: 0.04, maxDose: 2.5, usualText: '0,04 – 2,5 mg/kg/h (Manual InCor); infusão usual 0,2 – 0,5 mg/kg/h; analgesia adjuvante 0,06 – 0,5',
-        subtitle: 'Antagonista NMDA com efeito analgésico e sedativo (o Manual InCor descreve a dextrocetamina; confirme o produto disponível no seu serviço).',
+        id: 'ketamine', name: 'Escetamina (Ketamin®) — 50 mg/mL', shortName: 'Escetamina', unit: 'mg/h',
+        fixedWeight: true, isMcgKgMin: false, prisAlert: false,
+        minDose: 6, maxDose: 30, usualText: '6 – 30 mg/h, dose fixa sem peso (bula do Ketamin®: manutenção anestésica de 0,1 a 0,5 mg/min = 6 a 30 mg/h, após a indução; a bula não traz dose para sedoanalgesia em UTI)',
+        subtitle: 'Escetamina (S-cetamina), antagonista NMDA, cerca de duas vezes mais potente que a cetamina racêmica: as doses em mg não são intercambiáveis.',
         route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
-        alert: 'Monitorar pressão arterial, frequência cardíaca, secreções e agitação/alucinações.',
+        alert: 'Monitorar pressão arterial, frequência cardíaca, secreções e agitação/alucinações. Incompatível com barbitúricos e diazepam na mesma seringa.',
         dilutions: [
           { label: 'Padrão: 500 mg / 250 mL — 2 mg/mL', conc: 2, custom: false },
+          { label: 'Alternativa da bula: 500 mg / 500 mL — 1 mg/mL', conc: 1, custom: false },
           { label: 'Montar solução (personalizada)', conc: null, custom: true }
         ]
       }
@@ -2241,7 +2225,7 @@
       {
         id: 'rocuronium', name: 'Rocurônio — 10 mg/mL', shortName: 'Rocurônio', unit: 'mcg/kg/min',
         fixedWeight: false, isMcgKgMin: true, prisAlert: false,
-        minDose: 8.0, maxDose: 12.0, usualText: '8,0 – 12,0 mcg/kg/min (Manual InCor)',
+        minDose: 5.0, maxDose: 10.0, usualText: '5,0 – 10,0 mcg/kg/min (bula do Rocuron®: 0,3 a 0,6 mg/kg/h na primeira hora, com redução depois)',
         subtitle: 'BNM aminoesteroide; atenção a acúmulo em disfunção hepática/renal.',
         route: 'SF 0,9% ou SG 5% — CVC ou AVP.',
         alert: 'Sedação profunda obrigatória; monitorar TOF.',
@@ -2454,7 +2438,7 @@
         const matchPx = m.id === 'oxy' && /p\/?f\b|pao2|pao₂|fio2|fio₂|\brox\b|berlin|oxigena|cnaf|alto fluxo|hipoxemia|\bsdra\b|\bards\b|\bs\/f\b/.test(q);
         const matchCa = m.id === 'calcium' && /c[aá]lcio|calcio|albumina|payne|corrigid|hipocalc|hipercalc|ionizado/.test(q);
         const matchAg = m.id === 'aniongap' && /[aâ]nion|anion|\bag\b|acag|acidose|cetoacidose|bicarbonato|albumina|\bgap\b/.test(q);
-        const matchBl = m.id === 'bulario' && /bul[aá]|ficha|f[aá]rmaco|medicamento|dilui[cç][aã]o|preparo|estabilidade|apresenta[cç][aã]o|incor|manual/.test(q);
+        const matchBl = m.id === 'bulario' && /bul[aá]|ficha|f[aá]rmaco|medicamento|dilui[cç][aã]o|preparo|estabilidade|apresenta[cç][aã]o/.test(q);
         const matchQm = m.id === 'burns' && /queima|burn|parkland|brooke|scq|tbsa|regra dos 9|regra dos nove|wallace|lund|palma|superf[ií]cie|ressuscita|fluid creep|abrupt/.test(q);
         const matchHt = m.id === 'heart' && /heart|dor tor[aá]cica|chest pain|troponina|mace|s[ií]ndrome coronari|sca|infarto|iam|cardio/.test(q);
         const matchS1 = m.id === 'sepsis1h' && /sepse|sepsis|choque|pacote|1[ªa] hora|primeira hora|bundle|lactato|hemocultura|cristaloide|vasopressor|noradrenalina|surviving|ssc|antimicrobian|antibi[oó]tico/.test(q);
@@ -2566,6 +2550,7 @@
 
       const badges = [];
       if (drug.mav) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200">MAV</span>');
+      if (drug.photo) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200">Fotossensível</span>');
       if (drug.fixedWeight) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">Sem peso</span>');
       if (drug.saltToBase > 1) badges.push('<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200">Sal → Base ÷2</span>');
       document.getElementById('dvaBadges').innerHTML = badges.join('');
@@ -3715,7 +3700,7 @@
       const w = [];
       if (missing.length) w.push(svBox('amber', `<strong>Variáveis ausentes (pontuadas como 0, regra do dia 1):</strong> ${missing.join(', ')}. Nos dias seguintes, use a última observação disponível. O total é um valor mínimo.`));
       notes.forEach(n => w.push(svBox('slate', n)));
-      w.push(svBox('amber', '<strong>SOFA-2 ≠ SOFA original.</strong> Ainda precisa de validação externa e não substitui o SOFA original nas diretrizes atuais; o critério de sepse do Sepsis-3 usa o SOFA original. Dopamina, vasopressina e suporte circulatório mecânico não estão neste módulo.'));
+      w.push(svBox('amber', '<strong>SOFA-2 ≠ SOFA original.</strong> Foi validado externamente em 6 coortes (ref. 2), mas não substitui o SOFA original nas diretrizes atuais; o critério de sepse do Sepsis-3 usa o SOFA original. Dopamina, vasopressina e suporte circulatório mecânico não estão neste módulo.'));
       out.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${svTotalCard('SOFA-2 total', `${total} / 24`, missing.length ? `Mínimo (${missing.length} ausente(s))` : 'Todas as variáveis informadas')}
         ${svTotalCard('Versão', 'SOFA-2 (2025)', 'Módulo separado do SOFA original')}</div>` + svTable(rows) + (total >= 2 ? svHourBtn() : '') + w.join('');
     }
@@ -4595,143 +4580,160 @@
     }
 
     // =========================================================================
-    // BULÁRIO PILOTO: fichas de preparo e administração (Manual InCor/HCFMUSP v3.0, abr/2021)
-    // Transcrição fiel das tabelas do manual; "r" = número da referência do próprio manual.
+    // BULÁRIO PILOTO: fichas de preparo e administração, reescritas a partir das bulas dos fabricantes
     // =========================================================================
-    const BUL_SRC = 'Manual para prescrição, preparo e administração de medicamentos: pacientes críticos, cardiologia e pneumologia. InCor/HCFMUSP, Unidade de Farmácia. Versão 3.0, abril de 2021.';
-    const BUL_MANUAL_REFS = [
-      '2. UpToDate.',
-      '3. Manual de orientações para o preparo e administração de medicamentos via sonda enteral. InCor/HCFMUSP, julho de 2020.',
-      '4. ClinicalKey.',
-      '5. Bula oficial do medicamento. Bulário eletrônico Anvisa.',
-      '6. Manual de medicamentos injetáveis. InCor/HCFMUSP, dezembro de 2014.',
-      '7. Guia de Manejo Covid-19, versão 1.0, 18/04/2021.',
-      '8. Protocolo de Diluição de Drogas em Unidade de Terapia Intensiva e Centro Cirúrgico, V008. NUTI.',
-      '9. Medscape.'
-    ];
     const BUL_DATA = [
-      { id: 'norepinephrine', name: 'Norepinefrina (noradrenalina)', manualName: 'Noradrenalina', group: 'Drogas vasoativas', page: 23, calc: 'dva',
+      { id: 'norepinephrine', name: 'Norepinefrina (noradrenalina)', group: 'Drogas vasoativas', calc: 'dva',
         alias: 'noradrenalina norepinefrina hemitartarato vasopressor choque',
-        pres: ['1 mg/mL, ampola de 4 mL (4 mg)'],
-        dose: ['Dose mínima: 0,05 mcg/kg/min (ref. 8)', 'Dose máxima: não estabelecida (ref. 8)'],
-        dil: ['Concentrações usuais:', '4 mg (1 ampola) em 250 mL de SG 5% ou SF 0,9% (16 mcg/mL) (ref. 2)', '16 mg (4 ampolas) em 234 mL de SG 5% (64 mcg/mL) (ref. 8)', '32 mg (8 ampolas) em 218 mL de SG 5% (128 mcg/mL) (ref. 6)'],
-        inf: ['Velocidade mínima: 0,05 mcg/kg/min (ref. 8)', 'Cateter: central (refs. 2 e 4)'],
-        est: '24 horas em temperatura ambiente (ref. 8)',
-        diff: ['O manual descreve a ampola como 1 mg/mL (4 mg). A calculadora usa o hemitartarato, 2 mg/mL (8 mg de sal = 4 mg de base). Confira a apresentação do seu estoque.', 'As concentrações de 64 e 128 mcg/mL coincidem com os padrões da calculadora.'] },
-      { id: 'vasopressin', name: 'Vasopressina', manualName: 'Vasopressina', group: 'Drogas vasoativas', page: 23, calc: 'dva',
-        alias: 'vasopressina arginina ui choque septico vasoplegia',
-        pres: ['20 UI/mL, ampola de 1 mL (20 UI)'],
-        dose: ['Dose mínima: 0,6 UI/hora (ref. 8)', 'Dose máxima: 2,4 UI/hora (ref. 8)', 'Dose inicial: 0,03 UI/minuto (ref. 2)', 'Dose máxima: 0,1 UI/minuto (ref. 2)'],
-        dil: ['Simples: 20 UI (1 ampola) em SG 5% ou SF 0,9% em 100 mL (0,2 UI/mL) (ref. 8)', 'Concentrada: 20 UI (1 ampola) em SG 5% ou SF 0,9% em 50 mL (0,4 UI/mL) (ref. 8)', 'Simples: 50 UI (2 ampolas e meia) em SG 5% ou SF 0,9% em 500 mL (0,1 UI/mL) (ref. 2)', 'Concentrada: 100 UI (5 ampolas) em SG 5% ou SF 0,9% em 100 mL (1 UI/mL) (ref. 2)'],
-        inf: ['Mínima: 0,6 UI/hora; máxima: 2,4 UI/hora (ref. 8)', 'Cateter: central (refs. 2 e 4)'],
-        est: 'Uso imediato (ref. 8); 18 horas em temperatura ambiente (ref. 4); 24 horas sob refrigeração (ref. 4)',
-        diff: ['A faixa de 0,01 a 0,04 UI/min equivale a 0,6 a 2,4 UI/h, como no manual. O manual cita também máxima de 0,1 UI/min (ref. 2); o app manteve 0,04 (ref. 8).', 'As diluições da calculadora são 0,2 e 0,4 UI/mL; o manual traz 0,1, 0,2, 0,4 e 1 UI/mL.'] },
-      { id: 'dobutamine', name: 'Dobutamina', manualName: 'Dobutamina', group: 'Drogas vasoativas', page: 22, calc: 'dva',
-        alias: 'dobutamina inotropico baixo debito',
-        pres: ['12,5 mg/mL, ampola de 20 mL (250 mg)'],
-        dose: ['Dose mínima: 5 mcg/kg/min (ref. 8)', 'Dose máxima: 20 mcg/kg/min (ref. 8)', 'Dose inicial: 0,5 a 1 mcg/kg/min (ref. 2)', 'Manutenção: 2 a 20 mcg/kg/min (ref. 2)', 'Dose máxima: 40 mcg/kg/min (ref. 2)'],
-        dil: ['Simples: 250 mg (1 ampola) em SG 5% ou SF 0,9% em 80 mL (2.500 mcg/mL) (ref. 8)', 'Concentrada: 500 mg (2 ampolas) em SG 5% ou SF 0,9% em 60 mL (5.000 mcg/mL) (ref. 8)', 'Simples: 500 mg (2 ampolas) em SG 5% ou SF 0,9% em 210 mL (2.000 mcg/mL) (refs. 2 e 4)', 'Concentrada: 1.000 mg (4 ampolas) em SG 5% ou SF 0,9% em 170 mL (4.000 mcg/mL) (ref. 2)'],
-        inf: ['Dose mínima: 5 mcg/kg/min; máxima: 20 mcg/kg/min (ref. 8)', 'Cateter: central ou periférico em veia de grande calibre (refs. 2 e 4)'],
-        est: '24 horas em temperatura ambiente (ref. 8)',
-        diff: ['Os padrões da calculadora são 1.000 e 2.000 mcg/mL; no manual aparecem 2.000, 2.500, 4.000 e 5.000 mcg/mL. Só 2.000 mcg/mL coincide.', 'O manual não diz se o volume é o de diluente acrescentado ou o volume final; confira a concentração indicada.'] },
-      { id: 'dopamine', name: 'Dopamina', manualName: 'Dopamina', group: 'Drogas vasoativas', page: 22, calc: 'dva',
-        alias: 'dopamina catecolamina vasopressor',
-        pres: ['5 mg/mL, ampola de 10 mL (50 mg)'],
-        dose: ['Dose usual: 2 a 20 mcg/kg/min (refs. 2 e 4)', 'Dose inicial: 5 mcg/kg/min com incrementos de 5 a 10 mcg/kg/min, até atingir o objetivo hemodinâmico (ref. 4)', 'Dose máxima: 50 mcg/kg/min (doses acima de 20 mcg/kg/min podem aumentar o risco de taquiarritmias e de hipertensão) (refs. 2 e 4)'],
-        dil: ['Simples: 250 mg (5 ampolas) em 200 mL de SF 0,9% ou SG 5% (1 mg/mL) (ref. 6)', 'Simples: 400 mg (8 ampolas) em 170 mL de SF 0,9% ou SG 5% (1,6 mg/mL) (refs. 2 e 4)', 'Concentrada: 800 mg (16 ampolas) em 90 mL de SF 0,9% ou SG 5% (3,2 mg/mL) (refs. 2 e 4)'],
-        inf: ['Titular conforme resposta do paciente, dentro dos parâmetros de dosagem (refs. 2 e 4)', 'Cateter: preferencialmente central ou periférico em veia de grande calibre (refs. 2 e 4)', 'Evitar extravasamento (vesicante) (refs. 2 e 4)'],
-        est: '24 horas em temperatura ambiente (refs. 2, 4 e 6)',
-        diff: ['Os padrões da calculadora são 1.000 e 2.000 mcg/mL; no manual aparecem 1.000, 1.600 e 3.200 mcg/mL. Só 1.000 mcg/mL coincide.'] },
-      { id: 'nitroprussiate', name: 'Nitroprussiato de sódio', manualName: null, group: 'Drogas vasoativas', page: null, calc: 'dva',
-        alias: 'nitroprussiato nipride vasodilatador hipertensiva',
-        diff: ['Não consta no Manual InCor v3.0. Para este fármaco, o app usa a bula (Anvisa) e o Guia Sírio-Libanês, conforme Metodologia e Referências, Parte III.'] },
-      { id: 'nitroglycerin', name: 'Nitroglicerina', manualName: null, group: 'Drogas vasoativas', page: null, calc: 'dva',
+        bula: { brand: "Hemitartarato de norepinefrina 2 mg/mL", active: "", city: "Ribeirão das Neves", maker: "Hypofarma - Instituto de Hypodermia e Farmácia Ltda.", year: null, date: null },
+        pres: ["Ampola de 4 mL com 2 mg/mL de hemitartarato (8 mg de sal, equivalentes a 4 mg de norepinefrina base); caixas com 10 ou 50 ampolas"],
+        dose: ["Hipotensão aguda: corrigir a volemia antes, quando possível, e ajustar a velocidade para manter pressão sistólica baixa, em geral de 80 a 100 mmHg", "Em hipertensos prévios, não elevar a pressão a mais de 40 mmHg abaixo da sistólica anterior", "Início citado: 2 a 3 mL/min da diluição de 4 mcg/mL de base; manutenção média: 0,5 a 1 mL/min (2 a 4 mcg/min de base)", "A necessidade varia muito entre pacientes. Doses diárias bem maiores (até 68 mg de base) podem ser necessárias, e então convém procurar hipovolemia oculta", "Parada cardíaca (adjuvante): mesma conduta, depois do retorno do pulso e da ventilação"],
+        dil: ["Diluir em SG 5% ou em SG 5% com NaCl. A glicose protege contra perda de potência por oxidação, e a bula não recomenda usar só solução salina", "Diluição média: 1 ampola (4 mL) em 1.000 mL de SG 5% = 8 mcg/mL de sal (4 mcg/mL de base)", "O grau de diluição depende da necessidade de líquidos: pode ser mais diluída que 4 mcg/mL ou mais concentrada se for preciso restringir volume", "Evitar contato com sais de ferro, álcalis e agentes oxidantes. Sangue e plasma devem correr por via separada (conexão em Y)"],
+        inf: ["Somente infusão intravenosa, em veia de grosso calibre, com gotejador ou bomba para medir o fluxo", "Evitar cateter preso que cause êntase", "Reduzir de forma gradual ao suspender; sem retirada abrupta"],
+        est: "24 horas em temperatura ambiente, com pequena perda de atividade, protegida da luz e do calor (equipo âmbar ou papel alumínio). Ampola: 15 a 30 °C, protegida da luz; validade de 24 meses.",
+        diff: ["A bula descreve a diluição de 4 mcg/mL de base. Os padrões da calculadora, 64 e 128 mcg/mL de base, são bem mais concentrados e não constam na bula; ela admite concentrações maiores quando é preciso restringir líquido.", "A bula orienta a dose em mL/min da solução, não em mcg/kg/min. A faixa de 0,02 a 1,0 mcg/kg/min da calculadora não consta na bula.", "A bula informa '2 a 6 mg' de base para 2 a 3 mL/min, o que não bate com a diluição de 4 mcg/mL (seriam cerca de 8 a 12 mcg). Confira a unidade na bula do seu produto."] },
+      { id: 'vasopressin', name: 'Vasopressina', group: 'Drogas vasoativas', calc: 'dva',
+        alias: 'vasopressina arginina ui choque septico vasoplegia encrise',
+        bula: { brand: "Encrise®", active: "vasopressina", city: "Taboão da Serra", maker: "Biolab Sanus Farmacêutica Ltda.", year: null, date: null },
+        pres: ["Ampola de 1 mL com 20 UI/mL; caixa com 10 ampolas"],
+        dose: ["Choque séptico: 0,01 a 0,04 UI/min em infusão contínua, por 24 a 96 horas, com dose individualizada", "Outros usos da bula: hemorragia digestiva, 0,2 UI/min podendo chegar a 1 UI/min; parada cardíaca, 40 UI por via intravenosa em dose única"],
+        dil: ["Diluir em SF 0,9% ou SG 5% até 1 UI/mL (100 UI em 100 mL, com restrição de líquidos) ou até 0,1 UI/mL (50 UI em 500 mL, sem restrição)", "Ampola de uso único: descartar o que sobrar"],
+        inf: ["Infusão contínua, de preferência em veia central ou periférica profunda"],
+        est: "Uso imediato",
+        diff: ["A faixa de 0,01 a 0,04 UI/min coincide com a bula.", "Os padrões da calculadora, 0,1 UI/mL (50 UI em 500 mL) e 1 UI/mL (100 UI em 100 mL), seguem as diluições da bula.", "Sem prazo de estabilidade da solução diluída na bula; usar o protocolo local."] },
+      { id: 'dobutamine', name: 'Dobutamina', group: 'Drogas vasoativas', calc: 'dva',
+        alias: 'dobutamina inotropico baixo debito dobutrex',
+        bula: { brand: "Dobutrex®", active: "cloridrato de dobutamina", city: "Cosmópolis", maker: "Antibióticos do Brasil Ltda.", year: "2016", date: '03/03/2016' },
+        pres: ["Ampola de 20 mL com 12,5 mg/mL (250 mg)"],
+        dose: ["Adultos: começar com 2,5 mcg/kg/min e titular a intervalos de poucos minutos; faixa habitual de 2,5 a 10 mcg/kg/min", "Muitas vezes são necessários até 20 mcg/kg/min; até 40 mcg/kg/min foram relatados em raras ocasiões", "Os ensaios controlados não passam de 48 horas de infusão"],
+        dil: ["Diluentes: SG 5%, SF 0,9% e Ringer lactato", "1 ampola (250 mg) em 1.000 mL = 250 mcg/mL; em 500 mL = 500 mcg/mL; em 250 mL = 1.000 mcg/mL", "Concentração máxima: 5.000 mcg/mL (250 mg em 50 mL)", "Cor rósea indica leve oxidação, sem perda de potência dentro do prazo de estabilidade", "Incompatível com soluções alcalinas (bicarbonato), bissulfito de sódio, etanol, hidrocortisona succinato, cefazolina, penicilina e heparina"],
+        inf: ["Somente infusão intravenosa, com bomba, em veia de grosso calibre ou na circulação central", "Corrigir a hipovolemia antes, se possível", "Reduzir de forma gradual ao suspender, para evitar hipotensão", "Evitar extravasamento; a bula descreve infiltração local com fentolamina", "Monitorar pressão arterial, ECG, diurese, débito cardíaco, PVC e potássio"],
+        est: "24 horas em temperatura ambiente após o preparo",
+        diff: ["A faixa de 2 a 20 mcg/kg/min da calculadora cobre o intervalo habitual e o frequente da bula (2,5 a 20).", "Padrões da calculadora: 1.000 mcg/mL (coincide com 250 mg em 250 mL) e 2.000 mcg/mL (500 mg em 250 mL), que não é um dos exemplos da bula, mas fica abaixo do máximo de 5.000 mcg/mL."] },
+      { id: 'dopamine', name: 'Dopamina', group: 'Drogas vasoativas', calc: 'dva',
+        alias: 'dopamina catecolamina vasopressor dopacris',
+        bula: { brand: "Dopacris®", active: "cloridrato de dopamina", city: "Itapira", maker: "Cristália Produtos Químicos Farmacêuticos Ltda.", year: "2026", date: '23/06/2026' },
+        pres: ["Ampola de 10 mL com 5 mg/mL (50 mg)"],
+        dose: ["Começar com 1 a 5 mcg/kg/min, aumentando a cada 5 a 10 minutos até o efeito; em geral bastam 5 a 10 mcg/kg/min", "A infusão deve ser titulada de 1-4 mcg/kg/min, em intervalos de 10 a 30 minutos até a resposta desejada", "Dose máxima: 50 mcg/kg/min; acima dessa dose só em insuficiência circulatória muito grave", "Usar a menor dose que dê desempenho hemodinâmico satisfatório; queda da diurese sem hipotensão pode indicar redução da dose", "Doses baixas (0,5 a 2 mcg/kg/min) aumentam o fluxo renal em normovolêmicos, mas a resposta diminui com infusão prolongada"],
+        dil: ["Diluir em SF 0,9% ou SG 5%", "Exemplo da bula: 1 ampola (50 mg) em 250 mL = 200 mcg/mL", "Não usar em solução alcalina, que inativa o princípio ativo. Cor amarelo-castanha indica decomposição"],
+        inf: ["Somente infusão intravenosa, com bomba, em veia calibrosa (de preferência no braço), evitando extravasamento", "Proteger o frasco da luz", "Suspender de forma gradual, para evitar hipotensão aguda", "Monitorização hemodinâmica essencial, sobretudo em cardiopatia isquêmica e insuficiência cardíaca"],
+        est: "24 horas em temperatura ambiente",
+        diff: ["A faixa de 2 a 20 mcg/kg/min da calculadora está dentro do que a bula descreve (1 a 50).", "Padrões da calculadora: 1.000 e 2.000 mcg/mL (250 e 500 mg em 250 mL). A bula só traz o exemplo de 200 mcg/mL e não define concentração máxima; o limite de 3.200 mcg/mL do app não vem da bula."] },
+      { id: 'nitroprussiate', name: 'Nitroprussiato de sódio', group: 'Drogas vasoativas', calc: 'dva',
+        alias: 'nitroprussiato nitroprus vasodilatador hipertensiva cianeto',
+        bula: { brand: "Nitroprus®", active: "nitroprusseto de sódio", city: "Itapira", maker: "Cristália Produtos Químicos Farmacêuticos Ltda.", year: "2026", date: '16/06/2026' },
+        pres: ["Pó liofilizado em frasco-ampola âmbar de 50 mg, com ampola de diluente (glicose 5%, 2 mL) e envelope fotoprotetor"],
+        dose: ["Dose inicial de 0,3 a 1 mcg/kg/min, aumentar a dose gradualmente: 3 mcg/kg/min; até redução da pressão para 60 a 70% do valor pré-tratamento", "Dose máxima adulto: 8 mcg/kg/min", "Uso prolongado (dias ou semanas): não passar de 2,5 mcg/kg/min em média (3,6 mg/kg/dia); controlar o cianeto e, após 3 dias, o tiocianato (não deve passar de 6 mg/100 mL)", "Idosos podem ser mais sensíveis ao efeito hipotensor"],
+        dil: ["Reconstituição e diluição exclusiva em glicose 5%", "50 mg em 1.000 mL = 50 mcg/mL; em 500 mL = 100 mcg/mL; em 250 mL = 200 mcg/mL", "A solução fica levemente marrom. Preparar na hora, proteger da luz e descartar a sobra e qualquer solução com cor alterada"],
+        inf: ["Titular com medidas frequentes da pressão arterial, usando microgotejador ou bomba de infusão", "Colocar o envelope fotoprotetor sobre o equipo de infusão", "Não interromper de repente: reduzir em 10 a 30 minutos, para evitar efeito rebote", "Cateter venoso periférico ou central"],
+        est: "Solução reconstituída: 4 horas ao abrigo da luz. Após diluição: estabilidade de até 24 horas dentro do envelope fotoprotetor, em temperatura ambiente.",
+        diff: ["A calculadora usa 0,25 a 5 mcg/kg/min e alerta para risco de cianeto acima de 2 mcg/kg/min por tempo prolongado. A bula admite até 8 (adultos) em infusão de até 3 horas e fixa 2,5 mcg/kg/min como média máxima no uso prolongado.", "Padrões da calculadora: 200 mcg/mL (50 mg em 250 mL), que coincide com a bula, e 400 mcg/mL (100 mg em 250 mL), que não consta nela."] },
+      { id: 'nitroglycerin', name: 'Nitroglicerina', group: 'Drogas vasoativas', calc: 'dva',
         alias: 'nitroglicerina tridil vasodilatador coronariano',
-        diff: ['Não consta no Manual InCor v3.0. Para este fármaco, o app usa a bula (Anvisa) e o Guia Sírio-Libanês, conforme Metodologia e Referências, Parte III.'] },
-      { id: 'propofol', name: 'Propofol', manualName: 'Propofol', group: 'Sedativos', page: 25, calc: 'sedation',
-        alias: 'propofol diprivan sedacao hipnotico pris',
-        pres: ['10 mg/mL, ampola de 20 mL (200 mg)'],
-        dose: ['Dose mínima: 25 mcg/kg/min (ref. 8)', 'Dose máxima: 200 mcg/kg/min (ref. 8)', 'Dose inicial: 5 mcg/kg/min, aumentar de 5 a 10 mcg/kg/min a cada 5 a 10 minutos, até o alvo de sedação (refs. 2 e 4)', 'Dose de manutenção usual: 5 a 50 mcg/kg/min (refs. 2 e 4)'],
-        dil: ['Propofol na concentração de 10 mg/mL pode ser diluído em SG 5% (refs. 2 e 4)', 'Propofol na concentração de 20 mg/mL não deve ser diluído (refs. 2 e 4)'],
-        inf: ['Infusão EV: ajuste da taxa conforme resposta do paciente (ref. 2)', 'Cateter: periférico ou central'],
-        est: 'Propofol 10 mg/mL ou 20 mg/mL: 12 horas (refs. 5 e 8). Propofol 10 mg/mL diluído: 6 horas (ref. 4)',
-        diff: ['Calculadora alinhada ao manual: a faixa passou a 0,3 a 12 mg/kg/h (manual: 5 a 200 mcg/kg/min). O alerta de PRIS acima de 4 mg/kg/h foi mantido; ele não vem do manual.'] },
-      { id: 'midazolam', name: 'Midazolam', manualName: 'Midazolam', group: 'Sedativos', page: 25, calc: 'sedation',
-        alias: 'midazolam dormonid benzodiazepinico sedacao',
-        pres: ['5 mg/mL, ampola de 3 mL (15 mg)'],
-        dose: ['Dose mínima: 0,05 mg/kg/h (ref. 8)', 'Dose máxima: 0,2 mg/kg/h (ref. 8)', 'Dose inicial: 0,01 a 0,05 mg/kg (ref. 2)', 'Manutenção: 0,02 a 0,1 mg/kg/h (ref. 2)'],
-        dil: ['Padrão: 150 mg (10 ampolas) em 120 mL de SG 5% ou SF 0,9% (1 mg/mL) (ref. 3)', 'Concentrada: 120 mg (8 ampolas) em 100 mL de SG 5% ou SF 0,9% (1,20 mg/mL) (ref. 8)'],
-        inf: ['Dose mínima: 0,05 mg/kg/h; máxima: 0,2 mg/kg/h (ref. 8)', 'Dose inicial: 0,01 a 0,05 mg/kg/h; manutenção: 0,02 a 0,1 mg/kg/h (ref. 2)', 'Cateter: periférico ou central'],
-        est: '24 horas (ref. 5)',
-        diff: ['Faixa da calculadora alinhada ao manual (0,02 a 0,20 mg/kg/h; manutenção de 0,02 a 0,1 na ref. 2; mínimo de 0,05 e máximo de 0,2 na ref. 8).', 'O padrão da calculadora é 150 mg em 100 mL (1,5 mg/mL). O manual traz 1 mg/mL (padrão) e 1,2 mg/mL (concentrada).'] },
-      { id: 'fentanyl', name: 'Fentanil', manualName: 'Fentanil', group: 'Sedativos', page: 24, calc: 'sedation',
+        bula: { brand: "Tridil®", active: "nitroglicerina", city: "Itapira", maker: "Cristália Produtos Químicos Farmacêuticos Ltda.", year: "2026", date: '17/04/2026' },
+        pres: ["Solução injetável 5 mg/mL, em ampolas de 25 mg (5 mL) ou de 50 mg (10 mL)"],
+        dose: ["Começar com 5 mcg/min e aumentar a cada 3 a 5 minutos, conforme a meta clínica", "Sem resposta a 20 mcg/min, usar incrementos de 10 e depois de 20 mcg/min. Ao surgir resposta parcial da pressão, reduzir o incremento e espaçar os intervalos", "Não exceder 400 mcg/min", "Não há dose ótima fixa; titular por pressão arterial e frequência cardíaca, e por outras medidas quando indicado", "Pacientes com pressão de enchimento baixa ou normal podem responder a até 5 mcg/min e pedem titulação cuidadosa"],
+        dil: ["Diluir em SG 5%, em frasco isento de PVC", "Diluição inicial: 1 ampola (25 ou 50 mg) em 500 mL = 50 ou 100 mcg/mL; 5 mg em 100 mL = 50 mcg/mL", "Concentrações da tabela da bula: 100, 200 e 400 mcg/mL (por exemplo, 50 mg em 250 mL = 200 mcg/mL e 100 mg em 250 mL = 400 mcg/mL)"],
+        inf: ["Não é para injeção intravenosa direta", "A dose depende do material do equipo: tubulação não absorvente exige doses menores, e as doses dos estudos foram obtidas com PVC", "Ao mudar a concentração, lavar ou trocar o equipo antes", "Com bomba volumétrica, usar o fluxo em mL/h da tabela da bula"],
+        est: "Após diluição, 24 horas em frasco isento de PVC, em temperatura ambiente. Proteger da luz.",
+        diff: ["A calculadora usa 5 a 200 mcg/min. O início de 5 mcg/min coincide com a bula, que não fixa dose máxima.", "Os padrões da calculadora, 200 e 400 mcg/mL, coincidem com a tabela de diluição da bula."] },
+      { id: 'propofol', name: 'Propofol', group: 'Sedativos', calc: 'sedation',
+        alias: 'propofol sedacao uti pris',
+        bula: { brand: "Propofol 1% e 2%", active: "", city: "Barueri", maker: "Fresenius Kabi Brasil Ltda.", year: null, date: null, note: 'código PROPOFOL_BU_VPS_05' },
+        pres: ["Emulsão a 1% (10 mg/mL), em ampola de 20 mL e frascos de 20, 50 e 100 mL; a bula também cobre a de 2% (20 mg/mL)"],
+        dose: ["Sedação de adultos ventilados em UTI: 0,3 a 4,0 mg/kg/h; não passar de 4 mg/kg/h, salvo se o benefício superar o risco", "Manutenção anestésica: 4 a 12 mg/kg/h", "Não usar em menores de 3 anos"],
+        dil: ["O propofol 1% só pode ser diluído em SG 5% (bolsa de PVC ou frasco de vidro), no máximo 1:5 (2 mg/mL)", "O propofol 2% não pode ser diluído", "Não usar filtro microbiológico"],
+        inf: ["Bomba de infusão com alarme de oclusão", "Atenção à síndrome da infusão do propofol (PRIS), à carga lipídica (0,1 g de lipídio por mL) e à ausência de conservante antimicrobiano"],
+        est: "Diluído (1%, até 1:5 em SG 5%): até 6 horas. Sem diluir: infusão de no máximo 12 horas. Armazenar a 15 a 30 °C.",
+        diff: ["A faixa da calculadora (0,3 a 4,0 mg/kg/h) segue a bula para sedação em UTI. A anestesia usa 4 a 12 mg/kg/h, fora do escopo do app.", "A calculadora usa propofol puro a 10 mg/mL, o que é compatível com a bula."] },
+      { id: 'midazolam', name: 'Midazolam', group: 'Sedativos', calc: 'sedation',
+        alias: 'midazolam sedacao benzodiazepinico',
+        bula: { brand: "Midazolam", active: "cloridrato de midazolam", city: "Barueri", maker: "Fresenius Kabi Brasil Ltda.", year: "2019", date: '12/11/2019' },
+        pres: ["Ampolas de 1 mg/mL (5 mL) e de 5 mg/mL (3 mL e 10 mL)"],
+        dose: ["Sedação em UTI, adultos: dose inicial de 0,03 a 0,3 mg/kg, em incrementos de 1 a 2,5 mg durante 20 a 30 segundos, com 2 minutos de intervalo; em geral sem passar de 15 mg no total", "Manutenção: 0,03 a 0,2 mg/kg/h. Em hipovolemia, vasoconstrição ou hipotermia, reduzir ou omitir a dose inicial", "Crianças acima de 6 meses: ataque de 0,05 a 0,2 mg/kg e manutenção de 0,06 a 0,12 mg/kg/h. Abaixo de 15 kg, concentração de no máximo 1 mg/mL", "Reavaliar o tratamento prolongado: há risco de abstinência ao suspender"],
+        dil: ["Diluir em SG 5% ou 10%, SF 0,9%, Ringer, Ringer lactato ou levulose 5%", "Exemplo da bula: 15 mg em 100 a 1.000 mL (0,015 a 0,15 mg/mL)"],
+        inf: ["Titular pela resposta clínica; dar o analgésico antes, quando houver dor"],
+        est: "24 horas entre 15 e 30 °C e até 3 dias entre 2 e 8 °C. Ampola: 15 a 30 °C, protegida da luz; não congelar.",
+        diff: ["A calculadora usa 0,02 a 0,2 mg/kg/h; a bula traz 0,03 a 0,2 mg/kg/h.", "O padrão da calculadora, 150 mg em 100 mL (1,5 mg/mL), é mais concentrado que o exemplo da bula (0,015 a 0,15 mg/mL), e a bula não traz estabilidade para essa concentração."] },
+      { id: 'fentanyl', name: 'Fentanil', group: 'Sedativos', calc: 'sedation',
         alias: 'fentanil fentanila opioide analgesia sedacao',
-        pres: ['0,05 mg/mL, ampola de 5 mL (0,25 mg) e ampola de 10 mL (0,5 mg)'],
-        dose: ['Dose mínima: 25 mcg/h (ref. 8)', 'Dose máxima: 200 mcg/h (ref. 8)', 'Usual: 50 a 100 mcg/h (ref. 8)', 'Dose inicial: 25 a 50 mcg/h (ref. 2)', 'Dose usual: 50 a 200 mcg/h (ref. 2)'],
-        dil: ['Simples: diluir 1.000 mcg (20 mL) em SF 0,9% em 20 mL (10 mcg/mL) (ref. 8)', 'Concentrada: 2.500 mcg (50 mL), puro (ref. 8)', 'Padrão: 10 mcg/mL (ref. 2)'],
-        inf: ['Dose mínima: 25 mcg/h; máxima: 200 mcg/h; usual: 50 a 100 mcg/h (ref. 8)', 'Dose inicial: 25 a 50 mcg/h; usual: 50 a 200 mcg/h (ref. 2)', 'Cateter: periférico ou central'],
-        est: '24 horas em temperatura ambiente (ref. 8)',
-        diff: ['Calculadora alinhada ao manual: dose fixa em mcg/h, sem peso, faixa de 25 a 200 mcg/h.', 'Na diluição simples, o texto do manual diz "em 20 mL", mas 10 mcg/mL de 1.000 mcg corresponde a 100 mL finais. Transcrito como está; o padrão do app é 1.000 mcg em 100 mL.'] },
-      { id: 'dexmedetomidine', name: 'Dexmedetomidina', manualName: 'Dexmedetomidina', group: 'Sedativos', page: 24, calc: 'sedation',
+        bula: { brand: "Fentanil®", active: "citrato de fentanila", city: "Cosmópolis", maker: "Antibióticos do Brasil Ltda.", year: "2026", date: '03/07/2026' },
+        pres: ["Solução de 50 mcg/mL em ampolas de 2, 5 ou 10 mL"],
+        dose: ["A bula traz doses de analgesia, anestesia e pré-medicação, não de infusão contínua em UTI", "Exemplos: 50 a 100 mcg IM na pré-medicação; dose baixa de 2 mcg/kg, moderada de 2 a 20 mcg/kg, alta de 20 a 50 mcg/kg; como anestésico, 50 a 100 mcg/kg", "Reduzir a dose em idosos e na insuficiência renal; em obesos, calcular pela massa magra"],
+        dil: ["Pode ser misturado a SF 0,9% ou a glicose para infusão IV, em recipiente plástico"],
+        inf: [],
+        est: "Solução misturada em plástico: usar em até 24 horas. Ampola: 15 a 30 °C, protegida da luz; validade de 36 meses.",
+        diff: ["A bula não traz dose de infusão contínua para sedoanalgesia em UTI. A faixa da calculadora (25 a 200 mcg/h) e o padrão de 10 mcg/mL (1.000 mcg em 100 mL) não têm respaldo na bula; usar o protocolo local e a literatura."] },
+      { id: 'dexmedetomidine', name: 'Dexmedetomidina', group: 'Sedativos', calc: 'sedation',
         alias: 'dexmedetomidina precedex sedacao alfa2',
-        pres: ['100 mcg/mL, frasco-ampola de 2 mL (200 mcg)'],
-        dose: ['Dose mínima: 0,2 mcg/kg/h (ref. 8)', 'Dose máxima: 1,5 mcg/kg/h (ref. 8)', 'Inicial: 1 mcg/kg durante 10 minutos, seguida de infusão de manutenção de 0,2 a 0,7 mcg/kg/h (refs. 2 e 4)'],
-        dil: ['Padrão: diluir 200 mcg (1 frasco-ampola) em 48 mL de SF 0,9% ou SG 5% (4 mcg/mL) (refs. 2, 4 e 8)'],
-        inf: ['Infusão EV: ajuste da taxa conforme resposta do paciente, dentro dos parâmetros de dosagem (refs. 2 e 8)', 'Não administrar EV direta (refs. 2 e 4)', 'Cateter: periférico ou central'],
-        est: '24 horas em temperatura ambiente ou sob refrigeração (ref. 5)',
-        diff: ['Calculadora alinhada ao manual: máximo de 1,5 mcg/kg/h e SG 5% como diluente alternativo.', 'O app não calcula dose de ataque; o manual traz 1 mcg/kg em 10 minutos.'] },
-      { id: 'ketamine', name: 'Cetamina (dextrocetamina)', manualName: 'Dextrocetamina', group: 'Analgesia/sedação (pode ser usado na falta de fentanil)', page: 26, calc: 'sedation',
-        alias: 'cetamina ketamina dextrocetamina escetamina ketalar analgesia sedacao',
-        pres: ['50 mg/mL, ampola de 2 mL (100 mg) e ampola de 10 mL (500 mg)'],
-        dose: ['Dose mínima: 0,05 mg/kg/h (ref. 8)', 'Dose máxima: 0,4 mg/kg/h (ref. 8)', 'Bolus de 0,1 a 0,5 mg/kg, seguido de infusão contínua de 0,2 a 0,5 mg/kg/h (ref. 2)', 'Faixa de dosagem de 0,04 a 2,5 mg/kg/h (ref. 2)'],
-        dil: ['Padrão:', '100 mg (1 ampola de 2 mL) em 100 mL de SF 0,9% ou SG 5% (1 mg/mL) (ref. 4)', '500 mg (1 ampola de 10 mL) em 500 mL de SF 0,9% ou SG 5% (1 mg/mL) (ref. 4)', 'Restrição hídrica:', '100 mg (1 ampola de 2 mL) em 50 mL de SF 0,9% ou SG 5% (2 mg/mL) (ref. 4)', '500 mg (1 ampola de 10 mL) em 250 mL de SF 0,9% ou SG 5% (2 mg/mL) (ref. 4)'],
-        inf: ['Infusão EV: ajuste da taxa conforme resposta do paciente, dentro dos parâmetros de dosagem (ref. 2)', 'Cateter: periférico ou central'],
-        est: '24 horas em temperatura ambiente (ref. 8)',
-        diff: ['Calculadora alinhada ao manual na faixa de 0,04 a 2,5 mg/kg/h.', 'O padrão da calculadora é 500 mg em 250 mL (2 mg/mL), que no manual aparece como diluição para restrição hídrica; o padrão do manual é 1 mg/mL.', 'O manual descreve a dextrocetamina; o app avisa para confirmar o produto disponível.'] },
-      { id: 'cisatracurium', name: 'Cisatracúrio', manualName: 'Cisatracúrio (besilato)', group: 'Bloqueadores neuromusculares', page: 19, calc: 'sedation',
-        alias: 'cisatracurio nimbex bloqueador neuromuscular bnm curare',
-        pres: ['2 mg/mL, ampola de 5 mL (10 mg)'],
-        dose: ['Dose mínima: 1 mcg/kg/minuto (ref. 8)', 'Dose máxima: 3 mcg/kg/minuto (ref. 8)', 'Dose de intubação: 0,15 a 0,2 mg/kg (refs. 2 e 4)', 'Manutenção em bolus: 0,03 mg/kg após 50 minutos da dose inicial, depois conforme resposta clínica (refs. 2 e 4)'],
-        dil: ['Simples: 5 ampolas (50 mg) de cisatracúrio em 75 mL de SF 0,9% ou SG 5% (0,5 mg/mL) (ref. 8)', 'Concentrado: 4 ampolas (40 mg) de cisatracúrio em 20 mL de SF 0,9% ou SG 5% (1 mg/mL) (ref. 8)', 'EV intermitente: pode ser administrado sem diluição (refs. 2 e 4)', 'Infusão EV: 100 mg (10 ampolas) em 250 mL de SF 0,9% ou SG 5% (0,4 mg/mL) (refs. 2 e 4)'],
-        inf: ['Injeção EV rápida: 5 a 10 segundos (ref. 2)', 'Infusão EV: ajuste da taxa conforme resposta, dentro dos parâmetros de dosagem (refs. 4 e 8)', 'Cateter: periférico ou central'],
-        est: '24 horas após diluição (refs. 2, 4 e 8)',
-        diff: ['A faixa de 1 a 3 mcg/kg/min coincide com a da calculadora. O padrão da calculadora (100 mg em 100 mL, 1 mg/mL) equivale à concentração "concentrada" do manual (1 mg/mL); o manual traz ainda 0,4 e 0,5 mg/mL.'] },
-      { id: 'rocuronium', name: 'Rocurônio', manualName: 'Rocurônio', group: 'Bloqueadores neuromusculares', page: 20, calc: 'sedation',
-        alias: 'rocuronio esmeron bloqueador neuromuscular bnm sequencia rapida',
-        pres: ['10 mg/mL, frasco-ampola de 5 mL (50 mg)'],
-        dose: ['Dose mínima: 8 mcg/kg/min (ref. 8)', 'Dose máxima: 12 mcg/kg/min (ref. 8)', 'Intubação em sequência rápida: 0,6 a 1,2 mg/kg', 'Dose inicial: 0,45 a 0,6 mg/kg (refs. 2 e 4)'],
-        dil: ['Administrar sem diluição (ref. 8)', 'Diluir em SF 0,9% ou SG 5% para uma concentração de 5 a 0,5 mg/mL (refs. 2 e 4)'],
-        inf: ['EV direta: 5 a 10 segundos (ref. 4)', 'Infusão EV: ajuste da taxa conforme resposta do paciente, dentro dos parâmetros de dosagem (ref. 8)', 'Cateter: periférico ou central'],
-        est: '24 horas em temperatura ambiente (refs. 4 e 8)',
-        diff: ['Calculadora alinhada ao manual: faixa de 8 a 12 mcg/kg/min.', 'O padrão da calculadora (200 mg em 100 mL, 2 mg/mL) está dentro da faixa de 0,5 a 5 mg/mL do manual.'] },
-      { id: 'morphine', name: 'Morfina', manualName: 'Morfina', group: 'Analgesia/sedação (pode ser usado na falta de fentanil)', page: 26, calc: 'opioid',
+        bula: { brand: "Precedex®", active: "cloridrato de dexmedetomidina", city: "São Paulo", maker: "Pfizer Brasil Ltda.", year: "2026", date: '21/01/2026' },
+        pres: ["Frasco-ampola de 2 mL com 100 mcg/mL (200 mcg)"],
+        dose: ["Dose de ataque de 1,0 mcg/kg em 10 minutos, seguida de manutenção de 0,2 a 0,7 mcg/kg/h", "Estudos com mais de 24 horas usaram doses de até 0,05 mcg/kg/h"],
+        dil: ["Diluir só em SF 0,9%, até 4 mcg/mL (2 mL do frasco + 48 mL = 50 mL)"],
+        inf: ["Bomba de infusão com controle de fluxo; usar logo após o preparo", "Não aplicar em bolus rápido, para reduzir efeitos adversos", "Incompatível com anfotericina B e diazepam; não administrar com sangue ou plasma"],
+        est: "Usar logo após o preparo e descartar após 24 horas. Se não for usada de imediato, guardar sob refrigeração (2 a 8 °C) por no máximo 24 horas. Frasco: 15 a 30 °C.",
+        diff: ["A faixa da calculadora (0,2 a 0,7 mcg/kg/h) segue a bula.", "A calculadora não calcula dose de ataque.", "A calculadora indica só SF 0,9% como diluente, como a bula."] },
+      { id: 'ketamine', name: 'Escetamina (Ketamin®)', group: 'Sedativos', calc: 'sedation',
+        alias: 'cetamina ketamina escetamina dextrocetamina ketamin analgesia sedacao nmda',
+        bula: { brand: "Ketamin®", active: "escetamina", city: "Itapira", maker: "Cristália Produtos Químicos Farmacêuticos Ltda.", year: null, date: null, note: 'o arquivo traz dois blocos com datas diferentes, 14/08/2026 e 25/06/2026' },
+        pres: ["Frasco-ampola de 10 mL com 50 mg/mL (500 mg). É escetamina, que a bula descreve como cerca de duas vezes mais potente que a cetamina racêmica"],
+        dose: ["Indução anestésica IV: 1 a 4,5 mg/kg (média de 2 mg/kg) em 60 segundos; alternativa de 1 a 2 mg/kg a 0,5 mg/kg/min", "Via IM: 6,5 a 13 mg/kg", "Manutenção por infusão: 0,1 a 0,5 mg/min após indução com diazepam; dose adicional igual à metade da dose de indução", "A bula não traz dose para sedoanalgesia em UTI"],
+        dil: ["Diluir em SF 0,9% ou SG 5%: 10 mL (500 mg) em 490 mL = 1 mg/mL; 10 mL em 240 mL = 2 mg/mL", "Incompatível com barbitúricos e diazepam na mesma seringa"],
+        inf: [],
+        est: "Solução diluída: 24 horas entre 15 e 30 °C. Frasco: 15 a 30 °C, protegido da luz; a bula cita validade de 6 dias após aberto.",
+        diff: ["A calculadora agora é de escetamina, como a bula, e usa a única faixa de infusão da bula: manutenção anestésica de 0,1 a 0,5 mg/min (6 a 30 mg/h, dose fixa, sem peso).", "A bula não traz dose para sedoanalgesia em UTI; essa faixa vale após a indução anestésica e deve ser confirmada pelo protocolo local.", "Os padrões de 1 mg/mL (500 mg em 500 mL) e 2 mg/mL (500 mg em 250 mL) coincidem com a bula."] },
+      { id: 'cisatracurium', name: 'Cisatracúrio', group: 'Bloqueadores neuromusculares', calc: 'sedation',
+        alias: 'cisatracurio bnm bloqueio neuromuscular curare',
+        bula: { brand: "CIS®", active: "besilato de cisatracúrio", city: "Itapira", maker: "Cristália Produtos Químicos Farmacêuticos Ltda.", year: null, date: null },
+        pres: ["Solução de 2 mg/mL em ampolas de 5 mL (10 mg) e de 10 mL (20 mg)"],
+        dose: ["Intubação: 0,15 mg/kg em 5 a 10 segundos. Bolus de manutenção: 0,03 mg/kg, que prolonga o bloqueio por cerca de 20 minutos", "Infusão em UTI: iniciar com 3 mcg/kg/min (0,18 mg/kg/h); a faixa observada foi de 0,5 a 10,2 mcg/kg/min", "Na cirurgia, 1 a 2 mcg/kg/min após a estabilização"],
+        dil: ["Diluir a 0,1 a 2,0 mg/mL em SF 0,9%, SG 5%, NaCl 0,18% com SG 4% ou NaCl 0,45% com SG 2,5% (bolsas de PVC ou polipropileno)", "Não é estável em Ringer lactato. Incompatível com propofol e cetorolaco. Sem conservante"],
+        inf: [],
+        est: "Solução diluída: 24 horas entre 5 e 25 °C. Ampola: 2 a 8 °C, protegida da luz; não congelar.",
+        diff: ["A calculadora usa 1 a 3 mcg/kg/min. A bula dá 3 mcg/kg/min como início em UTI e observou 0,5 a 10,2.", "O padrão da calculadora, 100 mg em 100 mL (1 mg/mL), está dentro da faixa de 0,1 a 2,0 mg/mL da bula."] },
+      { id: 'rocuronium', name: 'Rocurônio', group: 'Bloqueadores neuromusculares', calc: 'sedation',
+        alias: 'rocuronio bnm bloqueio neuromuscular intubacao sequencia rapida',
+        bula: { brand: "Rocuron®", active: "brometo de rocurônio", city: "Itapira", maker: "Cristália Produtos Químicos Farmacêuticos Ltda.", year: "2025", date: '08/01/2025', note: 'bula padrão' },
+        pres: ["Frasco-ampola de 5 mL com 10 mg/mL (50 mg)"],
+        dose: ["Intubação: 0,6 mg/kg; sequência rápida: 1,0 mg/kg (com 0,6 mg/kg, intubar em 90 segundos); até 2 mg/kg; manutenção em bolus de 0,15 mg/kg", "Obesos: calcular pelo peso ideal", "UTI: dose inicial de 0,6 mg/kg e depois infusão de 0,3 a 0,6 mg/kg/h na primeira hora (5 a 10 mcg/kg/min), reduzindo ao longo de 6 a 12 horas. A faixa observada foi de 0,2 a 0,5 mg/kg/h; monitorar com TOF"],
+        dil: ["Compatível a 0,5 e 2,0 mg/mL em SF 0,9%, SG 5%, glicofisiológico, água para injetáveis, Ringer lactato e Haemacel", "Incompatível com hidrocortisona, metilprednisolona, furosemida, vancomicina e outros"],
+        inf: [],
+        est: "Iniciar a infusão logo após o preparo e terminá-la em 24 horas; a solução diluída dura no máximo 24 horas entre 2 e 8 °C. Frasco: 2 a 8 °C, protegido da luz; até 4 semanas entre 8 e 30 °C.",
+        diff: ["A faixa da calculadora (5 a 10 mcg/kg/min) corresponde à da bula para a primeira hora; a bula manda reduzir a dose ao longo de 6 a 12 horas.", "O padrão da calculadora, 200 mg em 100 mL (2 mg/mL), coincide com a bula."] },
+      { id: 'morphine', name: 'Morfina', group: 'Analgesia/sedação', calc: 'opioid',
         alias: 'morfina opioide analgesia dor sedacao',
-        pres: ['10 mg/mL, ampola de 1 mL (10 mg)'],
-        dose: ['Administração intermitente: 1 a 4 mg EV a cada 1 a 4 horas, máximo de 10 mg a cada 4 horas (ref. 2)', 'Infusão EV: dose inicial de 15 a 20 mg a 2 mg/min; manutenção de 2 a 5 mg/hora, até 30 mg/h em pacientes muito críticos (ref. 4)', 'Analgesia e sedação em UTI: inicial de 2 a 10 mg/70 kg; manutenção de 2 a 4 mg a cada 1 a 2 horas ou 4 a 8 mg a cada 3 a 4 horas (ref. 2)'],
-        dil: ['Padrão: 100 mg (10 ampolas) em 90 mL de SF 0,9% ou SG 5% (1 mg/mL) (refs. 2, 4 e 7)', 'Diluição para dose em bolus: 10 mg (1 ampola) em 9 mL de SF 0,9% (ref. 3)', 'Concentração máxima: 2 mg/mL (ref. 4)'],
-        inf: ['Injeção lenta: 4 a 5 minutos (refs. 2 e 4)', 'Infusão EV: a taxa deve ser titulada conforme resposta do paciente, dentro dos parâmetros de dosagem (refs. 2 e 4)', 'Cateter: periférico ou central'],
-        est: '24 horas em temperatura ambiente (ref. 7)',
-        diff: ['A calculadora de opioides só converte doses equianalgésicas; não calcula infusão de morfina.'] },
-      { id: 'hydrocortisone', name: 'Hidrocortisona (succinato)', manualName: 'Hidrocortisona (succinato)', group: 'Corticosteroides', page: 21, calc: 'corticoid',
-        alias: 'hidrocortisona solucortef corticoide corticosteroide choque septico',
-        pres: ['100 mg, frasco-ampola', '500 mg, frasco-ampola'],
-        dose: ['Dose recomendada: 200 a 400 mg/dia em doses divididas (ref. 2)', 'Dose na sepse: 50 mg de 6/6 h, ou 200 mg/dia em infusão contínua, durante 3 a 7 dias (ref. 2)'],
-        dil: ['Bolus: diluir em SF 0,9% ou SG 5% a 50 mg/mL, ou seja, frasco de 100 mg em 2 mL e frasco de 500 mg em 10 mL (ref. 6)', 'Infusão EV: diluir em SF 0,9% ou SG 5% a 1 mg/mL, ou seja, frasco de 100 mg em 100 mL e frasco de 500 mg em 500 mL ou 1.000 mL (ref. 6)'],
-        inf: ['Bolus: doses abaixo de 500 mg, mínimo de 30 segundos; doses de 500 mg ou mais, 10 minutos (refs. 2, 5 e 6)', 'Infusão EV: administrar por 20 a 30 minutos (refs. 2 e 6)', 'Cateter: periférico ou central'],
-        est: '24 horas após diluição (ref. 5)',
-        diff: ['A calculadora de corticoides só converte doses equivalentes entre corticoides; não traz doses de sepse nem diluição.'] },
-      { id: 'methylprednisolone', name: 'Metilprednisolona (succinato)', manualName: 'Metilprednisolona (succinato)', group: 'Corticosteroides', page: 21, calc: 'corticoid',
-        alias: 'metilprednisolona solumedrol corticoide corticosteroide pulsoterapia',
-        pres: ['125 mg, frasco-ampola', '500 mg, frasco-ampola'],
-        dose: ['Padrão adulto: 40 a 125 mg/dia, em dose única ou fracionada (ref. 2)', 'Pulsoterapia: 7 a 15 mg/kg/dose, 1 vez ao dia, por 3 a 5 dias (ref. 2)', 'Dose recomendada na Covid-19: 0,5 a 1 mg/kg por 3 a 5 dias (ref. 7)'],
-        dil: ['Padrão: reconstituir em diluente próprio ou em água bacteriostática para injeção (ref. 7)', 'Frasco de 125 mg: 2 mL (50 mg/mL) (ref. 5)', 'Frasco de 500 mg: 8 mL (55,6 mg/mL) (ref. 5)', 'Diluir em 50 mL de SG 5% ou SF 0,9% (ref. 5)'],
-        inf: ['Mínimo de 15 minutos (ref. 2)', 'Doses acima de 500 mg devem ser administradas por, no mínimo, 30 a 60 minutos (refs. 2, 4 e 9)', 'Cateter: periférico ou central'],
-        est: '48 horas após reconstituição (ref. 5)',
-        diff: ['A calculadora de corticoides só converte doses equivalentes entre corticoides; não traz pulsoterapia nem diluição.'] }
+        bula: null,
+        pres: [], dose: [], dil: [], inf: [], est: '',
+        diff: ["Ainda não há bula da morfina no app. Envie a bula para completar a ficha.", "A calculadora de opioides só converte doses equianalgésicas; não calcula infusão de morfina."] },
+      { id: 'hydrocortisone', name: 'Hidrocortisona (succinato)', group: 'Corticoides', calc: 'corticoid',
+        alias: 'hidrocortisona succinato corticoide gliocort choque septico',
+        bula: { brand: "Gliocort®", active: "succinato sódico de hidrocortisona", city: "Barueri", maker: "Fresenius Kabi Brasil Ltda.", year: "2025", date: '05/12/2025' },
+        pres: ["Pó para solução injetável, frascos de 100 mg e de 500 mg"],
+        dose: ["100 a 500 mg IM ou IV (preferir a via IV), repetindo a cada 2, 4 ou 6 horas conforme a resposta", "Dose inicial IV em 30 segundos (100 mg) a 10 minutos (500 mg ou mais)", "A dose diária de manutenção não deve ficar abaixo de 25 mg"],
+        dil: ["Reconstituir 100 mg com 2 mL de água para injetáveis (volume final de 2,08 mL) e 500 mg com 4 mL (volume final de 4,40 mL)", "Para infusão, diluir em SG 5%, SF 0,9% ou glicofisiológico: 100 a 1.000 mL para 100 mg, ou 500 a 1.000 mL para 500 mg", "Volume mínimo de infusão: 100 mL para 100 mg e 500 mL para 500 mg"],
+        inf: [],
+        est: "Reconstituída: 24 horas em temperatura ambiente (15 a 30 °C) ou 3 dias sob refrigeração. Diluída: 24 horas em temperatura ambiente. Pó: 15 a 30 °C, protegido da luz.",
+        diff: ["A calculadora de corticoides só converte doses equipotentes; ela não usa as doses desta ficha.", "Doses para choque séptico não constam na bula; usar o protocolo local."] },
+      { id: 'methylprednisolone', name: 'Metilprednisolona (succinato)', group: 'Corticoides', calc: 'corticoid',
+        alias: 'metilprednisolona succinato corticoide pulsoterapia',
+        bula: { brand: "Metilprednisolona", active: "succinato sódico de metilprednisolona", city: "Barueri", maker: "Fresenius Kabi Brasil Ltda.", year: null, date: null, note: 'código ME-20001204V05' },
+        pres: ["Pó para solução injetável de 125 mg e de 500 mg, com o diluente fornecido (água bacteriostática)"],
+        dose: ["Adjuvante em condições graves: 30 mg/kg IV em pelo menos 30 minutos, podendo repetir a cada 4 a 6 horas por até 48 horas", "Pulsoterapia: 1 g por dia", "Demais indicações: dose inicial de 10 a 500 mg IV; até 250 mg em pelo menos 5 minutos e doses maiores em pelo menos 30 minutos"],
+        dil: ["Reconstituir 125 mg com 2 mL e 500 mg com 8 mL do diluente fornecido (59 mg/mL). Usar só o diluente fornecido", "Para infusão, diluir em SG 5%, SF 0,9% ou SG 5% em NaCl 0,45% ou 0,9%", "Incompatível com rocurônio, cisatracúrio, propofol e outros"],
+        inf: [],
+        est: "48 horas em temperatura ambiente após o preparo.",
+        diff: ["A calculadora de corticoides só converte doses equipotentes; ela não usa as doses desta ficha.", "Esquemas que não constam na bula (por exemplo, para Covid-19) saíram da ficha; usar o protocolo local."] },
     ];
 
+    // Referência da bula no formato Vancouver
+    function blVanc(b) {
+      const titulo = b.brand + (b.active ? ` (${b.active})` : '');
+      const ano = b.year ? b.year : '[s.d.]';
+      const extra = [b.date ? `aprovada pela Anvisa em ${b.date}` : 'data de aprovação não localizada no arquivo', b.note].filter(Boolean).join('; ');
+      return `${blEsc(titulo)} [bula]. ${blEsc(b.city)}: ${blEsc(b.maker)}; ${ano}. Bula do profissional de saúde; ${blEsc(extra)}.`;
+    }
     function blNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-    function blEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function blEsc(s) { return String(s).replace(/\s*\(refs?\. [0-9][0-9, e]*\)/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     function blBlock(title, lines) {
       if (!lines || !lines.length) return '';
       const body = (Array.isArray(lines) ? lines : [lines]).map(l => `<li>${blEsc(l)}</li>`).join('');
@@ -4739,14 +4741,15 @@
     }
     function blEntryHtml(d, open) {
       const calcName = d.calc === 'dva' ? 'Drogas vasoativas' : d.calc === 'sedation' ? 'Sedoanalgesia & BNM' : d.calc === 'opioid' ? 'Conversão de opioides' : 'Corticoides';
-      const inManual = !!d.manualName;
       let body = '';
-      if (inManual) {
-        body += `<p class="text-[11px] text-slate-500 dark:text-slate-400">Manual InCor v3.0, p. ${d.page}${d.manualName !== d.name ? ` (no manual: ${blEsc(d.manualName)})` : ''}</p>`;
-        body += blBlock('Apresentação', d.pres) + blBlock('Dose (como no manual)', d.dose) + blBlock('Diluição', d.dil) + blBlock('Tempo de infusão e cateter', d.inf) + blBlock('Estabilidade', [d.est]);
+      if (d.bula) {
+        const bu = d.bula;
+        const dt = bu.date ? `aprovada pela Anvisa em ${bu.date}` : 'data de aprovação não localizada no arquivo';
+        body += `<p class="text-[11px] text-slate-500 dark:text-slate-400">Fonte: bula para profissionais de saúde de ${blEsc(bu.brand)} (${blEsc(bu.maker)}), ${dt}${bu.note ? ` (${blEsc(bu.note)})` : ''}. Texto reescrito e condensado; confirme na bula vigente (Bulário Eletrônico da Anvisa) e no protocolo local.</p>`;
+        body += blBlock('Apresentação', d.pres) + blBlock('Dose adulto', d.dose) + blBlock('Diluição', d.dil) + blBlock('Administração e cateter', d.inf) + blBlock('Estabilidade e armazenamento', d.est ? [d.est] : []);
       }
-      if (d.diff && d.diff.length) {
-        const title = inManual ? 'Em relação à calculadora do app' : 'Não consta no manual';
+      if (!d.bula && d.diff && d.diff.length) {
+        const title = 'Ficha sem dados';
         body += `<div class="rounded-xl border border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200 p-3.5 text-xs font-medium space-y-1"><div class="font-extrabold">${title}</div>${d.diff.map(t => `<p>${blEsc(t)}</p>`).join('')}</div>`;
       }
       body += `<div><button type="button" data-bul-calc="${d.id}" class="px-3 py-1.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-700 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-900/50 transition">🧮 Abrir na calculadora (${calcName})</button></div>`;
@@ -4759,13 +4762,14 @@
       if (q) state.blOnly = null;
       const list = state.blOnly
         ? BUL_DATA.filter(d => d.id === state.blOnly)
-        : BUL_DATA.filter(d => !q || blNorm(d.name + ' ' + d.manualName + ' ' + d.group + ' ' + d.alias).includes(q));
+        : BUL_DATA.filter(d => !q || blNorm(d.name + ' ' + d.group + ' ' + d.alias).includes(q));
       document.getElementById('blAllBtn').classList.toggle('hidden', !state.blOnly);
       document.getElementById('blSearchBox').classList.toggle('hidden', !!state.blOnly);
       document.getElementById('blCount').textContent = list.length === 1 ? '1 fármaco' : `${list.length} fármacos`;
       document.getElementById('blList').innerHTML = list.length
         ? list.map(d => blEntryHtml(d, d.id === openId)).join('')
         : '<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 text-sm text-slate-600 dark:text-slate-400">Nenhum fármaco encontrado. O piloto cobre só os fármacos que já estão nas calculadoras do app.</div>';
+      document.getElementById('blMainRefs').innerHTML = list.filter(d => d.bula).map((d, n) => `<p>${n + 1}. ${blVanc(d.bula)}</p>`).join('') || '<p>Sem bula incluída para este fármaco.</p>';
       document.getElementById('blBackBtn').classList.toggle('hidden', !state.blFrom);
       if (openId) {
         const el = document.getElementById(`bul-${openId}`);
@@ -4809,7 +4813,6 @@
         const b = e.target.closest('[data-bul-calc]');
         if (b) blToCalc(b.getAttribute('data-bul-calc'));
       });
-      document.getElementById('blMainRefs').innerHTML = BUL_MANUAL_REFS.slice(0, 4).map(r => `<p>${blEsc(r)}</p>`).join('');
       document.getElementById('dvaBulBtn').addEventListener('click', () => blOpen(state.dvaId, 'dva'));
       document.getElementById('sedBulBtn').addEventListener('click', () => blOpen(state.sedId, 'sedation'));
       blRender();
@@ -4823,6 +4826,15 @@
       crianca: [['cabeca', 'Cabeça e pescoço', 18], ['msd', 'Membro superior direito', 9], ['mse', 'Membro superior esquerdo', 9], ['torax', 'Tórax anterior', 9], ['abd', 'Abdome anterior (tronco inferior)', 9], ['dsup', 'Dorso superior', 9], ['dinf', 'Dorso inferior', 9], ['mid', 'Membro inferior direito', 13.5], ['mie', 'Membro inferior esquerdo', 13.5], ['per', 'Períneo', 1]],
       lactente: [['cabeca', 'Cabeça e pescoço', 21], ['msd', 'Membro superior direito', 10], ['mse', 'Membro superior esquerdo', 10], ['tronco', 'Tronco anterior', 13], ['dorso', 'Dorso', 13], ['mid', 'Membro inferior direito', 13.5], ['mie', 'Membro inferior esquerdo', 13.5], ['nad', 'Nádegas', 5], ['per', 'Períneo', 1]]
     };
+    // Cabeça, braços e pernas são divididos em metade anterior (A) e posterior (P), cada uma com metade do percentual da região.
+    ['cabeca', 'msd', 'mse', 'mid', 'mie'].forEach(k => {
+      Object.keys(QM_REGIONS).forEach(age => {
+        const i = QM_REGIONS[age].findIndex(r => r[0] === k);
+        const [kk, n, p] = QM_REGIONS[age][i];
+        QM_REGIONS[age].splice(i, 1, [kk + 'A', n + ' (anterior)', p / 2], [kk + 'P', n + ' (posterior)', p / 2]);
+      });
+    });
+    function qmFmtP(p) { return PtBr.fmt(p, Number.isInteger(p) ? 0 : Number.isInteger(p * 10) ? 1 : 2); }
     const QM_FRAC = [['', 'Não queimada'], ['0.25', '¼ da região'], ['0.5', '½ da região'], ['0.75', '¾ da região'], ['1', 'Toda a região']];
     const QM_FORMULAS = {
       parkland: { k: 4, split: true, name: 'Parkland (4 mL × kg × %SCQ)' },
@@ -4830,7 +4842,7 @@
       brooke: { k: 2, split: false, name: 'Brooke modificada (2 mL × kg × %SCQ)' },
       simple: { k: null, split: false, name: 'Simplificada (100 mL × kg)' }
     };
-    // Desenho esquemático (sem escala): frente e costas. Frente e costas compartilham a mesma região.
+    // Desenho esquemático (sem escala): frente (metades anteriores) e costas (metades posteriores).
     const QM_COL = { '': 'rgba(148,163,184,0.18)', '0.25': '#fde68a', '0.5': '#fdba74', '0.75': '#f87171', '1': '#b91c1c' };
     const QM_SYM = { '': '', '0.25': '¼', '0.5': '½', '0.75': '¾', '1': '100%' };
     function qmGeom(age) {
@@ -4838,8 +4850,9 @@
       const hd = age === 'adulto' ? { cy: 30, r: 20 } : age === 'crianca' ? { cy: 34, r: 26 } : { cy: 38, r: 30 };
       [['front', 110], ['back', 330]].forEach(([view, ox]) => {
         const front = view === 'front';
-        g.push({ key: 'cabeca', view, t: 'c', cx: ox, cy: hd.cy, r: hd.r, lbl: true });
-        g.push({ key: 'cabeca', view, t: 'r', x: ox - 8, y: 58, w: 16, h: 16 });
+        const hk = front ? 'cabecaA' : 'cabecaP';
+        g.push({ key: hk, view, t: 'c', cx: ox, cy: hd.cy, r: hd.r, lbl: true });
+        g.push({ key: hk, view, t: 'r', x: ox - 8, y: 58, w: 16, h: 16 });
         if (age === 'lactente') {
           g.push({ key: front ? 'tronco' : 'dorso', view, t: 'r', x: ox - 32, y: 72, w: 64, h: 116, lbl: true });
           if (!front) g.push({ key: 'nad', view, t: 'r', x: ox - 30, y: 188, w: 60, h: 20, lbl: true });
@@ -4848,7 +4861,7 @@
           g.push({ key: front ? 'abd' : 'dinf', view, t: 'r', x: ox - 30, y: 132, w: 60, h: 56, lbl: true });
         }
         if (front) g.push({ key: 'per', view, t: 'r', x: ox - 9, y: 188, w: 18, h: 16, lbl: true });
-        const L = front ? ['msd', 'mid'] : ['mse', 'mie'], R = front ? ['mse', 'mie'] : ['msd', 'mid'];
+        const L = front ? ['msdA', 'midA'] : ['mseP', 'mieP'], R = front ? ['mseA', 'mieA'] : ['msdP', 'midP'];
         g.push({ key: L[0], view, t: 'r', x: ox - 56, y: 76, w: 20, h: 120, lbl: true });
         g.push({ key: R[0], view, t: 'r', x: ox + 36, y: 76, w: 20, h: 120, lbl: true });
         g.push({ key: L[1], view, t: 'r', x: ox - 31, y: 208, w: 28, h: 210, lbl: true });
@@ -4860,7 +4873,7 @@
       const age = document.getElementById('qmAge').value;
       const box = document.getElementById('qmFigure');
       if (!age) { box.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400">Selecione a faixa etária para ver o desenho.</div>'; return; }
-      const names = {}; QM_REGIONS[age].forEach(([k, n, p]) => { names[k] = `${n} (${PtBr.fmt(p, p % 1 ? 1 : 0)}%)`; });
+      const names = {}; QM_REGIONS[age].forEach(([k, n, p]) => { names[k] = `${n} (${qmFmtP(p)}%)`; });
       const els = qmGeom(age).map(s => {
         const a = `class="qm-reg" data-key="${s.key}" role="button" tabindex="0" aria-label="${names[s.key]}" style="cursor:pointer" stroke="#64748b" stroke-width="1.5"`;
         const shape = s.t === 'c' ? `<circle ${a} cx="${s.cx}" cy="${s.cy}" r="${s.r}"><title>${names[s.key]}</title></circle>` : `<rect ${a} x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="8"><title>${names[s.key]}</title></rect>`;
@@ -4871,7 +4884,7 @@
         <text x="110" y="-8" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Frente</text>
         <text x="330" y="-8" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">Costas</text>${els}</svg>
         <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] mt-2">${Object.keys(QM_SYM).filter(k => k).map(k => `<span class="inline-flex items-center gap-1"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #64748b;background:${QM_COL[k]}"></span>${QM_SYM[k]}</span>`).join('')}</div>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center mt-1">Esquema sem escala. Cada toque avança a fração da região inteira (¼, ½, ¾, 100%) e depois zera. Frente e costas compartilham a mesma região.</p>`;
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center mt-1">Esquema sem escala. Cada toque avança a fração da região inteira (¼, ½, ¾, 100%) e depois zera. Cabeça, braços e pernas têm metade anterior (frente) e metade posterior (costas), cada uma com metade do percentual da região.</p>`;
     }
     function qmSync() {
       document.querySelectorAll('#qmFigure .qm-reg').forEach(el => {
@@ -4908,7 +4921,7 @@
       const old = {};
       box.querySelectorAll('select').forEach(s => { old[s.dataset.key] = s.value; });
       if (!age) { box.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400 sm:col-span-2">Selecione a faixa etária para ver as regiões.</div>'; qmDrawFigure(); return; }
-      box.innerHTML = QM_REGIONS[age].map(([k, n, p]) => `<div><label class="block text-xs font-bold mb-1">${n} (${PtBr.fmt(p, p % 1 ? 1 : 0)}%)</label>
+      box.innerHTML = QM_REGIONS[age].map(([k, n, p]) => `<div><label class="block text-xs font-bold mb-1">${n} (${qmFmtP(p)}%)</label>
         <select data-key="${k}" id="qmR_${k}" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-bold">${QM_FRAC.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>`).join('');
       box.querySelectorAll('select').forEach(s => { if (old[s.dataset.key] !== undefined) s.value = old[s.dataset.key]; });
       qmDrawFigure();
@@ -4936,7 +4949,7 @@
         let sum = 0;
         QM_REGIONS[age].forEach(([k, n, p]) => {
           const f = Number(document.getElementById('qmR_' + k).value || 0);
-          if (f > 0) { const c = p * f; sum += c; rows.push({ name: n, detail: `${PtBr.fmt(p, p % 1 ? 1 : 0)}% × ${PtBr.fmt(f * 100, 0)}%`, val: c }); }
+          if (f > 0) { const c = p * f; sum += c; rows.push({ name: n, detail: `${qmFmtP(p)}% × ${PtBr.fmt(f * 100, 0)}%`, val: c }); }
         });
         if (palm.st === 'ok' && palm.v > 0) { sum += palm.v; rows.push({ name: 'Áreas esparsas (palmas)', detail: `${PtBr.fmt(palm.v, 1)} palma(s) × 1%`, val: palm.v }); }
         if (sum > 0) scq = Math.round(sum * 10) / 10;
